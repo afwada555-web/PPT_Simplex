@@ -1,4 +1,4 @@
-# Young-Simplex
+# PPT_Simplex
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18005754.svg)](https://doi.org/10.5281/zenodo.18005754)
 
