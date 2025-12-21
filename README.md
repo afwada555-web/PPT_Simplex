@@ -76,7 +76,7 @@ Partial transposes for the crossed bipartition 13|24 decompose into structural 2
 ### Determinant-only verification
 The verification compares these blocks via spectral data rather than demanding literal entrywise identity.
 
-1.  **Eigenvalues & Determinants**: For any 2×2 block $B$, the eigenvalues are determined by $\operatorname{tr}(B)$ and $\det(B)$.
+1.  **Eigenvalues & Determinants**: For any 2×2 block $B$, the eigenvalues are determined by $\tr(B)$ and $\det(B)$.
 2.  **Sufficiency**: Since the 1×1 slices enforce nonnegativity of the diagonal entries, the PPT feasibility depends only on the determinant.
 3.  **Result**: Verifying that every structural 2×2 block has the same determinant is sufficient to recover the paper’s condition (e.g., $w_4 \cdot w_{31} \ge 0$).
 
