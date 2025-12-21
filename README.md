@@ -33,7 +33,7 @@ Young-Simplex/
   ```
   デフォルトですべてのカット (12|34, 1|234, 13|24) に対して自己反証を行い、13|24 では構造的 2×2 ブロックを 1 箇所改ざんする追加チェックも含みます。
 
-- ブロックから導かれる PPT 不等式を h.pdf の式と突き合わせる:
+- ブロックから導かれる PPT 不等式を 4-qutrit_PPT_Note_2025.pdf の式と突き合わせる:
   ```bash
   PYTHONPATH=src python -m young_simplex.cli.verify_all --ineqs
   ```
