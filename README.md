@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18005754.svg)](https://doi.org/10.5281/zenodo.18005754)
 
 4-qutrit PPT (Positive Partial Transpose) 検証用のスクリプト群です。
-解析・検証用に最小限のソースコードで構成されており、有理数演算のみを用いた厳密な検証と、ログ・テストによる再現性を確保しています。
+解析・検証用に最小限のソースコードで構成されており、有理数演算のみを用いた厳検証と、ログ・テストによる再現性を確保しています。
 
 ## 📁 フォルダ構成（PPT_Simplex）
 
@@ -65,27 +65,7 @@ pytest -q
 
 ---
 
-## 📝 Technical Note: Verification for the crossed cut (13|24)
-
-For the crossed bipartition **13|24**, the verification step is designed specifically to reproduce the analytic PPT inequality reported in the paper.
-
-### Role of 2×2 blocks
-Partial transposes for the crossed bipartition 13|24 decompose into structural 2×2 blocks. These blocks represent equivalent invariant subspaces but may differ by basis permutations or sign conventions.
-
-### Determinant-only verification
-The verification compares these blocks via spectral data rather than demanding literal entrywise identity.
-
-1.  **Eigenvalues & Determinants**: For any 2×2 block $B$, the eigenvalues are determined by $\tr(B)$ and $\det(B)$.
-2.  **Sufficiency**: Since the 1×1 slices enforce nonnegativity of the diagonal entries, the PPT feasibility depends only on the determinant.
-3.  **Result**: Verifying that every structural 2×2 block has the same determinant is sufficient to recover the paper’s condition (e.g., $w_4 \cdot w_{31} \ge 0$).
-
-### What is intentionally not checked
-* Entrywise equality of the 2×2 blocks (basis-dependent).
-* Equality of trace.
-
-
-### Exactness
-All computations in this verification pipeline are **symbolic**—no floating-point arithmetic or numerical approximation is used. The equality checks are exact.
+📝 技術的な補足: 交差カット (13|24) の検証について交差バイパーティションである 13|24 の検証工程は、文中で報告されている解析的な PPT 不等式を再現することを主眼に置いて設計されています。2×2 ブロックの役割交差バイパーティション 13|24 の部分転置は、構造的な $2 \times 2$ ブロックへと分解されます。これらは等価な不変部分空間を表していますが、基底の置換や符号の取り方によって、見かけ上の表現が異なる場合があります。行列式のみによる検証本検証では、成分ごとの厳密な一致を求めるのではなく、スペクトルデータ（固有値情報）を通じた比較を行っています。固有値と行列式: 任意の $2 \times 2$ ブロック $B$ において、その固有値はトレース $\operatorname{tr}(B)$ と行列式 $\det(B)$ によって決定されます。十分性: 対角成分の非負性は $1 \times 1$ ブロックによって別途保証されるため、PPT 条件の成否は行列式のみに依存することになります。結論: したがって、すべての構造的 $2 \times 2$ ブロックが同一の行列式を持つことを確認すれば、論文中の条件（例: $w_4 \cdot w_{31} \ge 0$）を再現する上で十分と言えます。あえて検証の対象としていない項目$2 \times 2$ ブロックの成分ごとの完全一致（基底に依存するため）。トレースの一致。計算の本検証パイプラインにおける計算は、すべて 記号的（symbolic） に行われています。浮動小数点演算や数値近似は一切使用していません。
 
 ## ⚠️ メモ
 * **ログ**: 実行時に生成されるログファイルはリポジトリに含まれていません。必要に応じて `logs/verify/` が自動生成されます。
