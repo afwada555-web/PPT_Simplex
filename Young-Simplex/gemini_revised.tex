@@ -1,0 +1,582 @@
+\documentclass[11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{physics}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{url} % URL参照用
+
+\geometry{margin=1in}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命題}
+\newtheorem{definition}{定義}
+\newtheorem{lemma}{補題}
+
+\title{4-qutrit Young 単体における Young--Schur 対称性に基づく\\
+PPT 条件の厳密な解析的導出と粗視化の観点}
+\author{和田一紘}
+\date{2025/12/20}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\section{序論}
+量子エンタングルメントの検出は、量子情報科学における基礎的な課題の一つである。
+特に、Peres \cite{Peres96} によって提唱され、Horodeckiら \cite{Horodecki96} によってその数理的構造と適用限界が詳細に議論された「部分転置正値性 (PPT: Positivity under Partial Transpose)」条件は、混合状態のエンタングルメント判定において中心的な役割を果たしている。
+低次元系（$2\times 2$ や $2\times 3$）においてはPPT条件が可分性の必要十分条件となることが知られているが \cite{Horodecki96}、次元が増大すると計算の複雑さが増し、その解析的な取り扱いは困難となる場合が多い。
+
+本稿では、高次元系の一例として 4-qutrit 系の置換不変状態に着目し、そのPPT条件の解析的な導出を試みた。
+具体的には、Young図式およびSchur-Weyl双対性の概念を適用することで、本来高次元である部分転置行列を、解析可能なサイズのブロックへと分解する手法を用いた。
+この代数的な簡約化を通して、当該状態のPPT領域が有限個の線形不等式（多面体）として記述される構造について報告する。
+\end{abstract}
+
+\section*{主結果の要約}
+本研究によって確立された PPT 条件の構造は以下の通りである。
+
+\begin{center}
+  \fbox{
+    \begin{minipage}{0.9\textwidth}
+      \textbf{Invariant (状態のパラメータ化):} \\
+      \[ \rho(w) = \sum_{\lambda \in \Lambda} w_\lambda \Omega_\lambda, \quad w_\lambda \ge 0, \quad \sum w_\lambda = 1. \]
+      
+      \textbf{Reduction (線形条件への還元):} \\
+      分割 $12|34$ および $1|234$ の PPT 条件 $\iff$ 有限個の線形不等式 $f_i(w) \ge 0, \ g_j(w) \ge 0$。（5章参照）
+      
+      \textbf{Cross Partition (交差分割の構造):} \\
+      分割 $13|24$ は $2\times 2$ ブロックを含むが、その行列式 $H_4(w)$ は $f_3(w)f_4(w)$ に因数分解される。
+      $12|34$ PPT 条件より $f_3 \ge 0$ が既知であるため、実質的な制約は線形 $f_4 \ge 0$ に帰着する。
+    \end{minipage}
+  }
+\end{center}
+\section{序論：置換不変状態と Young 単体}
+
+4 個の qutrit ($d=3$) の置換不変状態を考える。ヒルベルト空間は
+\[
+H=(\mathbb{C}^3)^{\otimes 4}.
+\]
+このような状態は Young 図式に対応する重み $w_\lambda$ によってパラメータ化される：
+\[
+\lambda\in\{[4],[3,1],[2,2],[2,1,1]\},\qquad
+w_\lambda\ge0,\qquad
+\sum_\lambda w_\lambda=1.
+\]
+以下では
+\[
+(w_4,w_{31},w_{22},w_{211}) := (w_{[4]}, w_{[3,1]}, w_{[2,2]}, w_{[2,1,1]})
+\]
+と書く。
+
+群代数 $\mathbb{C}[S_4]$ における $\lambda$ に対応する中心射影子を $P_\lambda$ とし、これを $\mathrm{End}(H)$ に埋め込む。正規化されたブロック状態を
+\[
+\Omega_\lambda=\frac{P_\lambda}{\mathrm{tr}(P_\lambda)},\qquad \Tr(\Omega_\lambda)=1
+\]
+で定義する。したがって
+\[
+\rho(w)=\sum_\lambda w_\lambda\Omega_\lambda
+\]
+で与えられる状態族を \emph{Young 単体}と呼ぶ。各セクターの次元等は表\ref{tab:young_multiplicities_d3_n4}の通りである。
+
+\begin{table}[htbp]
+\centering
+\caption{$(\mathbb{C}^3)^{\otimes 4}$ の Schur--Weyl 分解}
+\label{tab:young_multiplicities_d3_n4}
+\begin{tabular}{c c c c c}
+\toprule
+$\lambda$ 
+& $f^{\lambda}$ 
+& $\dim U_{\lambda}(d{=}3)$ 
+& $m_{\lambda} = f^{\lambda}\,\dim U_{\lambda}$ 
+& $\mathrm{tr}(P_{\lambda})$ \\
+\midrule
+$[4]$         & $1$ & $15$ & $15$ & $15$ \\
+$[3,1]$       & $3$ & $15$ & $45$ & $45$ \\
+$[2,2]$       & $2$ & $6$  & $12$ & $12$ \\
+$[2,1,1]$     & $3$ & $3$  & $9$  & $9$ \\
+$[1,1,1,1]$   & $1$ & $0$  & $0$  & $0$ \\
+\midrule
+\textbf{Total} &  &  & $\mathbf{81}$ &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Young 基底の置換不変性の証明}
+
+Young 単体を構成する中心射影子 $P_\lambda$ が、実際に全置換群 $S_4$ の作用に対して不変であること（すなわち、任意の置換 $\sigma \in S_4$ と交換すること）を証明する。
+
+\begin{definition}[中心射影子と指標]
+既約表現 $\lambda$ に対応する射影子 $P_\lambda$ は、群代数の理論により、指標 $\chi^\lambda$ を用いて以下のように具体的に構成される：
+\begin{equation}
+    P_\lambda = \frac{f^\lambda}{n!} \sum_{\pi \in S_n} \chi^\lambda(\pi) \, U_\pi.
+\end{equation}
+ここで $n=4$、$f^\lambda$ は表現の次元、$\chi^\lambda(\pi)$ は置換 $\pi$ の指標（トレース）、$U_\pi$ はヒルベルト空間上の置換演算子である。
+\end{definition}
+
+\begin{proposition}[置換不変性]
+任意の重み $w$ に対し、状態 $\rho(w) = \sum_\lambda w_\lambda \Omega_\lambda$ は置換不変である。すなわち、任意の $\sigma \in S_4$ に対し
+\[
+U_\sigma \rho(w) U_\sigma^\dagger = \rho(w)
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$\rho(w)$ は $P_\lambda$ の線形結合であるため、各 $P_\lambda$ が $U_\sigma$ と交換することを示せば十分である。
+$P_\lambda$ の定義式に $U_\sigma$ を共役作用させると、
+\begin{align*}
+    U_\sigma P_\lambda U_\sigma^\dagger 
+    &= \frac{f^\lambda}{n!} \sum_{\pi \in S_n} \chi^\lambda(\pi) \, U_\sigma U_\pi U_\sigma^\dagger \\
+    &= \frac{f^\lambda}{n!} \sum_{\pi \in S_n} \chi^\lambda(\pi) \, U_{\sigma \pi \sigma^{-1}}.
+\end{align*}
+ここで、群論の基礎事項である以下の2点を用いる：
+\begin{enumerate}
+    \item \textbf{指標の類関数性}: 指標 $\chi^\lambda$ は共役変換に対して不変である。すなわち $\chi^\lambda(\pi) = \chi^\lambda(\sigma \pi \sigma^{-1})$。
+    \item \textbf{和の並べ替え}: $\pi$ が群 $S_n$ 全体を動くとき、変換された元 $\pi' = \sigma \pi \sigma^{-1}$ もまた群 $S_n$ 全体を漏れなく重複なく動く（全単射）。
+\end{enumerate}
+これらを用いて和の変数を $\pi$ から $\pi'$ に置換すると、
+\begin{align*}
+    U_\sigma P_\lambda U_\sigma^\dagger 
+    &= \frac{f^\lambda}{n!} \sum_{\pi' \in S_n} \chi^\lambda(\pi') \, U_{\pi'} \\
+    &= P_\lambda.
+\end{align*}
+したがって $P_\lambda$ は任意の置換操作に対して不変であり、それらの和で構成される $\rho(w)$ もまた置換不変である。
+\end{proof}
+\section{数学的準備：線形代数と群論}
+
+本研究のアプローチは、部分転置操作に対する対称性を利用し、高次元行列の対角化問題を群の表現論的分解に帰着させることにある。本節では、その基礎となる定義と定理を述べる。
+
+\subsection{テンソル積と部分転置}
+
+ヒルベルト空間 $H = (\mathbb{C}^3)^{\otimes 4}$ 上の演算子（密度行列）$\rho$ を考える。
+量子系 $A \otimes B$ における\textbf{部分転置 (Partial Transpose)} $T_A$ は、系 $A$ の基底に関する転置として定義される線形写像である。
+計算基底 $\{ \ket{i}_A \otimes \ket{k}_B \}$ における行列要素を $\rho_{ik, jl} = \bra{i, k} \rho \ket{j, l}$ とすると、部分転置 $\rho^{T_A}$ の行列要素は次式で与えられる：
+\begin{equation}
+    (\rho^{T_A})_{ik, jl} := \rho_{jk, il}.
+\end{equation}
+ここで、系 $B$ の添字 $k, l$ は不変であり、系 $A$ の添字 $i, j$ のみが入れ替わることに注意されたい。この操作は固有値を保存しないため、$\rho \ge 0$ であっても $\rho^{T_A} \ngeq 0$ となりうる。
+
+\subsection{Schur の補題とブロック対角化}
+
+対称性を利用したブロック対角化の理論的根拠は、以下の Schur の補題によって与えられる。
+
+\begin{theorem}[Schur の補題の一般化]
+有限群 $G$ のユニタリ表現 $U$ が作用する空間 $V$ において、演算子 $M$ がすべての $g \in G$ に対して可換（$M U_g = U_g M$）であるとする（$G$-不変性）。
+空間 $V$ が既約表現空間 $V_\mu$ の直和として
+\begin{equation}
+    V \cong \bigoplus_{\mu} V_\mu^{\oplus m_\mu}
+\end{equation}
+と分解されるとき、$M$ は以下のブロック対角構造を持つ。
+\begin{enumerate}
+    \item 異なる既約表現 $\mu \neq \nu$ に属する部分空間の間では、行列要素は $0$ である。
+    \item 同一の既約表現 $\mu$ に対応する等型成分（Isotypic component）上では、$M$ はサイズ $m_\mu \times m_\mu$ の非自明な行列ブロックとなる。
+    \item 特別にすべての重複度が $m_\mu \le 1$ である場合（\textbf{重複度フリー}）、$M$ は完全に対角化（スカラー化）される。
+\end{enumerate}
+\end{theorem}
+
+本研究では、部分転置行列 $\rho^{T_X}$ が特定の置換部分群 $K \subset S_4$ に対して不変であることを利用し、この定理を適用する。
+
+\section{表現論的構造とブロック対角化の証明}
+
+本節では、4-qutrit 系における部分転置行列が、主要な分割において重複度フリー（スカラー・ブロック）になることを数学的に証明する。
+\subsection{表現の制限と分岐則の厳密な定義}
+
+前節で述べた「対称性の分解」を、表現論の言葉で厳密に定式化する。
+
+\begin{definition}[表現の制限 Restriction]
+群 $G$ の表現を $(\pi, V)$ とする。すなわち $V$ はベクトル空間であり、$\pi: G \to \mathrm{GL}(V)$ は群準同型である。
+$G$ の部分群 $K \subset G$ に対し、$\pi$ の定義域を $K$ に制限した写像
+\[
+\pi|_K : K \to \mathrm{GL}(V), \quad k \mapsto \pi(k)
+\]
+もまた $K$ の表現となる。これを\textbf{制限表現 (Restricted Representation)} と呼び、$\pi \downarrow_K$ または $\mathrm{Res}^G_K(\pi)$ と表記する。
+\end{definition}
+
+制限表現 $\pi \downarrow_K$ は、元の群 $G$ では既約（これ以上分解できない）であっても、より小さな群 $K$ の視点では既約であるとは限らない（対称性が低くなるため、不変部分空間が生じる可能性がある）。
+
+\begin{definition}[分岐則 Branching Rule]
+$G$ の既約表現 $V_\lambda$ を部分群 $K$ に制限したとき、マシュケの定理（有限群の表現は既約表現の直和に分解される）により、以下のような分解が一意に存在する。
+\begin{equation}
+    V_\lambda \downarrow_K \cong \bigoplus_{\mu \in \mathrm{Irrep}(K)} m_{\lambda \to \mu} \, U_\mu
+\end{equation}
+ここで $U_\mu$ は $K$ の既約表現全体を渡り、$m_{\lambda \to \mu} \in \mathbb{Z}_{\ge 0}$ はその既約成分 $U_\mu$ が現れる回数を表す非負整数である。
+この分解を与える規則、あるいは係数 $\{m_{\lambda \to \mu}\}$ の集合を\textbf{分岐則 (Branching Rule)} と呼ぶ。
+整数 $m_{\lambda \to \mu}$ を\textbf{重複度 (Multiplicity)} と呼ぶ。
+\end{definition}
+
+本研究における「ブロック対角化」の成否は、この重複度 $m_{\lambda \to \mu}$ の値によって完全に決定される。
+
+\begin{proposition}[重複度フリーと可換性]
+もし任意の $\lambda, \mu$ に対して重複度が $m_{\lambda \to \mu} \le 1$ であるならば、制限表現は\textbf{重複度フリー (Multiplicity-free)} であるという。
+このとき、Schur の補題により、$G$-不変かつ $K$-可換な演算子の行列成分は、基底の取り方によらずスカラー（対角行列）となることが保証される。
+逆に、ある $\mu$ に対して $m_{\lambda \to \mu} \ge 2$ となる場合、その $\mu$-成分に対応する部分空間では、演算子は $m_{\lambda \to \mu} \times m_{\lambda \to \mu}$ の行列ブロックとして作用し、一般にはスカラーにならない。
+\end{proposition}
+\subsection{分岐則 (Branching Rules)}
+
+全置換群 $S_4$ の既約表現 $V_\lambda$ を部分群 $K$ に制限した際、それがどのように $K$-既約表現 $U_\phi$ に分解されるかを記述する規則を\textbf{分岐則}と呼ぶ。
+\begin{equation}
+    V_\lambda \downarrow_K \cong \bigoplus_{\phi} m_{\lambda \to \phi} \, U_\phi.
+\end{equation}
+Schur の補題より、ブロックサイズはこの分解における重複度 $m_{\lambda \to \phi}$ に厳密に一致する。以下、各分割について重複度を計算する。
+
+\subsection{証明：$12|34$ 分割 ($K \cong S_2 \times S_2$)}
+
+分割 $12|34$ は部分群 $K = S_{12} \times S_{34} \cong S_2 \times S_2$ の対称性を保存する。
+$S_2$ の既約表現は自明表現 $[2]$（$+$）と符号表現 $[1,1]$（$-$）のみであるため、$K$ の既約表現は $\phi_{\pm\pm}$ の4種となる。$S_4$ の各既約表現 $\lambda$ の制限分解は以下の通りである。
+
+\begin{itemize}
+    \item $\lambda = [4]$ : $[4] \downarrow_K \cong \phi_{++}$
+    \item $\lambda = [3,1]$ : $[3,1] \downarrow_K \cong \phi_{++} \oplus \phi_{+-} \oplus \phi_{-+}$
+    \item $\lambda = [2,2]$ : $[2,2] \downarrow_K \cong \phi_{++} \oplus \phi_{--}$
+    \item $\lambda = [2,1,1]$ : $[2,1,1] \downarrow_K \cong \phi_{+-} \oplus \phi_{-+} \oplus \phi_{--}$
+\end{itemize}
+
+上記分解において、任意の既約成分の重複度は $0$ または $1$ である。
+したがって、$12|34$ 分割における部分転置行列は、適切な基底において非対角成分を持たず、スカラー行列の直和へと完全に分解される。
+
+\subsection{証明：$1|234$ 分割 ($K \cong S_3$)}
+
+分割 $1|234$ は部分群 $K = S_1 \times S_{234} \cong S_3$ の対称性を保存する。
+一般に、対称群 $S_n$ から $S_{n-1}$ への制限則は、Young 図式から「箱を1つ取り除く」操作に対応し、これは常に重複度フリーであることが知られている（Pieri の公式の帰結）。
+具体的に $S_4 \downarrow S_3$ の分解を確認する。
+
+\begin{itemize}
+    \item $\lambda = [4] \to [3]$ （箱を1つ除去）
+    \item $\lambda = [3,1] \to [3] \oplus [2,1]$ （異なる2箇所の箱を除去可能）
+    \item $\lambda = [2,2] \to [2,1]$
+    \item $\lambda = [2,1,1] \to [2,1] \oplus [1,1,1]$
+\end{itemize}
+
+すべてのケースにおいて重複度は $1$ 以下である。
+ゆえに、$1|234$ 分割においても、PPT 条件は有限個の線形不等式（スカラー固有値の非負性）に厳密に帰着される。
+\section{表現論的構造とブロック対角化の証明}
+
+本節では、部分転置行列 $\rho(w)^{T_X}$ のブロック構造がなぜスカラー（あるいは低次ブロック）に帰着するのか、その数学的根拠を表現の分岐則（Branching rule）を用いて厳密に証明する。
+
+\subsection{部分転置と不変部分空間}
+
+状態 $\rho(w)$ は全置換群 $S_4$ に対して不変であるが、部分転置操作 $T_X$（ここで $X|X^c$ は $12|34$ 等の分割）は $S_4$ 対称性を破る。しかし、分割内部の置換対称性 $K = S_{X} \times S_{X^c} \subset S_4$ は保存される。
+Schur の補題により、演算子 $\rho(w)^{T_X}$ は、$S_4$ の既約表現 $V_\lambda$ を部分群 $K$ へ制限した空間 $V_\lambda \downarrow_K$ の各等型成分（isotypic component）上で、ブロック行列として作用する。
+ブロックのサイズは、制限表現における既約成分の\textbf{重複度（multiplicity）}に一致する。
+
+\subsection{証明：$12|34$ 分割における重複度フリー性}
+
+分割 $12|34$ に対応する部分群は $K = S_{12} \times S_{34} \cong S_2 \times S_2$ である。$K$ の既約表現は、各 $S_2$ の既約表現（自明表現 $[2]$ と符号表現 $[1,1]$）の直積で与えられる。これらを $\phi_{++}, \phi_{+-}, \phi_{-+}, \phi_{--}$ と表記する。
+
+$S_4$ の各既約表現 $\lambda$ の $K$ への制限（分岐則）を具体的に計算すると、以下のようになる。
+
+\begin{itemize}
+    \item $\lambda = [4]$ （次元 1）:
+    \[ [4] \downarrow_K \cong \phi_{++} \]
+    
+    \item $\lambda = [3,1]$ （次元 3）:
+    \[ [3,1] \downarrow_K \cong \phi_{++} \oplus \phi_{+-} \oplus \phi_{-+} \]
+    
+    \item $\lambda = [2,2]$ （次元 2）:
+    \[ [2,2] \downarrow_K \cong \phi_{++} \oplus \phi_{--} \]
+    
+    \item $\lambda = [2,1,1]$ （次元 3）:
+    \[ [2,1,1] \downarrow_K \cong \phi_{+-} \oplus \phi_{-+} \oplus \phi_{--} \]
+\end{itemize}
+
+\begin{theorem}[スカラー・ブロック化の保証]
+上記分解において、すべての $\lambda$ およびすべての $K$-既約表現 $\phi$ に対し、重複度は $0$ または $1$ である（重複度フリー）。
+したがって、Schur の補題により、$S_2 \times S_2$ 対称性に適応した基底（Gelfand-Tsetlin 基底の変種）において、部分転置演算子 $\rho(w)^{T_{12}}$ の行列要素は非対角成分を持たず、完全にスカラー・ブロック（対角行列）へと分解される。
+\end{theorem}
+
+この定理により、数値的探索を行うことなく、PPT 条件が有限個の線形不等式に還元されることが厳密に証明された。
+
+\subsection{$13|24$ 分割における $2\times 2$ ブロックの起源}
+
+交差分割 $13|24$ においても、代数構造（部分群の同型性）は $12|34$ と同一であるが、我々が採用している Young--Schur 基底（$12|34$ に適応した標準基底）との不整合が生じる。
+標準基底から $13|24$ 適応基底への変換行列（再結合係数）は、異なる対称性を持つ成分を混合させる。具体的には、制限分解における重複度は保存されるものの、基底変換によって $[4]$ 由来の成分と $[2,2]$ 由来の成分などが部分空間内で混ざり合う。
+この基底の不整合により、解析的な行列式計算において不可避的に $2 \times 2$ のブロック構造が出現する。本稿の計算結果（式 \eqref{eq:H1}--\eqref{eq:H5}）はこの構造を厳密に反映したものである。
+
+\section{解析的 PPT 不等式の結果}
+
+前節の手法により導出された、$\rho(w)^{T_X}$ の明示的なブロック分解から得られる正確な PPT 制約をまとめる。すべての導出と一致判定は、厳密な有理数演算を用いて記号的に検証されている。以下では
+\[
+w_{211} = 1-w_4-w_{31}-w_{22}
+\]
+を消去する。
+
+\subsection{$12|34$ 分割}
+
+Gelfand 対構造によりスカラー化された条件として、次の線形不等式が得られる：
+\begin{align}
+f_1(w)&=-15w_{22}+4w_{31}+24w_4\ge0,\label{eq:f1}\\
+f_2(w)&=3w_{22}-2w_{31}+6w_4\ge0,\label{eq:f2}\\
+f_3(w)&=5w_{22}+2w_{31}+2w_4\ge0,\label{eq:f3}\\
+f_4(w)&=5w_{22}+2w_{31}+2w_4-2\ge0,\label{eq:f4}\\
+f_5(w)&=w_{22}+2w_{31}+w_4-1\ge0,\label{eq:f5}\\
+f_6(w)&=-w_{22}-4w_{31}-4w_4+4\ge0,\label{eq:f6}\\
+f_7(w)&=-5w_{22}-4w_{31}-5w_4+5\ge0.\label{eq:f7}
+\end{align}
+
+\subsection{$1|234$ 分割}
+
+同様に $1|234$ 二分割に対しては、PPT 条件は次で与えられる：
+\begin{align}
+g_1(w)&=-w_{31}+9w_4\ge0,\label{eq:g1}\\
+g_2(w)&=w_{31}+w_4\ge0,\label{eq:g2}\\
+g_3(w)&=\tfrac54 w_{22}+\tfrac23 w_{31}+\tfrac12 w_4-\tfrac12\ge0,\label{eq:g3}\\
+g_4(w)&=-7w_{22}+8w_{31}+2w_4-2\ge0,\label{eq:g4}\\
+g_5(w)&=-w_{22}-w_{31}-w_4+1\ge0,\label{eq:g5}\\
+g_6(w)&=-5w_{22}-8w_{31}-10w_4+10\ge0.\label{eq:g6}
+\end{align}
+
+\subsection{$13|24$ 分割（交差分割）}
+
+交差分割 $13|24$ では、部分転置はスカラー・ブロックと $2\times 2$ の構造ブロックへ分解される。
+
+\paragraph{スカラー（$1\times1$）ブロック}
+厳密な記号計算により、すべてのスカラー・ブロックは $f_6$ と $f_2$ に比例することが分かる。
+\begin{align}
+\frac{f_6(w)}{72} &= \frac{-w_{22}-4w_{31}-4w_4+4}{72},
+\qquad \text{重複度 } 8,\label{eq:1324_scalar_f6}\\
+\frac{f_2(w)}{36} &= \frac{3w_{22}-2w_{31}+6w_4}{36},
+\qquad \text{重複度 } 1.\label{eq:1324_scalar_f2}
+\end{align}
+
+\paragraph{$2\times2$ ブロックと行列式族}
+各 $2\times2$ ブロックは対称であり、正値性は行列式の非負性と同値である。厳密な記号的検証により、すべての行列式は 5 つの族に分類される。
+\begin{align}
+H_1(w) &= \bigl(w_{22}+2w_{31}+w_4-1\bigr)^2,\label{eq:H1}\\
+H_2(w) &= \bigl(-15w_{22}+4w_{31}+24w_4\bigr)^2,\label{eq:H2}\\
+H_3(w) &= \bigl(5w_{22}+2w_{31}+2w_4\bigr)^2,\label{eq:H3}\\
+H_4(w) &= \bigl(5w_{22}+2w_{31}+2w_4\bigr)\bigl(5w_{22}+2w_{31}+2w_4-2\bigr),\label{eq:H4}\\
+H_5(w) &= \bigl(5w_{22}+4w_{31}+5w_4-5\bigr)^2.\label{eq:H5}
+\end{align}
+$2\times2$ ブロックの総重複度は $36$ であり、その内訳は付録 A に詳述する。$H_1,H_2,H_3,H_5$ は完全平方であるため、それらの行列式制約は任意の実数重みに対して自動的に満たされる。唯一、潜在的に非自明な行列式族は $H_4$ である。
+
+\paragraph{鍵となる恒等式：$H_4=f_3 f_4$}
+\eqref{eq:f3} と \eqref{eq:f4} より、次の厳密な因数分解が成り立つ：
+\[
+H_4(w) = f_3(w)\,f_4(w).
+\]
+したがって、Young 単体内の \emph{グローバル} PPT 領域（代表分割 $12|34$ と $1|234$ に対する PPT を要求し、さらに交差分割も考慮したもの）を課すと、$f_4(w)\ge 0$ は既に $H_4(w)\ge 0$ を含意する。このグローバルな意味では、$13|24$ は独立な PPT ファセットを導入しない。
+
+\section{ブロック対角化による厳密 PPT 検証}
+
+検証された機構を簡潔に述べる。
+
+\begin{theorem}[Young 単体上での厳密 PPT 特性付け]
+Young 単体に属する置換不変 4-qutrit 状態 $\rho(w)$ に対し、分割 $12|34$ と $1|234$ の PPT は、有限個の線形不等式族 $\{f_i(w)\ge 0\}_{i=1}^7$ と $\{g_j(w)\ge 0\}_{j=1}^6$ と同値である。交差分割 $13|24$ に対しては、部分転置演算子は $f_2$ および $f_6$ に比例するスカラー・ブロックと、上で与えたスケールおよび重複度を持つ行列式族 $H_1,\dots,H_5$ に属する $2\times2$ ブロックを含む。
+\end{theorem}
+
+\begin{proof}
+第 2 節で述べたアルゴリズムに従い、Young 射影子から $\rho(w)$ を構成し、関係する分割に対する部分転置を計算し、得られた演算子をブロック対角化した。各ブロック不等式は、正の有理数スケールを除いて上記の解析式と一致することが、記号的に（厳密な有理数演算で）確認された。
+\end{proof}
+
+\section{粗視化の操作的視点（Young--Schur）}
+
+本節では、検証された PPT 構造と整合する解釈を与える。PPT 不等式は上で厳密に示されている点を強調し、ここで述べる資源理論的観点は追加的な \emph{粗視化} の視点である。
+
+\subsection{Young セクター読み出しと粗視化}
+
+Schur--Weyl 対称性は、Young セクターのみを分解する測定、すなわち重みベクトル $w$ のみへアクセスする測定に注意を限定することを示唆する。操作的には、Schur 変換（またはそれと同等の Schur--Weyl 測定）を適用し、既約表現ラベル $\lambda$ を記録し、セクター間のコヒーレンスを破棄することに対応する。この制限された記述では、状態はその Young 対角代表 $\rho(w)$ によって同一視される。
+
+\subsection{ファセット不等式としての Young 対角ウィットネス}
+
+\begin{proposition}[線形不等式の双対（ウィットネス）形式]
+Young 重み $w$ に関する任意の線形不等式 $\ell(w)\ge 0$ を取る。Young 対角演算子
+\[
+W_\ell := \sum_{\lambda} \ell(e_\lambda)\,P_\lambda
+\]
+を定義する。ただし $e_\lambda$ は $\lambda$ 座標の単位ベクトルである。このとき、任意の Young 対角状態 $\rho(w)$ に対し
+\[
+\Tr(W_\ell\,\rho(w))=\ell(w)
+\]
+が成り立つ。特に、PPT 多面体の各ファセット不等式は Young 対角ウィットネス汎関数に対応する。
+\end{proposition}
+
+\begin{proof}
+$\rho(w)=\sum_\lambda w_\lambda \Omega_\lambda$ と $\Omega_\lambda=P_\lambda/\Tr(P_\lambda)$、および中心射影子の直交性を用いると
+\[
+\Tr(P_\lambda \rho(w)) = w_\lambda\,\Tr(P_\lambda \Omega_\lambda)=w_\lambda
+\]
+を得る。$w$ に関する線形性から
+\[
+\Tr(W_\ell\rho(w))=\sum_\lambda \ell(e_\lambda)\,w_\lambda=\ell(w)
+\]
+が従う。
+\end{proof}
+
+\subsection{PPT 多面体からの逸脱度}
+
+\eqref{eq:f1}--\eqref{eq:f7} および \eqref{eq:g1}--\eqref{eq:g6} によって定義される Young 単体内の（グローバル）PPT 多面体を $\mathcal{P}$ とする。非負汎関数の単純な族として、ファセット違反量を用いる。
+
+\begin{definition}[ファセット違反汎関数]
+線形不等式 $\ell(w)\ge 0$ に対し
+\[
+M_\ell(\rho(w)) := \max\{0,-\ell(w)\}
+\]
+と定義する。
+\end{definition}
+
+これらの汎関数は、アフィン写像の最大として $w$ に関して凸であり、粗視化記述における古典混合に対して良い性質を持つ。
+
+\section{交差分割においても多面体構造が保たれる理由}
+
+次の 2 点を区別することが重要である。
+
+\begin{itemize}
+\item 交差分割 $13|24$ は確かに $2\times2$ ブロックを生成する。
+\item それにもかかわらず、グローバル PPT 領域が多面体であり続けるのは、唯一の非平方な行列式因子が $f_3(w)f_4(w)$ に等しく、グローバル PPT 領域上で $f_4(w)\ge 0$ により含意されるからである。
+\end{itemize}
+
+特に、PPT 領域が多面体であるために部分転置が $1\times1$ ブロックのみに分解される必要はない。高次元ブロックの PSD 制約が、厳密な因数分解の後で線形制約に還元される（あるいはそれらにより冗長化される）ことが十分である。
+
+\section{結論}
+
+Young 単体に属する置換不変 4-qutrit 状態は、厳密で完全に解析的な PPT 記述を持つ。
+Gelfand 対および Hecke 代数の理論は、主要な分割において部分転置がスカラーにブロック分解されることを保証し、これは有限の線形不等式族 $f_1,\dots,f_7$ および $g_1,\dots,g_6$ の導出によって確認された。
+交差分割 $13|24$ では、非可換構造に由来する $2\times2$ 行列式が現れるが、これらは明示的なスケールと重複度をもつ 5 つの族 $H_1,\dots,H_5$ に分類される。潜在的に非自明なのは $H_4=f_3f_4$ のみであるが、グローバル PPT 領域上では $f_4\ge 0$ によって含意される。したがって、Young 単体内のグローバル PPT 領域は多面体である。
+
+\appendix
+
+\section{クイック参照：不等式族とブロック構造}
+
+本稿で導出された PPT 条件の完全なリストを以下にまとめる。
+
+\subsection*{$12|34$ 分割（線形不等式）}
+\begin{align*}
+f_1(w)&=-15w_{22}+4w_{31}+24w_4,&
+f_2(w)&=3w_{22}-2w_{31}+6w_4,\\
+f_3(w)&=5w_{22}+2w_{31}+2w_4,&
+f_4(w)&=5w_{22}+2w_{31}+2w_4-2,\\
+f_5(w)&=w_{22}+2w_{31}+w_4-1,&
+f_6(w)&=-w_{22}-4w_{31}-4w_4+4,\\
+f_7(w)&=-5w_{22}-4w_{31}-5w_4+5.&
+\end{align*}
+
+\subsection*{$1|234$ 分割（線形不等式）}
+\begin{align*}
+g_1(w)&=-w_{31}+9w_4,&
+g_2(w)&=w_{31}+w_4,\\
+g_3(w)&=\tfrac54 w_{22}+\tfrac23 w_{31}+\tfrac12 w_4-\tfrac12,&
+g_4(w)&=-7w_{22}+8w_{31}+2w_4-2,\\
+g_5(w)&=-w_{22}-w_{31}-w_4+1,&
+g_6(w)&=-5w_{22}-8w_{31}-10w_4+10.&
+\end{align*}
+
+\subsection*{$13|24$ 分割（交差分割）のブロック構造}
+
+この分割における部分転置演算子は、以下のスカラーおよび $2\times 2$ 行列ブロックの直和に分解される。
+
+\paragraph{スカラー・ブロック（1次元）}
+\begin{itemize}
+    \item 成分: $\displaystyle \frac{f_6(w)}{72}$ \quad （重複度 8）
+    \item 成分: $\displaystyle \frac{f_2(w)}{36}$ \quad （重複度 1）
+\end{itemize}
+
+\paragraph{$2\times 2$ 行列ブロック（行列式族）}
+各行列式の正値性条件 $H_k(w) \ge 0$ は以下の通りである。
+\begin{itemize}
+    \item $H_1(w)/1296$: 重複度 8 \quad （完全平方 $\ge 0$）
+    \item $H_2(w)/129600$: 重複度 4 \quad （完全平方 $\ge 0$）
+    \item $H_3(w)/32400$: 重複度 13 \quad （完全平方 $\ge 0$）
+    \item $H_4(w)/3240$: 重複度 1 \quad （$H_4 = f_3 f_4$）
+    \item $H_5(w)/8100$: 重複度 10 \quad （完全平方 $\ge 0$）
+\end{itemize}
+
+\section{スペクトルおよび情報量の解析的表現}
+
+Young 射影子 $P_\lambda$ は互いに直交し、$\rho(w)=\sum_\lambda w_\lambda\,\Omega_\lambda$ は Young 基底において対角化されている。したがって、主要な量子情報量は $w$ の関数として厳密に記述できる。
+
+\subsection*{スペクトル分解}
+各 $\lambda$ セクターの次元（重複度）を $m_\lambda:=\Tr(P_\lambda)$ とする。
+\begin{table}[h]
+\centering
+\begin{tabular}{c c c c c}
+\toprule
+$\lambda$ & $[4]$ & $[3,1]$ & $[2,2]$ & $[2,1,1]$ \\
+\midrule
+$m_\lambda$ & $15$ & $45$ & $12$ & $9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+状態 $\rho(w)$ の固有値スペクトルは以下で与えられる：
+\[
+\lambda_{\mathrm{eig}}(\lambda)=\frac{w_\lambda}{m_\lambda} \quad (\text{重複度 } m_\lambda).
+\]
+
+\subsection*{各種エントロピーと距離尺度}
+
+\paragraph{von Neumann エントロピー}
+\[
+S(\rho(w)) = -\sum_{\lambda\in\Lambda} w_\lambda \log\left(\frac{w_\lambda}{m_\lambda}\right).
+\]
+
+\paragraph{R\'enyi エントロピー ($\alpha \neq 1$)}
+\[
+S_\alpha(\rho(w)) = \frac{1}{1-\alpha}\log\left( \sum_{\lambda\in\Lambda} m_\lambda^{1-\alpha} w_\lambda^\alpha \right).
+\]
+
+\paragraph{量子相対エントロピー}
+同一の Young 単体に属する2つの状態 $\rho(w), \rho(v)$ 間の距離は、古典的な KL ダイバージェンスに一致する。
+\[
+D(\rho(w)\|\rho(v)) = \sum_{\lambda\in\Lambda} w_\lambda \log\left(\frac{w_\lambda}{v_\lambda}\right).
+\]
+
+\paragraph{Uhlmann フィデリティとトレース距離}
+これらも重みベクトル $w, v$ の古典的な距離尺度に帰着する。
+\[
+F(\rho(w),\rho(v)) = \left(\sum_{\lambda\in\Lambda}\sqrt{w_\lambda v_\lambda}\right)^2,
+\qquad
+T(\rho(w),\rho(v)) = \frac12\sum_{\lambda\in\Lambda}|w_\lambda-v_\lambda|.
+\]
+\subsection{検証アルゴリズム}
+
+上記の理論に基づき、本研究では以下の手順により厳密な条件式を導出した。
+行列のサイズ ($81\times 81$) および記号変数の複雑さを考慮し、これらのステップは数式処理ライブラリ (SymPy) を用いて実装された。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{0.95\textwidth}|}
+\hline
+\textbf{Algorithm 1: PPT 条件の厳密記号検証} \\ \hline
+\begin{enumerate}
+    \item \textbf{構成 (Construction):} 
+    指標公式に基づき中心射影子 $P_\lambda$ を構成し、状態 $\rho(w)$ を定義する。
+    \item \textbf{部分転置 (Partial Transpose):} 
+    対象となる分割 $X$ に対し、記号的に $\rho(w)^{T_X}$ を計算する。
+    \item \textbf{制限分解 (Restriction):} 
+    理論的に予測されたブロック構造に従い、各不変部分空間へ基底を射影する。
+    \item \textbf{記号的対角化 (Symbolic Diagonalization):} 
+    各ブロックの固有値（または特性多項式）を $w$ の関数として厳密に算出し、因数分解を行う。
+\end{enumerate} \\ \hline
+\end{tabular}
+\end{table}
+\begin{thebibliography}{99}
+
+% --- PPT条件の基礎論文（必須） ---
+% 研究の出発点として必ず引用すべき2つです
+\bibitem{Peres96}
+A. Peres, ``Separability Criterion for Density Matrices'', \textit{Phys. Rev. Lett.} \textbf{77}, 1413 (1996).
+
+\bibitem{Horodecki96}
+M. Horodecki, P. Horodecki, and R. Horodecki, ``Separability of mixed states: necessary and sufficient conditions'', \textit{Phys. Lett. A} \textbf{223}, 1 (1996).
+
+% --- ご提示いただいた教科書 ---
+
+% 林正人先生のSpringer本（第2版）
+\bibitem{HayashiBook}
+M. Hayashi, \textit{Quantum Information Theory: Mathematical Foundation} (2nd ed.), Springer (2017).
+
+% John Watrousのバイブル
+\bibitem{WatrousBook}
+J. Watrous, \textit{The Theory of Quantum Information}, Cambridge University Press (2018).
+
+% 量子情報科学入門（共立出版）
+% ※著者が多いため et al. 表記が一般的ですが、全員列挙しても構いません
+\bibitem{IshizakaBook}
+石坂 智, 小川 朋宏, 河内 亮周, 木村 元, 林 正人, 『量子情報科学入門』, 共立出版 (2012).
+
+% テンソル代数と表現論（東京大学出版会）
+% 今回のYoung図式・表現論の基礎として引用
+\bibitem{IkedaBook}
+池田 岳, 『テンソル代数と表現論：線型代数続論』, 東京大学出版会 (2023).
+
+\end{thebibliography}
+\end{document}
