@@ -41,8 +41,9 @@ Young-Simplex/
 - 各カットの PPT 不等式をテキスト/TeX で出力する:
   ```bash
 PYTHONPATH=src python scripts/export_ppt_inequalities.py --cut 13|24 --format tex
-
+```
 # Redundancy of the exceptional 13|24 determinant
+```
 PYTHONPATH=src python scripts/prove_det26_implication.py --log-level INFO
   ```
 
