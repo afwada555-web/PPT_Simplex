@@ -21,9 +21,11 @@ PPT_Simplex/
 
 ```bash
 pip install sympy
+python -m pip install -U pip
+python -m pip install pytest
 ```
 * **sympy**: 記号計算・有理数演算に使用
-
+* **pytest**: 
 ## 🚀 使い方 (Usage)
 
 プロジェクトルートに移動し、`src` ディレクトリにパスを通した状態で実行してください。
