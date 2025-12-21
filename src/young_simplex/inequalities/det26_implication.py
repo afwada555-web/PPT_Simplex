@@ -61,25 +61,89 @@ def _scale_if_multiple(expr: sp.Expr, target: sp.Expr) -> sp.Rational | None:
     ensure_no_float(ratio, context="multiple ratio")
     if ratio.is_Rational or isinstance(ratio, int):
         return sp.Rational(ratio)
-    return None
+
+    # fallback: polynomial proportionality over QQ
+    gens = (W22, W31, W4)
+    try:
+        P = sp.Poly(sp.expand(expr), *gens, domain=sp.QQ)
+        Q = sp.Poly(sp.expand(target), *gens, domain=sp.QQ)
+    except Exception:
+        return None
+    if Q.is_zero:
+        return None
+
+    Pd = P.as_dict()
+    Qd = Q.as_dict()
+    # pick a nonzero term in Q to determine scale
+    key = next(iter(Qd.keys()))
+    qc = Qd[key]
+    pc = Pd.get(key, sp.Integer(0))
+    scale = sp.Rational(pc, qc)
+
+    # verify proportionality for all terms
+    for k in set(Pd.keys()) | set(Qd.keys()):
+        if Pd.get(k, 0) != scale * Qd.get(k, 0):
+            return None
+    return scale
 
 
 def scalar_blocks_for_crossing() -> List[ScalarBlock]:
-    """Enumerate and normalize all 1x1 scalar blocks for the 13|24 cut."""
+    """Enumerate and normalize scalar diagonal entries for the 13|24 cut.
+
+    Includes:
+      - 1x1 blocks
+      - diagonal entries of diagonal blocks (size >= 2)
+    """
 
     blocks = get_blocks_for_cut("13|24", block_mode="struct")
     scalars: list[ScalarBlock] = []
     running_index = 1
+
+    def _is_diagonal_fast(M: sp.MatrixBase) -> bool:
+        if M.rows != M.cols:
+            return False
+        if M.is_diagonal() is True:
+            return True
+        # fallback: exact-zero check (fast, no simplify)
+        for i in range(M.rows):
+            for j in range(M.cols):
+                if i != j and M[i, j] != 0:
+                    return False
+        return True
+
     for blk in blocks:
-        if blk.matrix.shape != (1, 1):
+        M = blk.matrix
+
+        # 1x1 はそのまま
+        if M.shape == (1, 1):
+            raw_expr = M[0, 0]
+            ensure_no_float(raw_expr, context="scalar block raw entry 13|24")
+            normalized = _normalize_scalar_block_expr(raw_expr)
+            scalars.append(
+                ScalarBlock(
+                    index=running_index,
+                    multiplicity=blk.multiplicity,
+                    expr=normalized,
+                )
+            )
+            running_index += 1
             continue
-        raw_expr = blk.matrix[0, 0]
-        ensure_no_float(raw_expr, context="scalar block raw entry 13|24")
-        normalized = _normalize_scalar_block_expr(raw_expr)
-        scalars.append(
-            ScalarBlock(index=running_index, multiplicity=blk.multiplicity, expr=normalized)
-        )
-        running_index += 1
+
+        # 対角ブロックなら対角成分を全部スカラー候補にする
+        if _is_diagonal_fast(M):
+            for k in range(M.rows):
+                raw_expr = M[k, k]
+                ensure_no_float(raw_expr, context="diag scalar raw entry 13|24")
+                normalized = _normalize_scalar_block_expr(raw_expr)
+                scalars.append(
+                    ScalarBlock(
+                        index=running_index,
+                        multiplicity=blk.multiplicity,
+                        expr=normalized,
+                    )
+                )
+                running_index += 1
+
     return scalars
 
 
