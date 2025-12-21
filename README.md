@@ -1,4 +1,4 @@
-フォルダ　Young-Simplex　は無視してください！
+フォルダ　Young-Simplex　は中身が一緒のファイルが入ってるので無視してください！
 
 # Young-Simplex
 
