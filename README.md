@@ -5,10 +5,10 @@
 4-qutrit PPT (Positive Partial Transpose) 検証用のスクリプト群です。
 解析・検証用に最小限のソースコードで構成されており、有理数演算のみを用いた厳密な検証と、ログ・テストによる再現性を確保しています。
 
-## 📁 フォルダ構成（Young-Simplex）
+## 📁 フォルダ構成（PPT_Simplex）
 
 ```text
-Young-Simplex/
+PPT_Simplex/
 ├─ src/             # 解析・検証用のコア実装
 ├─ scripts/         # CLI エントリーポイントおよび補助スクリプト
 ├─ tests/           # SymPy ベースの回帰テスト
@@ -20,10 +20,9 @@ Young-Simplex/
 実行には以下のパッケージが必要です。
 
 ```bash
-pip install sympy youngsym
+pip install sympy
 ```
 * **sympy**: 記号計算・有理数演算に使用
-* **youngsym**: 表現論関連の計算に使用
 
 ## 🚀 使い方 (Usage)
 
@@ -48,7 +47,7 @@ PYTHONPATH=src python -m young_simplex.cli.verify_all --self-check
 ```
 
 ### 3. PPT不等式の突き合わせ
-ブロックから導かれる PPT 不等式を、論文 (`4-qutrit_PPT_Note_2025.pdf`) の式と突き合わせます。
+ブロックから導かれる PPT 不等式を、プレプリント (`4-qutrit_PPT_Note_2025.pdf`) の式と突き合わせます。
 
 ```bash
 PYTHONPATH=src python -m young_simplex.cli.verify_all --ineqs
@@ -83,6 +82,7 @@ The verification compares these blocks via spectral data rather than demanding l
 ### What is intentionally not checked
 * Entrywise equality of the 2×2 blocks (basis-dependent).
 * Equality of trace.
+
 
 ### Exactness
 All computations in this verification pipeline are **symbolic**—no floating-point arithmetic or numerical approximation is used. The equality checks are exact.
