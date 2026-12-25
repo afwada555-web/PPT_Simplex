@@ -18,6 +18,7 @@ An English summary is at the end of this file.
 | **正誤表**（過去の版の訂正 20 件） | [PDF](pdf/errata_zenodo.pdf) / [TeX](errata/errata_zenodo.tex) |
 | Lean 4 の形式化 | [lean_ppt/](lean_ppt/) |
 | 検証プログラム | [tools/numerics/](tools/numerics/)、[run_checks.sh](run_checks.sh) |
+| 一括ダウンロード（PDF、TeX、Lean、検証プログラム、正誤表） | [zip（2.4 MB）](https://github.com/afwada555-web/PPT_Simplex/raw/main/release/young-diagonal-four-qutrit-2026-12-25.zip) |
 
 > **過去の版を読んだ方へ**：このリポジトリの `4-qutrit_PPT_Note_2025.pdf` にも訂正があります（正誤表の B9 と B10）。
 
