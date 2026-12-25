@@ -1,0 +1,106 @@
+\section{部分転置と残る対称性}\label{sec:partial-transpose}
+
+\begin{definition}[部分転置]\label{def:partial-transpose}
+ヒルベルト空間 $H = (\mathbb{C}^3)^{\otimes 4}$ 上の演算子（密度行列）$\rho$ を考える。
+量子系 $A \otimes B$ における\textbf{部分転置 (Partial Transpose)} $T_A$ は、
+系 $A$ の基底に関する転置として定義される線形写像であり、
+計算基底 $\{ \ket{i}_A \otimes \ket{k}_B \}$ における行列要素を
+$\rho_{ik, jl} = \bra{i, k} \rho \ket{j, l}$ とすると
+\begin{equation}
+  (\rho^{T_A})_{ik, jl} := \rho_{jk, il}.
+\end{equation}
+ここで系 $B$ の添字 $k, l$ は不変であり、系 $A$ の添字 $i, j$ のみが入れ替わる。
+\end{definition}
+
+\begin{remark}[部分転置で追跡する自由度]\label{rem:pt-linearity}
+以下では Young-diagonal 状態 $\rho(w)$ を固定し，
+\[
+\rho(w)^{T_X}=\sum_{\lambda}\frac{w_\lambda}{\mathrm{Tr}(P_\lambda)}\,P_\lambda^{T_X}
+\]
+という $w$ に関する線形性だけを用いる。
+一般の $S_4$-不変状態（$\mathrm{End}(U_\lambda(3))$ の自由度が残る場合）では，
+固有値が $w$ だけで決まらないので、ここでは扱わない。
+\end{remark}
+
+\begin{lemma}[部分転置後に残る対称性]\label{lem:partial-transpose-commute}
+状態 $\rho$ が $S_4$ 不変であり、分割 $X|X^c$ に関する部分転置を $\rho^{T_X}$ と書く。
+分割を保つ部分群 $K = S_X \times S_{X^c}$ に対して
+\[
+  U_k \rho^{T_X} = \rho^{T_X} U_k \qquad (k\in K)
+\]
+が成り立つ。
+\end{lemma}
+
+\begin{proof}
+$k=(\sigma,\tau)\in K=S_X\times S_{X^c}$ に対し
+\begin{equation}\label{eq:pt-comm-decomp}
+  U_k = V_\sigma \otimes W_\tau,
+  \qquad V_\sigma\in\mathrm U\bigl((\mathbb C^3)^{\otimes|X|}\bigr),\ W_\tau\in\mathrm U\bigl((\mathbb C^3)^{\otimes|X^c|}\bigr).
+\end{equation}
+
+\emph{Step 1（実置換行列の性質）}．
+$V_\sigma$ は実置換行列ゆえ
+\begin{equation}\label{eq:pt-comm-real}
+  \overline{V_\sigma} = V_\sigma,
+  \qquad V_\sigma^T = V_\sigma^{-1} = V_\sigma^\dagger,
+  \qquad (V_\sigma^\dagger)^T = V_\sigma.
+\end{equation}
+
+\emph{Step 2（積形 $\rho = A\otimes B$ で部分転置と $K$-共役の交換）}．
+\eqref{eq:pt-comm-decomp}, \eqref{eq:pt-comm-real} と部分転置の定義
+\(
+(A\otimes B)^{T_X} = A^T\otimes B
+\)
+から
+\begin{align*}
+  (U_k\,\rho\,U_k^\dagger)^{T_X}
+  &= (V_\sigma A V_\sigma^\dagger)^T \otimes (W_\tau B W_\tau^\dagger)\\
+  &= (V_\sigma^\dagger)^T A^T V_\sigma^T \otimes (W_\tau B W_\tau^\dagger)\\
+  &\overset{\eqref{eq:pt-comm-real}}{=}
+     V_\sigma A^T V_\sigma^\dagger \otimes W_\tau B W_\tau^\dagger\\
+  &= U_k\,(A^T\otimes B)\,U_k^\dagger
+   = U_k\,\rho^{T_X}\,U_k^\dagger.
+\end{align*}
+部分転置の線形性により一般の $\rho$ で同じ等式が成立。すなわち
+\begin{equation}\label{eq:pt-comm-conj}
+  (U_k\,\rho\,U_k^\dagger)^{T_X} = U_k\,\rho^{T_X}\,U_k^\dagger\qquad(\forall \rho).
+\end{equation}
+
+\emph{Step 3（$S_4$-不変性の適用）}．
+$\rho$ が $S_4$-不変、特に $K\subset S_4$ 不変：$U_k\,\rho\,U_k^\dagger=\rho$。\eqref{eq:pt-comm-conj} に代入：
+\[
+  \rho^{T_X} = U_k\,\rho^{T_X}\,U_k^\dagger,
+\]
+すなわち $[U_k,\rho^{T_X}]=0$。
+\end{proof}
+
+\begin{corollary}[等型分解に沿ったブロック構造]\label{cor:block-decomposition}
+\Cref{lem:partial-transpose-commute} より $\rho^{T_X}$ は $K=S_X\times S_{X^c}$ と可換である。したがって $\mathcal H\downarrow_K\cong\bigoplus_\mu W_\mu\otimes M_\mu$ と等型分解すると、Schur の補題により
+\begin{equation}
+  \rho^{T_X}=\bigoplus_\mu\bigl(I_{W_\mu}\otimes A_\mu(w)\bigr),\qquad A_\mu(w)\in\End(M_\mu)
+\end{equation}
+とブロック化される。ここで対角化の対象は superoperator $T_X$ ではなく行列 $\rho^{T_X}$ である。
+この段階では $A_\mu(w)$ は行列である。Young 対角状態では、残る $U(3)$ 対称性（\Cref{lem:mixed-commute}）により $A_\mu(w)$ がさらに対角化される。
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1（Schur 補題の適用）}．
+\Cref{lem:partial-transpose-commute} で $[U_k, \rho^{T_X}]=0$（$\forall k\in K$）。すなわち $\rho^{T_X}\in\End_K(\mathcal H\downarrow_K)$。等型分解
+\[
+  \mathcal H\downarrow_K \;\cong\; \bigoplus_\mu W_\mu\otimes M_\mu
+\]
+（$W_\mu$ は $K$-既約、$M_\mu = \mathrm{Hom}_K(W_\mu, \mathcal H)$ は重複度空間）に対し、Schur の補題の一般化（\Cref{thm:schur-generalized}）を $G=K$, $V = \mathcal H\downarrow_K$ に適用する：$K$ と可換な作用素は各等型成分 $W_\mu\otimes M_\mu$ 上で
+\[
+  \rho^{T_X}\bigl|_{W_\mu\otimes M_\mu} \;=\; I_{W_\mu}\otimes A_\mu(w),
+  \qquad A_\mu(w)\in\End(M_\mu)
+\]
+の形をとり、異なる $\mu\ne\nu$ 間の matrix element は 0。これで主張の式が得られる。
+
+\emph{Step 2（$I_{W_\mu}$ の意味と元の対応）}．
+$W_\mu$ の Schur 基底 $\{w_i\}_{i=1}^{\dim W_\mu}$ と $M_\mu$ の任意の基底 $\{m_a\}_{a=1}^{m_\mu}$ をとると、$W_\mu\otimes M_\mu$ の基底 $\{w_i\otimes m_a\}$ 上で $\rho^{T_X}$ は
+\[
+  \rho^{T_X}\bigl(w_i\otimes m_a\bigr)
+  \;=\; \sum_{b} (A_\mu(w))_{ba}\,w_i\otimes m_b
+\]
+と作用する。すなわち $w_i$ の添字 $i$ は左辺右辺で保たれ（$I_{W_\mu}$ の作用）、$m_a$ の添字のみ $A_\mu(w)$ で混合される。
+\end{proof}

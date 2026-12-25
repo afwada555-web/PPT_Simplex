@@ -1,0 +1,64 @@
+\section{記号と慣習}\label{sec:notation}
+
+本文で使う記号をまとめる。定義は右列の参照先にある。
+
+\subsection{空間と表現}\label{subsec:notation-basic}\label{subsec:notation-young}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xl}
+\toprule
+記号 & 意味 & 定義 \\
+\midrule
+$n$, $d$ & 粒子数と局所次元。特に断らなければ $n=4$, $d=3$ & --- \\
+$\mathcal H=H=(\mathbb C^3)^{\otimes4}$ & $81$ 次元の Hilbert 空間 & \Cref{sec:state-space} \\
+$\mathcal D(H)$ & 密度作用素の全体 & \Cref{def:young-diagonal} \\
+$\lambda\vdash n$, $\ell(\lambda)$ & $n$ の分割と、その行数 & \Cref{def:young-diagram} \\
+$\Lambda$ & $\{[4],[3,1],[2,2],[2,1,1]\}$。$[1,1,1,1]$ は $d=3$ では現れない & \Cref{def:young-simplex} \\
+$V_\lambda$, $f^\lambda=\dim V_\lambda$ & $S_n$ の Specht 表現と次元 & \Cref{def:specht-module} \\
+$U_\lambda(d)$ & $U(d)$ の既約表現 & \Cref{def:weyl-module} \\
+$U_\pi=U(\pi)$ & 置換 $\pi\in S_n$ のユニタリ作用 & \Cref{prop:perm-invariance} \\
+$P_\lambda$, $\Omega_\lambda=P_\lambda/\Tr P_\lambda$ & $\lambda$ 成分への射影と、それを規格化した状態 & \Cref{def:central-proj} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{重みと状態}\label{subsec:notation-weight}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xl}
+\toprule
+記号 & 意味 & 定義 \\
+\midrule
+$w=(w_4,w_{31},w_{22},w_{211})$ & Young 重み。非負で和が $1$ & \Cref{def:young-simplex} \\
+$\Delta$ & 重みの全体（$3$ 次元単体） & \Cref{def:young-simplex} \\
+$\rho(w)=\sum_\lambda w_\lambda\Omega_\lambda$ & Young 対角状態 & \Cref{def:young-diagonal} \\
+$\Phi(\rho)=(\Tr(P_\lambda\rho))_\lambda$ & Young 写像 & \Cref{def:young-map} \\
+$\mathcal Y$ & Young 中心化写像（twirl） & \Cref{def:young-twirl} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{二分割と PPT}\label{subsec:notation-bipartition}\label{subsec:notation-bisep-ineq}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xl}
+\toprule
+記号 & 意味 & 定義 \\
+\midrule
+$s=X|X^c$ & 二分割。$X=\{1,2\}$ を $12|34$ とも書く & \Cref{def:sep-bisep} \\
+$T_X$ & $X$ に関する部分転置 & \Cref{def:partial-transpose} \\
+$K=S_X\times S_{X^c}$ & 二分割を保つ置換の群 & \Cref{lem:partial-transpose-commute} \\
+$M(U)=\overline U^{\otimes X}\otimes U^{\otimes X^c}$ & 部分転置のあとに残る $U(3)$ の作用 & \Cref{lem:mixed-commute} \\
+$\mathcal A_X$ & $\Omega_\lambda^{T_X}$ が生成する代数 & \Cref{def:Ax} \\
+$\mathrm{SEP}_s$, $\mathrm{BISEP}$, $\mathrm{FSEP}$ & 二分割 $s$ で分離可能、biseparable、完全分離可能な状態の集合 & \Cref{def:sep-bisep} \\
+$\mathrm{PPPT}\subset\Delta$ & 全二分割で PPT となる重みの集合 & \Cref{thm:main-PPT} \\
+$f_1,\dots,f_7$; $g_1,\dots,g_6$ & $12|34$ と $1|234$ の PPT 条件を表す一次式 & \Cref{thm:main-PPT} \\
+$w_{\mathrm{V1}},\dots,w_{\mathrm{V6}}$ & $\mathrm{PPPT}$ の頂点 & \Cref{def:ppt-vertices} \\
+$S=\sum_{i<j}F_{ij}$ & 交換演算子の和。完全分離可能なら $\Tr(S\rho)\ge\frac23$ & \Cref{thm:swap-witness} \\
+$B_G$ & 局所ユニタリ軌道の凸包 & \Cref{def:orbit-group} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{慣習}\label{subsec:notation-conventions}
+$w_{211}=1-w_4-w_{31}-w_{22}$ を代入し、$(w_4,w_{31},w_{22})$ の三変数で書くことがある。「カット」は二分割を指す。エンタングルという語は、完全分離可能でないという意味と、biseparable でない（genuinely multipartite entangled、GME）という意味の両方で使われるため、本稿ではどちらであるかをその都度書く。

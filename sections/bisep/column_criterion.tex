@@ -1,0 +1,125 @@
+\section{Young 図形の列による分離型の判定}\label{sec:column-criterion}
+
+本節では $H_{n,d}=(\mathbb C^d)^{\otimes n}$ を考え、正規化 Young 射影子 $\Omega_\lambda=P_\lambda/\Tr P_\lambda$（$\lambda\vdash n$, $\ell(\lambda)\le d$）がどの分離型の状態の混合で書けるかを $\lambda$ の列で判定する。$n=4$, $d=3$ の場合が\Cref{cor:young-simplex-bisep}である。証明に用いる補題は既知の結果かその延長であり、内訳は\Cref{rem:column-prior}に記す。
+
+類推として、$\lambda$ の一列を「切り離せない束」とみなす。長さ $k$ の列は $k$ 粒子の反対称ベクトルに当たる。束はいくつでも同じ箱（ブロック）に入れてよいが、一つの束を二つの箱に分けることはできない。以下の定理は、この詰め方の可否が分離型の可否に等しいことを述べる。
+
+\subsection{定義と主張}
+
+\begin{definition}[分離型]\label{def:separability-type}
+$\pi=(\pi_1,\dots,\pi_m)$ を $n$ の分割とする。単位ベクトル $\psi\in H_{n,d}$ が\textbf{型 $\pi$} であるとは、$\{1,\dots,n\}$ の分割 $B_1\sqcup\dots\sqcup B_m$, $|B_j|=\pi_j$ と $\varphi_j\in(\mathbb C^d)^{\otimes B_j}$ があって $\psi=\varphi_1\otimes\dots\otimes\varphi_m$ となることをいう。$\mathrm{SEP}_\pi$ を型 $\pi$ の純粋状態の凸包とする。
+\end{definition}
+
+$\mathrm{SEP}_{(1^n)}$ が fully separable 状態の集合であり、$\mathrm{BISEP}_n$ は長さ $2$ の $\pi$ にわたる $\bigcup_\pi\mathrm{SEP}_\pi$ の凸包である。型 $\pi$ の純粋状態の集合はコンパクトなので、これらの凸包は閉じている。\textbf{絡み合いの深さ}が $k$ 以下とは、$\max_j\pi_j\le k$ を満たす型の混合で書けることをいう。長さ $m$ の型の混合で書けるとき \textbf{$m$-separable} という。型の包含関係の一般論は \cite{Szalay19} にある。
+
+$\lambda$ の転置図形を $\lambda'$ と書く。$\lambda'_c$ は第 $c$ 列の長さである。$\lambda'$ の成分（列の長さ）を $m$ 個の組に分け、各組の和を $\pi_1,\dots,\pi_m$ にできるとき、\textbf{$\lambda'$ は $\pi$ を細分する}という。
+
+\begin{theorem}[列による判定]\label{thm:column-criterion}
+$\lambda\vdash n$, $\ell(\lambda)\le d$ とし、$\Pi$ を $n$ の分割からなる空でない集合とする。このとき
+\[
+  \Omega_\lambda\in\mathrm{conv}\bigcup_{\pi\in\Pi}\mathrm{SEP}_\pi
+  \iff
+  \text{ある }\pi\in\Pi\text{ について }\lambda'\text{ が }\pi\text{ を細分する。}
+\]
+\end{theorem}
+
+\subsection{二つの補題}
+
+$U_\mu(d)$ を最高ウェイト $\mu$ の $U(d)$ の既約表現、$V_\mu$ を $S_n$ の Specht 表現とし、$H_{n,d}\cong\bigoplus_\mu V_\mu\otimes U_\mu(d)$ と分解する。$P_\mu$ は $\mu$ 成分への射影である。
+
+\begin{lemma}[列ベクトル]\label{lem:column-vector}
+$\varepsilon_k=\frac1{\sqrt{k!}}\sum_{\sigma\in S_k}\operatorname{sgn}(\sigma)\,e_{\sigma(1)}\otimes\dots\otimes e_{\sigma(k)}$ とし、$\psi_\lambda=\varepsilon_{\lambda'_1}\otimes\varepsilon_{\lambda'_2}\otimes\dots\otimes\varepsilon_{\lambda'_{\lambda_1}}$ とおく。このとき $P_\lambda\psi_\lambda=\psi_\lambda$ である。
+\end{lemma}
+\begin{proof}
+$a<b$ に対する行列単位 $E_{ab}$ は導分として作用し、$\varepsilon_k$ の $e_b$ を $e_a$ に置き換える。$b\le k$ なら $e_a$ が二度現れて $0$、$b>k$ なら $e_b$ が現れず $0$ である。よって $E_{ab}\psi_\lambda=0$ で、$\psi_\lambda$ は最高ウェイトベクトルである。$e_a$ の現れる回数は長さ $a$ 以上の列の個数 $\lambda_a$ なので、ウェイトは $\lambda$ である。ゆえに $\psi_\lambda$ は $\lambda$ 成分に属する。
+\end{proof}
+
+\begin{lemma}[ブロック積の射影]\label{lem:block-cartan}
+$\{1,\dots,n\}=B_1\sqcup\dots\sqcup B_m$ とし、$\varphi_j\in(\mathbb C^d)^{\otimes B_j}$ と $\mu_j\vdash|B_j|$ が $P_{\mu_j}\varphi_j\ne0$ を満たすとする。行ごとの和 $\mu=\mu_1+\dots+\mu_m$ について
+\[
+  P_\mu(\varphi_1\otimes\dots\otimes\varphi_m)\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+$Q=P_{\mu_1}\otimes\dots\otimes P_{\mu_m}$ は $\mathbb C[S_{B_1}\times\dots\times S_{B_m}]$ の像に属し、$P_\mu$ は $\mathbb C[S_n]$ の中心の像に属するので、両者は可換である。$P_\mu Q(\bigotimes_j\varphi_j)=QP_\mu(\bigotimes_j\varphi_j)$ だから、$\varphi_j$ を $P_{\mu_j}\varphi_j$ に置き換えて示せばよい。
+
+$\varphi_j\in V_{\mu_j}\otimes U_{\mu_j}(d)$ は $0$ でないので、$V_{\mu_j}$ 上の線形汎関数 $f_j$ で $u_j=(f_j\otimes\mathrm{id})\varphi_j\ne0$ となるものがある。写像 $\bigotimes_j(f_j\otimes\mathrm{id})$ は $U(d)$ の作用と可換で、$\mu$ 成分への射影とも可換である。よって $u=u_1\otimes\dots\otimes u_m\in\bigotimes_jU_{\mu_j}(d)$ の $\mu$ 成分が $0$ でないことを示せばよい。
+
+$v_j$ を $U_{\mu_j}(d)$ の最高ウェイトベクトルとする。$\bigotimes_jU_{\mu_j}(d)$ のウェイト $\mu$ の空間は $v=v_1\otimes\dots\otimes v_m$ が張る $1$ 次元空間で、$v$ は最高ウェイトベクトルである。したがって $\mu$ 成分は $\{gv:g\in U(d)\}$ が張る既約表現である。$u$ の $\mu$ 成分が $0$ と仮定すると、すべての $g\in U(d)$ で
+\[
+  0=\langle u,gv\rangle=\prod_{j=1}^m h_j(g),\qquad h_j(g)=\langle u_j,gv_j\rangle .
+\]
+$\{gv_j\}$ は $U_{\mu_j}(d)$ を張り $u_j\ne0$ なので、各 $h_j$ は恒等的に $0$ ではない。$h_j$ は連結な実解析多様体 $U(d)$ 上の実解析関数で、そのような関数の環は整域であるから、積は恒等的に $0$ にならない。これは矛盾である。
+\end{proof}
+
+\subsection{証明と系}
+
+\begin{proof}[\Cref{thm:column-criterion} の証明]
+$(\Leftarrow)$ $\lambda'$ が $\pi\in\Pi$ を細分するなら、$\psi_\lambda$ の因子を組ごとにまとめて、$\psi_\lambda$ は型 $\pi$ のベクトルである。$U^{\otimes n}$（$U\in U(d)$）と置換 $U(\sigma)$（$\sigma\in S_n$）に関する平均を $\mathcal Y_{n,d}$ とする。$U^{\otimes n}$ は局所ユニタリで、$U(\sigma)$ はブロックを並べ替えるので、型 $\pi$ のベクトルは型 $\pi$ のベクトルに移る。よって $\mathcal Y_{n,d}(|\psi_\lambda\rangle\!\langle\psi_\lambda|)\in\mathrm{SEP}_\pi$ である。Schur--Weyl 双対性によりこの平均は $\sum_\mu c_\mu P_\mu$ の形で、$\Tr(P_\mu\,\cdot\,)$ は平均で変わらないから、\Cref{lem:column-vector} より $\Omega_\lambda$ に等しい。
+
+$(\Rightarrow)$ $\Omega_\lambda=\sum_ip_i|\psi_i\rangle\!\langle\psi_i|$（$p_i>0$、$\psi_i$ の型は $\Pi$ に属する）とする。各 $\psi_i$ は $\Omega_\lambda$ の値域、すなわち $\lambda$ 成分に属する。一つを選び $\psi=\varphi_1\otimes\dots\otimes\varphi_m$、型を $\pi$ とする。$\varphi_j\ne0$ なので $P_{\mu_j}\varphi_j\ne0$ となる $\mu_j\vdash\pi_j$ がある。\Cref{lem:block-cartan} より $P_\mu\psi\ne0$（$\mu=\sum_j\mu_j$）であり、$\psi$ は $\lambda$ 成分に属するから $\mu=\lambda$ である。行ごとの和の列は各 $\mu_j$ の列を合わせたものなので、$\lambda'$ の成分は $\mu_1',\dots,\mu_m'$ の成分の合併であり、$\mu_j'$ の成分の和は $\pi_j$ である。ゆえに $\lambda'$ は $\pi$ を細分する。
+\end{proof}
+
+\begin{corollary}[行と列の意味]\label{cor:rows-columns}
+$\Omega_\lambda$ の絡み合いの深さは行の数 $\ell(\lambda)$ に等しい。$\Omega_\lambda$ が $m$-separable となる最大の $m$ は列の数 $\lambda_1$ に等しい。
+\end{corollary}
+\begin{proof}
+$\lambda'$ は自分自身を細分し、その最大成分は $\ell(\lambda)$、長さは $\lambda_1$ である。組にまとめると最大成分は減らず、長さは増えない。
+\end{proof}
+
+\begin{corollary}[Young 単体全体の biseparability]\label{cor:simplex-d-less-n}
+$n\ge2$ とし、$\Delta_{n,d}$ を $\{\lambda\vdash n:\ell(\lambda)\le d\}$ 上の重みの単体、$\rho(w)=\sum_\lambda w_\lambda\Omega_\lambda$ とする。このとき
+\[
+  \rho(\Delta_{n,d})\subset\mathrm{BISEP}_n\iff d<n .
+\]
+また任意の $w\in\Delta_{n,d}$ について $\rho(w)$ の絡み合いの深さは $\min(n,d)$ 以下である。
+\end{corollary}
+\begin{proof}
+\Cref{thm:column-criterion} より、$\Omega_\lambda\in\mathrm{BISEP}_n$ は $\lambda$ が $2$ 本以上の列をもつことと同値である。$d<n$ なら $\ell(\lambda)\le d<n$ なので、どの $\lambda$ も $2$ 本以上の列をもつ。$\mathrm{BISEP}_n$ は凸だから $\rho(w)$ も属する。$d\ge n$ なら $\lambda=[1^n]$ が現れ、列は $1$ 本なので $\Omega_{[1^n]}\notin\mathrm{BISEP}_n$ である。後半は\Cref{cor:rows-columns}と、深さが $k$ 以下の状態の集合が凸であることから従う。
+\end{proof}
+
+\subsection{\texorpdfstring{$n=4$, $d=3$}{n=4, d=3} の場合}
+
+\Cref{cor:simplex-d-less-n} で $n=4$, $d=3$ とすると $\rho(\Delta)\subset\mathrm{BISEP}$ を得る。\Cref{cor:young-simplex-bisep}の証明と同じ twirl の論法で、$\Omega_{[2,1,1]}$ も列ベクトル $\varepsilon_3\otimes e_1$ から得る点だけが異なる。四つの図形について、列ベクトルと、$\Omega_\lambda$ が属する $\mathrm{SEP}_\pi$ は次の通りである。
+\begin{center}
+\begin{tabular}{lllcccc}
+\toprule
+$\lambda$ & 列の長さ & 列ベクトル & $(3,1)$ & $(2,2)$ & $(2,1,1)$ & $(1^4)$ \\
+\midrule
+$[4]$ & $1,1,1,1$ & $e_1^{\otimes4}$ & ○ & ○ & ○ & ○ \\
+$[3,1]$ & $2,1,1$ & $\varepsilon_2\otimes e_1\otimes e_1$ & ○ & ○ & ○ & × \\
+$[2,2]$ & $2,2$ & $\varepsilon_2\otimes\varepsilon_2$ & × & ○ & × & × \\
+$[2,1,1]$ & $3,1$ & $\varepsilon_3\otimes e_1$ & ○ & × & × & × \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\Omega_{[2,2]}$ が $2|2$ 分割だけ、$\Omega_{[2,1,1]}$ が $1|3$ 分割だけで書けることが読み取れる。\Cref{lem:omega211-bisep} で $1|3$ 分割を用いたのはこのためである。
+
+\subsection{先行研究との関係と範囲}
+
+\begin{remark}[既知の部分と本節の内容]\label{rem:column-prior}
+\begin{itemize}
+  \item \Cref{lem:column-vector} は既知である。Reuvers \cite{Reuvers19} の補題 13 は列ごとの Slater 行列式の積が Young 図形の定める部分空間に入ることを示し、Brahmachari ら \cite{BrahmachariEtAl26} は同じベクトルを Schur サンプリングの代表状態に用いる。$(\Leftarrow)$ はこれに twirl を施したものである。
+  \item 型 $(1^n)$ での $(\Rightarrow)$ は Gamas の定理（$P_\lambda(v_1\otimes\dots\otimes v_n)\ne0$ となる条件）から従う。\Cref{lem:block-cartan} の証明は、旗多様体の座標環が整域であることを用いる Berget \cite{Berget09,Berget10} の論法で、各因子を一粒子のベクトルからブロック上のベクトルに替えたものである。
+  \item 型 $(n-1,1)$ については、Reuvers \cite{Reuvers19} の定理 1 が部分空間内の最大 Schmidt 係数を、Rico ら \cite{RicoEtAl25} が witness の最小値を、任意の $n,d$ で与えている。
+  \item $n=3$ では、Eggeling--Werner \cite{EggelingWerner01} と Eggeling \cite{Eggeling03} が $1|23$ に関して分離可能な $U^{\otimes3}$ 不変状態を決定し、後者は置換平均による Young 単体への射影も求めている。
+\end{itemize}
+本節の内容は、これらを一般の型 $\pi$ に関する一つの同値条件にまとめ、\Cref{cor:rows-columns,cor:simplex-d-less-n} を読み取ったことである。調べた範囲で同じ形の主張は見つかっていないが、調査は網羅的でない。\cite{RicoEtAl25} の PRL 版は本文を確認し、補足資料は未確認である。同論文は結論で、$\lambda$ と分離型の関係を今後の課題に挙げている。\Cref{thm:column-criterion} が扱うのは、そのうち頂点 $\Omega_\lambda$ の場合である。
+\end{remark}
+
+\begin{remark}[頂点の判定であって混合の判定ではない]\label{rem:column-scope}
+\Cref{thm:column-criterion} は単体の頂点 $\Omega_\lambda$ に関する同値条件である。混合 $\rho(w)$ は、頂点がある型で書けなくてもその型で書けることがある。例えば $d\ge2$ で $I/d^n$ は fully separable だが、頂点のうち fully separable なのは $\Omega_{[n]}$ だけである。
+
+$d\ge n$ では $\rho(w)$ が biseparable となる重みの領域が問題として残る。$n=2$ は Werner 状態で、条件は $w_{[1,1]}\le\tfrac12$ である \cite{Werner89}。$n=3$, $d\ge3$ では
+\[
+  \rho(w)\in\mathrm{BISEP}_3\iff 2w_{[1,1,1]}\le w_{[2,1]}
+\]
+であり、これは \cite[3.1 節]{Eggeling03} の射影像に一致する。確認は次の通りである。
+必要性：両辺は $U^{\otimes3}$ と置換で不変なので、$e_1\otimes\varphi$ の重みを調べればよい。$\varphi=a+b$ とし、$a$ を $\Lambda^2(e_1^\perp)$ の成分、$b$ をその直交成分とする。$e_1$ を固定する $U(d-1)$ の表現として $\Lambda^2(\mathbb C^{d-1})$ は $(\mathbb C^d)^{\otimes2}$ に一度だけ現れるので、$a$ と $b$ の交差項は消える。$w_{[1,1,1]}=\tfrac13\|a\|^2$ と $w_{[2,1]}\ge\tfrac23\|a\|^2$ から不等式を得る。
+十分性：不等式の定める三角形の頂点 $(w_{[3]},w_{[2,1]},w_{[1,1,1]})=(1,0,0),(0,1,0),(0,\tfrac23,\tfrac13)$ は、$\Omega_{[3]}$, $\Omega_{[2,1]}$, および $e_1\otimes\varepsilon$（$\varepsilon$ は $e_2,e_3$ の反対称対）の平均に対応し、いずれも biseparable である。
+$n\ge4$ の領域は本稿では扱わない。
+\end{remark}
+
+\begin{remark}[数値検証]\label{rem:column-numerics}
+\texttt{tools/numerics/verify\_column\_criterion.py} は、$n\le6$ の $10$ 組の $(n,d)$ で $P_\lambda\psi_\lambda=\psi_\lambda$ を整数演算で、\Cref{cor:rows-columns,cor:simplex-d-less-n} の組合せ部分を $n\le9$ で確認する。また $n\le5$ の $7$ 組の $(n,d)$ で、型 $\pi$ の積ベクトルにわたる $\langle\psi|P_\lambda|\psi\rangle$ の最大値を局所探索し、値 $1$ に達する型が定理の条件と一致することを見る。さらに $n=3$ について、\Cref{rem:column-scope} の不等式と三角形の第三の頂点を $d=3,4$ で確認する。局所探索は最大値の下界を与えるだけなので、$(\Rightarrow)$ の根拠は上の証明である。
+\end{remark}

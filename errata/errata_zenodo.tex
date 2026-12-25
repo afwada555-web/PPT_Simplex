@@ -1,0 +1,240 @@
+% 公開済み PDF（Zenodo）の正誤表。数値と反例は tools/numerics/verify_errata.py で検証する。
+\documentclass[10.5pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=22mm]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem*{prop}{命題}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\PPPT}{\mathcal P_{\mathrm{PPT}}}
+\newcommand{\BISEP}{\mathrm{BISEP}}
+\newcommand{\FSEP}{\mathrm{FSEP}}
+\newcommand{\rec}[1]{\href{https://zenodo.org/records/#1}{#1}}
+\newcommand{\place}[1]{\par\smallskip\noindent\textbf{箇所}\quad #1\par}
+\newcommand{\printed}[1]{\noindent\textbf{誤}\quad #1\par}
+\newcommand{\fixed}[1]{\noindent\textbf{正}\quad #1\par}
+\newcommand{\why}[1]{\noindent\textbf{理由}\quad #1\par\smallskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\title{公開 PDF の正誤表\\\large 4-qutrit Young 対角状態の系列と「Survey of PPT」の系列}
+\author{和田一紘}
+\date{2026 年 12 月 25 日}
+\begin{document}
+\maketitle
+
+\section*{要約}
+Zenodo で公開した 15 版の主な主張、数値、引用を照合し、見つかった誤りを三段階に分けた。逐語の校正ではない。
+\begin{itemize}
+\item \textbf{A（主張が変わる）}：A1--A5。A1 と A2 は「Survey of PPT」の主定理の前提に関わる。
+\item \textbf{B（記述・証明・引用の訂正）}：B1--B11。結論は変わらない。
+\item \textbf{C（位置づけと状況の更新）}：C1--C4。
+\end{itemize}
+次の結果はこの正誤表の影響を受けない：13 本の不等式 $f_1,\dots,f_7,g_1,\dots,g_6$、6 頂点 $V_1,\dots,V_6$、七つの二分割の PPT 条件が $12|34$ と $1|234$ の二つに帰着すること、$\rho(\PPPT)\subset\BISEP$、$V_2\in\BISEP\setminus\FSEP$。
+
+重みは $w=(w_4,w_{31},w_{22},w_{211})$ の順に書く。
+
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+版（ファイル） & レコード & A & B・C\\\midrule
+PPT\_Note\_2025（初版） & \rec{18005754} & --- & B9, B10\\
+PPT\_Note\_2025\_ver2.0 & \rec{18054307} & --- & B7, B9, B10\\
+PPT\_ver3\_0 & \rec{18100719} & A3 & B1, B7, B9, B10, C1\\
+PPT\_ver4\_0 & \rec{18112966} & A3 & B1, B7, B9, B10, C1\\
+PPT\_ver6\_0, ver6.1 & \rec{18139903}, \rec{18143256} & ---（A3 は訂正済み） & B9, B10, C1\\
+PPT\_ver6.7 & \rec{18210273} & --- & B9, B10, C1\\
+PPT\_ver7.0 & \rec{18390492} & --- & B2, B9, B10, C1\\
+問題意識 & \rec{20316151} & A4 & B2, B3, B4, B5, B9\\
+kettei\_en & \rec{20469559} & A4, A5 & B2, B4, B5, B9, C1\\
+Brauer polytope 予想 & \rec{20542277} & --- & B9, C2\\
+main\_21 & \rec{21000644} & --- & B6, B9, B11, C3\\
+Survey v01 & \rec{18257136} & A1, A2 & B6, B8\\
+Survey v02, v03（同一ファイル） & \rec{18390389}, \rec{18390581} & A1, A2 & B6, C4\\
+\bottomrule\end{tabular}\end{center}
+GitHub の PPT\_Simplex に置いた \texttt{4-qutrit\_PPT\_Note\_2025.pdf} は初版と文言が一部異なる版で、同じ訂正が当てはまる。
+
+\section{A：主張が変わる誤り}
+
+\subsection*{A1. Survey：部分転置は積の順序を逆にしない}
+\place{v01：式 (14)、補題 5.1、系 5.2、定理 5.5（5, 9--12 頁）。v02・v03：式 (6)、補題 5.3、系 5.4、系 5.8（3, 6, 8 頁）。概要の「第 2 の結論」。}
+\printed{$(AB)^{T_X}=B^{T_X}A^{T_X}$。したがって $\rho$ が $S_n$ 不変なら $\rho^{T_X}$ は $U_\sigma^{T_X}$ と可換で、$\rho^{T_X}\in\mathcal C^{(d)}_{p,q}$。}
+\fixed{この等式は全転置で成り立ち、部分転置では一般に成り立たない。$S_n$ 不変性から従う可換性は $U_\tau$（$\tau\in K=S_p\times S_q$）とのものに限る。}
+\why{反例は $n=2$, $d=2$, $p=q=1$ にある。$\rho=|00\rangle\langle00|$ は $S_2$ 不変で $\rho^{T_1}=\rho$ である。交換演算子 $F$ の部分転置は $F^{T_1}=|\Omega\rangle\langle\Omega|$, $|\Omega\rangle=|00\rangle+|11\rangle$ なので
+\[\rho^{T_1}F^{T_1}-F^{T_1}\rho^{T_1}=|00\rangle\langle11|-|11\rangle\langle00|\neq0 .\]
+全転置は行列全体を鏡に映すので積の順序が逆になる。部分転置は左半分だけを鏡に映す操作で、左の順序だけが逆になり、右の順序は元のまま残る。左右の因子が絡む積では順序の逆転を一つの式で書けない。}
+
+\textbf{差し替える命題}\quad 状態の対称性を二つに分けると、ブロック還元はそれぞれ次の形で成り立つ。
+\begin{prop}
+$|X|=p$, $|X^c|=q$, $K=S_p\times S_q$ とする。
+\begin{enumerate}
+\item[(a)] $\rho$ が $S_n$ 不変なら
+$\displaystyle \rho^{T_X}\cong\bigoplus_{\alpha\vdash p,\ \beta\vdash q,\ \ell(\alpha),\ell(\beta)\le d} I_{V_\alpha\otimes V_\beta}\otimes Y_{\alpha\beta}$,\quad $Y_{\alpha\beta}\in\End(W_\alpha\otimes W_\beta)$。\\ PPT $\Leftrightarrow$ すべての $Y_{\alpha\beta}\succeq0$。ブロックの大きさは $\dim W_\alpha\cdot\dim W_\beta$ で、$d$ を固定すれば $n$ の多項式で抑えられる。
+\item[(b)] $\rho$ が $U^{\otimes n}$ 不変なら $\rho^{T_X}\in\mathcal A^{(d)}_{p,q}\cong\bigoplus_b\End(\Delta_b)\otimes I_{M_b}$。ブロックの大きさは $\dim\Delta_b$ である（$\dim M_b$ ではない）。
+\item[(c)] $\rho$ が両方の不変性をもつ（Young 対角）なら、ブロックは組 $(\alpha,\beta,b)$ で番号づけられ、大きさは $\overline{W_\alpha}\otimes W_\beta$ に含まれる $W_b$ の重複度 $m^b_{\alpha\beta}$ である。$\min(p,q)\le2$ または $d\le2$ なら $m^b_{\alpha\beta}\le1$ で、PPT 条件は有限個の線形不等式になる。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\tau\in K$ に対し $U_\tau=U_{\tau_1}\otimes U_{\tau_2}$ は実行列なので $(U_\tau\rho U_\tau^\dagger)^{T_X}=U_\tau\rho^{T_X}U_\tau^\dagger$。よって $\rho^{T_X}\in\End_K(H)$ であり、$X$ と $X^c$ に Schur--Weyl 双対性を使う。
+(b) Schur--Weyl 双対性から $\rho\in\mathrm{span}\{U_\sigma\}$。線形写像 $T_X$ を施すと $\rho^{T_X}\in\mathrm{span}\{U_\sigma^{T_X}\}=\mathcal A^{(d)}_{p,q}$。
+(c) (a) と (b) から $\rho^{T_X}$ は $K$ と $\overline U^{\otimes p}\otimes U^{\otimes q}$ の両方と可換である。Schur の補題により、ブロックは $V_\alpha\otimes V_\beta\otimes W_b$ の重複度空間に作用する。$\min(p,q)\le2$ なら $\alpha,\beta$ の一方が一行または一列の図形なので Pieri の規則から、$d\le2$ なら Clebsch--Gordan の規則から、重複度は 1 以下である。
+\end{proof}
+$n=6$, $d=3$, $p=q=3$ のとき、(a) の大きさは $1,8,10,64,80,100$、(b) の大きさは Survey 表 1 の並びで $1,2,2,9,7,7,17,6$ となる。
+
+\textbf{影響}\quad v01 の定理 5.5 と v02・v03 の系 5.8 は、書かれた仮定（$S_n$ 不変）では成り立たない。v02・v03 の定理 5.7 は CommutesPT を仮定に置いているので正しい。ただし $S_n$ 不変性は CommutesPT を導かない。Littlewood--Richardson 係数の定理 4.1 と定理 4.3 は正しく、その「線形側」は (c) により Young 対角状態の PPT 条件の線形性として意味をもつ。
+
+\subsection*{A2. Survey：重複度 1 から線形化は従わない}
+\place{v01：定理 4.6（9 頁）。v02・v03：仮定 5.10 (i) と系 5.11（9 頁）。}
+\printed{任意の $S_n$ 不変状態の PPT 条件がスカラー線形不等式になる $\Leftrightarrow$ $c^\lambda_{\alpha\beta}\le1$。}
+\fixed{$\Leftarrow$ は偽。$c^\lambda_{\alpha\beta}\le1$ から線形性が従うのは Young 対角状態である（A1 の命題 (c)）。}
+\why{$n=2$ では常に $c^\lambda_{\alpha\beta}\le1$ である。$d=2$ の $S_2$ 不変状態
+\[\rho=a|00\rangle\langle00|+b|11\rangle\langle11|+c(|01\rangle\langle01|+|10\rangle\langle10|)+z|00\rangle\langle11|+\bar z|11\rangle\langle00|,\quad a+b+2c=1\]
+の PPT 条件は $|z|\le c$ で、$z$ 平面の円板を定める。有限個の線形不等式では書けない。証明の誤りは、$\rho^{T_X}$ のブロックの大きさを $c^\lambda_{\alpha\beta}$ と同一視した点にある。仮定 5.10 (i) の「すべての $b$ で $\dim M_b=1$」も、$\dim M_b=\dim W_b$ なので $d\ge2$ では成り立たない（Survey 自身の表 1 に $64,35,\dots$ とある）。}
+
+\subsection*{A3. ver3.0・ver4.0：重心 $(\frac14,\frac14,\frac14,\frac14)$ は PPT ではない}
+\place{ver3.0：定理 5、系 7（24--25 頁）。ver4.0：定理 6、系 8（27 頁）。両版の概要・導入・結論にある「Vertex 1」。}
+\printed{$w_{V1}=(\frac14,\frac14,\frac14,\frac14)$ はすべての PPT 条件を満たし、PPT entangled である。}
+\fixed{この点は $1|234$ カットで NPT であり、PPT 多面体の頂点でもない。PPT かつ非完全分離な点の例は $V_2=(7,48,24,36)/115$ である。}
+\why{代入したのは $f_1,\dots,f_5$ だけだった。$g_4=-7w_{22}+8w_{31}+2w_4-2$ に代入すると $g_4=-\frac54<0$。$81\times81$ の部分転置の最小固有値も $-0.00868$ となる。\textbf{ver6.0 と ver6.1 の 12 節はこの点を既に訂正し}、Vertex 1 を $(7,48,24,36)/115$ と定義し直している（後の版の $V_2$）。}
+
+\subsection*{A4. 問題意識・kettei\_en：Werner 状態の PPT の境界}
+\place{問題意識 式 (6)（2 頁）。kettei\_en Part I の 2 節（3 頁）。}
+\printed{$w_1\le d/(d^2-1)$}
+\fixed{$w_1\le\frac12$（$d$ によらない）}
+\why{$\rho=w_0\frac{2}{d(d+1)}\frac{1+F}2+w_1\frac{2}{d(d-1)}\frac{1-F}2$ と $F^{T}=d\,|\phi^+\rangle\langle\phi^+|$ から、$\rho^{T}$ の $\phi^+$ での固有値は
+\[w_0\frac{1+d}{d(d+1)}+w_1\frac{1-d}{d(d-1)}=\frac{w_0-w_1}{d}=\frac{1-2w_1}{d}.\]
+$\phi^+$ の直交補空間での固有値は正である。印刷値は $d=2$ で $\frac23$、$d=3$ で $\frac38$ となり、どちらも $\frac12$ と合わない。main\_21 の値は正しい。}
+
+\subsection*{A5. kettei\_en：「PPT = biseparable」ではない}
+\place{18 節 Conclusion（19 頁）。}
+\printed{For this class PPT = biseparable, and no bound-entangled state appears.}
+\fixed{この族では PPT $\Rightarrow$ biseparable で、逆は成り立たない。PPT かつ GME の状態はない。PPT かつ非完全分離な状態はある。}
+\why{Young 対角状態の中では、三つの集合が次の順に入れ子になる。
+\[\text{完全分離可能}\ \subsetneq\ \text{全カットで PPT}\ \subsetneq\ \text{biseparable}=\text{Young 対角状態の全体}\]
+二つの $\subsetneq$ のそれぞれに、間にある状態の例がある。
+\begin{center}\small
+\begin{tabular}{lccc}\toprule
+状態 & 完全分離可能 & 全カットで PPT & biseparable\\\midrule
+$V_6$：$\Omega_{[4]}$（積状態 $|v\rangle^{\otimes4}$ の平均） & はい & はい & はい\\
+$V_2=(7,48,24,36)/115$ & \textbf{いいえ} & はい & はい\\
+$\Omega_{[2,1,1]}$：$w=(0,0,0,1)$ & いいえ & \textbf{いいえ}（$f_4=-2$） & はい\\
+\bottomrule\end{tabular}\end{center}
+(1) \textbf{前半の「PPT = biseparable」}。等しいなら、三行目の $\Omega_{[2,1,1]}$ は存在しない。この族では全状態が biseparable なので、PPT は biseparable より強い条件である。
+(2) \textbf{後半の「no bound-entangled state」}。「エンタングル」には二つの読み方がある。
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+「エンタングル」の意味 & PPT かつエンタングルな状態 & 印刷された文\\\midrule
+biseparable でない（GME） & ない & 正しい\\
+完全分離可能でない & ある（$V_2$） & 誤り\\
+\bottomrule\end{tabular}\end{center}
+同じ論文の Part I は「PPT を満たすエンタングル状態」を bound entangled と呼び、定理 7.4 は $V_2$ がそれに当たることを示している。どちらの意味かを書かないと、18 節は定理 7.4 と食い違う。}
+
+\section{B：記述・証明・引用の訂正}
+
+\subsection*{B1. ver3.0・ver4.0：$h_{\mathrm{SEP}}(c)=\frac1{19}$ の証明}
+\place{ver3.0：14 節、補題 9--11（23--24 頁）。ver4.0：14.2--14.3 節、補題 10--12、系 7（24--25 頁）。}
+\printed{積状態を平均すると Gram 行列は $G(r,s)$ の形になり、qutrit なので $\det G(r,s)=0$。}
+\fixed{平均した Gram 行列は、qutrit のベクトル 4 本の Gram 行列とは限らない。$\frac1{19}$ の根拠には、平均しない Gram 行列を使う ver6.0 以降の証明を使う。}
+\why{$(\psi_1,\psi_2,\psi_3,\psi_4)=(e_0,e_0,e_1,e_2)$ を粒子 2 を固定する $S_3$ で平均すると $(r,s)=(\frac13,0)$ で、$\det G=\frac23\ne0$、階数は 4 になる。類和の期待値は $G$ の成分の 2 次以上の式なので、平均した $G$ から計算した値とも一致しない。\textbf{値 $\frac1{19}$ は、積状態での数値最大化（$0.0526315789$）と一致する。} $V_2$ での値は $\frac{47}{437}>\frac1{19}$ である。}
+
+\subsection*{B2. 問題意識・kettei\_en・ver7.0：Lean が証明した範囲}
+\place{問題意識 2.3 節（6 頁）。kettei\_en の概要（1 頁）、定理 7.3--7.4（5 頁）、16 節（17 頁）。ver7.0 の 10 節（20--21 頁）。}
+\printed{All main results are machine-proved in Lean 4.／3 ステップはすべて Lean 4 で機械検証されている。}
+\fixed{当時の Lean が証明したのは重みベクトルに関する主張である：不等式の代数計算、$\PPPT$ の凸包表示、頂点の重みが 6 アトムの重みの凸結合になること、$V_2$ の swap 値。}
+\why{次の三つは当時の Lean に含まれない。(i) $f_i,g_j\ge0$ と部分転置の半正定値性の同値。(ii) 重みの凸結合から密度行列の biseparability への移行。(iii) 完全分離状態での $\Tr(S\rho)\ge\frac23$（\texttt{not\_fully\_separable\_wV2} は \texttt{SwapAssumptions} としてこれを仮定に置く）。(ii) に当たる作用素の主張 $\rho(\Delta)\subset\BISEP$ は、2026 年 12 月に形式化した（同梱の \texttt{lean\_ppt}）。(i) と (iii) は TeX の証明による。}
+
+\subsection*{B3. 問題意識：固有値の数え方}
+\place{2.1 節（5 頁）。}
+\printed{81 個の固有値が $7+6=13$ 種類に集約される。}
+\fixed{カットごとに 81 個の固有値があり、$12|34$ では 7 種類、$1|234$ では 6 種類に集約される。}
+\why{13 は二つのカットの不等式の本数の和である。}
+
+\subsection*{B4. 問題意識・kettei\_en：「$3\times3$ 以上の系」}
+\place{問題意識 1.6 節（4 頁）と 2.4 節の末尾（6 頁）。kettei\_en 1 節（3 頁）。}
+\printed{（bound entangled 状態は）$3\times3$ 以上の系では存在しうる。／$3\times3$ 以上の系特有の現象の実例である。}
+\fixed{二体では $2\times4$ から存在する。多体では量子ビット三つでも、全カットで PPT かつ非完全分離な状態がある。「$3\times3$ 以上の系特有の」は削除する。}
+\why{$2\times4$ は P. Horodecki, Phys. Lett. A \textbf{232}, 333 (1997)。三つの系で、どの二分割でも分離可能でありながら完全分離可能でない状態は Bennett et al., Phys. Rev. Lett. \textbf{82}, 5385 (1999)。}
+
+\subsection*{B5. 問題意識・kettei\_en：文献 [3]}
+\place{問題意識 7 頁、kettei\_en 19 頁。}
+\printed{M. Horodecki, P. Horodecki, Reduction criterion \dots, Phys. Rev. A \textbf{59}, 4206 (1999)}
+\fixed{M. Horodecki, P. Horodecki, R. Horodecki, Mixed-state entanglement and distillation: is there a ``bound'' entanglement in nature?, Phys. Rev. Lett. \textbf{80}, 5239--5242 (1998)}
+\why{bound entanglement を導入した論文は後者である。}
+
+\subsection*{B6. main\_21 と Survey：書誌}
+\begin{itemize}
+\item main\_21（58 頁）：Cox--De Visscher (2011) は arXiv:0907.2543 $\to$ \textbf{arXiv:1009.4064}。Cox--De Visscher--Martin (2009) は arXiv:0712.1735 $\to$ \textbf{arXiv:math/0601387}。印刷された番号は別の論文を指す。
+\item Survey [2]：Alison Cox $\to$ \textbf{Anton Cox}。
+\item Survey [9]：Dmytro Grinko, University of Latvia, 2024 $\to$ \textbf{Dmitry Grinko, University of Amsterdam, 2025}（ILLC Dissertation Series DS-2025-02）。
+\end{itemize}
+
+\subsection*{B7. ver2.0・ver3.0・ver4.0：PPT 領域の割合}
+\place{数値実験の節。ver2.0 12 頁、ver3.0 26 頁、ver4.0 28 頁。}
+\printed{Young 単体内部から一様に生成した $10^5$ 個のうち PPT は約 7.1\%。}
+\fixed{一様な標本なら約 9.2\%。体積比は $\frac{34101}{370300}\approx0.0921$。}
+\why{$[0,1]$ の一様乱数 4 個を和で割ると、点は単体の上で一様に分布しない。この方法では 7.2\% 前後となり、印刷値に近い。当時のコードは確認していないので、原因は推定である。}
+
+\subsection*{B8. Survey v01：命題 1.2 の説明}
+\place{1.1 節（4 頁）。}
+\printed{PPT-mix の双対錐を「全分割に対する PPT 条件の交わり」として具体化する。}
+\fixed{命題が与えるのは $\mathcal K_{\mathrm{mix}}$ の双対錐である。$\mathcal K_{X|X^c}$ は $A\succeq0$ を課さないので、$\mathcal K_{\mathrm{mix}}$ は PPT-mix を含む錐であり、PPT-mix 自体とは限らない。}
+\why{PPT-mix の witness は、各 $X$ について $W=P_X+Q_X^{T_X}$（$P_X,Q_X\succeq0$）と書ける $W$ である（Jungnitsch--Moroder--Gühne, Phys. Rev. Lett. \textbf{106}, 190502 (2011)）。命題 1.2 の witness は $P_X=0$ の場合に当たり、検出力は同じか弱い。}
+
+\subsection*{B9. 初版--ver7.0・問題意識・kettei\_en・予想・main\_21：$H_4=f_3f_4$ の説明}
+\place{「交差分割 $13|24$」の節と概要（初版は 5.3 節と 6.3 節）。問題意識 式 (36)。kettei\_en の定理 7.2 と 15.3。main\_21 の命題 8 と付録 A。}
+\printed{$13|24$ では $[3,1]$ と $[2,1,1]$ の成分に $2\times2$ ブロック $B=C\,\mathrm{diag}(f_3,f_4)\,C^{\top}$ が現れ、$\det B=f_3f_4$ と因数分解する。よって $13|24$ は新しい条件を生まない。}
+\fixed{$\rho(w)^{T_{13}}=U_{(23)}\,\rho(w)^{T_{12}}\,U_{(23)}^\dagger$ なので、$13|24$ と $12|34$ の固有値は重複度まで一致する。よって $13|24$ は新しい条件を生まない。ブロック $B$ と $H_4$ は要らない。}
+\why{結論「新しい条件を生まない」は正しい。説明に使った $2\times2$ ブロックは、部分転置の構造から決まるブロックではない。固有値 $f_3/180$ の固有空間は 27 次元、$f_4/18$ の固有空間は 1 次元で、$\overline U^{\otimes2}\otimes U^{\otimes2}$ の作用ではそれぞれ別の既約表現（27 次元の表現と自明表現）になる。Schur の補題から、$\rho^{T_{13}}$ はこの二つを混ぜない。$27$ 次元の空間から一本のベクトルを選べば $2\times2$ 行列を作れるが、選び方は対称性から決まらず、残る 26 次元はこの行列に現れない。初版が $H_3=f_3^2$ として挙げる 13 個のブロックが、残る 26 次元に当たる。固有値の分母も $180$ と $18$ で異なり、共通の倍率では $\mathrm{diag}(f_3,f_4)$ にならない。}
+
+\subsection*{B10. 初版--ver7.0：部分転置が可換であることの証明}
+\place{「重複度フリー」の節と、PPT 特性付けの定理の証明（初版は命題 2 と 4.3 節、5.2 節）。}
+\printed{主要分割では $V_\lambda\!\downarrow_K$ が重複度をもたないので、$\mathcal A_X=\mathrm{alg}\langle\Omega_\lambda^{T_X}\rangle$ は可換である。}
+\fixed{$\Omega_\lambda^{T_X}$ は $K=S_X\times S_{X^c}$ と $M(U)=\overline U^{\otimes X}\otimes U^{\otimes X^c}$ の両方と可換である。この二つの作用による同時分解が重複度をもたないので、$\mathcal A_X$ は可換である。}
+\why{部分転置のあとでは $S_4$ の作用が残らず、$V_\lambda$ による分解は保たれない。$V_\lambda\!\downarrow_K$ の重複度からは $\Omega_\lambda^{T_X}$ どうしの積について何も言えない。必要なのは $M(U)$ の対称性である。$12|34$ で組 $(\mu,\alpha)$ は 9 個、$1|234$ で 6 個あり、どれも一度だけ現れる（Pieri の規則）。固有値が $w$ の一次式であるという結論と、係数は変わらない。kettei\_en と main\_21 は、$M(U)$ の対称性を使う証明に改めてある。}
+
+\subsection*{B11. main\_21：補題 5 の Step 1}
+\place{27--28 頁、式 (12)。}
+\printed{$(U_\pi\rho U_\pi^\dagger)^{T_X}=U_\pi\rho^{T_X}U_\pi^\dagger$（すべての $\pi$）}
+\fixed{Step 1 を削除する。$(U_\pi\rho U_\pi^\dagger)^{T_{\pi(X)}}=U_\pi\rho^{T_X}U_\pi^\dagger$ は因子の並べ替えから従う。}
+\why{印刷された式は、$\pi$ が $X$ を $X$ に移すときには成り立ち、一般には成り立たない。反例は $n=2$, $X=\{1\}$, $\pi=(1\,2)$, $\rho=|{+i}\rangle\langle{+i}|\otimes|0\rangle\langle0|$ である。左辺は $|0\rangle\langle0|\otimes|{+i}\rangle\langle{+i}|$、右辺は $|0\rangle\langle0|\otimes|{-i}\rangle\langle{-i}|$ になる。補題 5 の結論は Step 2 と Step 3 だけで従う。}
+
+\section{C：位置づけと状況の更新}
+\begin{description}
+\item[C1. 新規性の表現] ver3.0--ver7.0 の「線形不等式として書き下した点が新規性である」と、kettei\_en の表（3 頁）の no explicit inequality was known は、次に改める。「同じ状態族は Rico, Grinko, Krebs, Zaw（arXiv:2511.13822, Phys. Rev. Lett. \textbf{137}, 100203 (2026)）が扱い、$d=4$ の fully-PPT 多面体の頂点と不等式を数値で与えている。本稿の内容は $d=3$ の場合の証明付きの有理表示である。」
+\item[C2. 予想 4（Brauer polytope 予想、1 頁）] 「一般の $(n,d)$ でも $\rho(\Delta_{n,d})$ の PPT 条件は線形不等式で書ける」は、$n\le5$ または $d=2$ では A1 の命題 (c) から成り立つ。$n=6$, $d=3$ の $3|3$ カットでは $m^b_{\alpha\beta}=2$ となるブロックが残り、数値計算では境界が曲がる。この場合に予想が偽であることの証明はまだない。同じ理由で、Survey の「Young 対角切断なら各ブロックがスカラーになり線形不等式に落ちる」（v01 13 頁、v02 10 頁）も $n=6$, $d=3$ では根拠がない。
+\item[C3. main\_21 の P7（54 頁）と Lean の記述] 「PPT が biseparability を保証する稀な現象」という説明は外す。Young 対角状態は PPT によらずすべて biseparable である。$\sigma$-拡張での PPT かつ GME な状態の存在は、当時は未解決と書いたが、その後、有理数の証明書付きの例を得た（同梱の \texttt{main\_ext}）。Lean の「作用素レベルは未形式化」は B2 のとおり更新する。
+\item[C4. Survey の v02 と v03] 二つのレコードの PDF は同一である（SHA-256 が一致）。v03 で差し替える予定だったファイルがあれば、確認が必要である。
+\end{description}
+
+\section{English replacement text for kettei\_en}
+\textbf{Abstract.} Replace ``All main results are machine-proved in Lean 4'' with:
+\begin{quote}
+The statements about weight vectors (the vertex description of the PPT polytope, the convex decompositions of the six vertices into atom weights, and the swap value of $V_2$) are checked in Lean 4. The equivalence between the 13 inequalities and positivity of the partial transposes, the passage from weights to density operators, and the bound $\Tr(S\rho)\ge 2/3$ for fully separable states are proved in the text and are not covered by this Lean development.
+\end{quote}
+\textbf{Section 1.} Replace ``but for $3\times3$ and larger, and for multipartite systems, it is only necessary'' with:
+\begin{quote}
+but for all other bipartite dimensions (already for $2\times4$) and for multipartite systems (already for three qubits) it is only necessary
+\end{quote}
+\textbf{Section 2.} Replace $w_1\le d/(d^2-1)$ with:
+\begin{quote}
+$w_1\le 1/2$ for every $d\ge2$, because the eigenvalue of the partial transpose on the maximally entangled vector is $(1-2w_1)/d$
+\end{quote}
+\textbf{Table in Section 3.} Replace ``no explicit inequality was known'' with:
+\begin{quote}
+numerical polytope for $d=4$ in Rico et al., arXiv:2511.13822; explicit inequalities with proof for $d=3$ in this work
+\end{quote}
+\textbf{Sections 7 and 15.} Replace the derivation of the $13|24$ condition from $H_4=f_3f_4$ with:
+\begin{quote}
+Since $\rho(w)^{T_{13}}=U_{(23)}\,\rho(w)^{T_{12}}\,U_{(23)}^\dagger$, the cuts $13|24$ and $12|34$ have the same eigenvalues with the same multiplicities, so $13|24$ gives no new condition.
+\end{quote}
+\textbf{Section 16.} Replace ``3 steps, all Lean-verified'' with ``3 steps; the weight-level part of each step is checked in Lean''.
+
+\textbf{Section 18.} Replace ``For this class PPT = biseparable, and no bound-entangled state appears'' with:
+\begin{quote}
+For this class PPT across all bipartitions implies biseparability, so no state in the class is both PPT and genuinely multipartite entangled. The converse fails: every Young-diagonal state is biseparable, including states that are not PPT. The vertex $V_2$ is PPT across all bipartitions but not fully separable.
+\end{quote}
+\textbf{Reference [3].} M. Horodecki, P. Horodecki, and R. Horodecki, Mixed-state entanglement and distillation: is there a ``bound'' entanglement in nature?, Phys. Rev. Lett. \textbf{80}, 5239--5242 (1998).
+
+\section{検証}
+数値と反例は 同梱の \texttt{verify\_errata.py} で確認できる（numpy のみ、10 秒程度）。この照合は誤りの網羅を保証しない。特に Survey v01 の 6.1 節の $2\times2$ 行列と、Brauer polytope 予想の版の係数表は再計算していない。
+\end{document}

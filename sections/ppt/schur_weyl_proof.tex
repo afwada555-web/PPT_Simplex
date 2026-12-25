@@ -1,0 +1,292 @@
+\section{Schur--Weyl 双対性の証明}\label{sec:schur-weyl-proof}
+
+本節では，本稿全体で繰り返し用いる Schur--Weyl 双対性
+$\mathcal H=\bigoplus_\lambda V_\lambda\otimes U_\lambda(d)$
+（\Cref{def:schur-weyl-inv} で導入した形）を正当化する。$n=4$, $d=3$ への
+特殊化と Young 射影子の所在は \Cref{sec:state-space} で述べる。
+
+\subsection{可換子代数の生成：補題群}\label{sec:sw-generator-lemmas}
+
+主張「$\{g^{\otimes n}:g\in U(d)\}$ の線形包が $\End_{S_n}(\mathcal H)$ 全体に一致する
+（$U(d)$ が $S_n$ の可換子代数を生成する）」を，引用に頼らず
+\Cref{lem:commutant-sym-iso}, \Cref{lem:polarization}, \Cref{lem:unitary-zariski},
+\Cref{cor:unitary-power-span} の 4 段に分けて証明する。
+
+\begin{lemma}[可換子代数と対称テンソル]\label{lem:commutant-sym-iso}
+標準同型 $\End(\mathcal H)\cong\End(\mathbb C^d)^{\otimes n}$ の下で
+\[
+  \End_{S_n}(\mathcal H)
+  = \mathrm{Sym}^n\bigl(\End(\mathbb C^d)\bigr)
+  := \Pi_{\mathrm{sym}}\bigl(\End(\mathbb C^d)^{\otimes n}\bigr),
+  \qquad
+  \Pi_{\mathrm{sym}} := \frac{1}{n!}\sum_{\pi\in S_n}\mathrm{Ad}_{U_\pi}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1（共役作用はテンソル因子の置換）}．
+基底計算
+\(
+U_\pi(v_1\otimes\cdots\otimes v_n) = v_{\pi^{-1}(1)}\otimes\cdots\otimes v_{\pi^{-1}(n)}
+\)
+から，$X_1,\dots,X_n\in\End(\mathbb C^d)$ に対して
+\[
+  U_\pi\,(X_1\otimes\cdots\otimes X_n)\,U_\pi^{-1}
+  = X_{\pi^{-1}(1)}\otimes\cdots\otimes X_{\pi^{-1}(n)}.
+\]
+すなわち $\mathrm{Ad}_{U_\pi}$ は $\End(\mathbb C^d)^{\otimes n}$ のテンソル因子を置換する。
+
+\emph{Step 2（可換子 = 固定部分空間）}．
+$T\in\End(\mathcal H)$ について
+\[
+  T\in\End_{S_n}(\mathcal H)
+  \iff U_\pi T U_\pi^{-1} = T\ (\forall\pi)
+  \iff \Pi_{\mathrm{sym}}(T) = T,
+\]
+最後の同値は群平均が固定部分空間への射影であることによる
+（$\Leftarrow$：$\mathrm{Ad}_{U_\pi}\Pi_{\mathrm{sym}} = \Pi_{\mathrm{sym}}$；
+$\Rightarrow$：固定なら平均は不変）。Step 1 より固定部分空間は
+$\mathrm{Sym}^n(\End(\mathbb C^d))$。
+\end{proof}
+
+\begin{lemma}[偏極恒等式]\label{lem:polarization}
+$W$ を有限次元 $\mathbb C$-ベクトル空間とすると
+\[
+  \mathrm{Sym}^n W = \mathrm{span}_{\mathbb C}\{w^{\otimes n}:w\in W\}.
+\]
+\end{lemma}
+
+\begin{proof}
+$\supseteq$ は $w^{\otimes n}$ が対称テンソルであることから従う。$\subseteq$ を示す。
+$w_1,\dots,w_n\in W$ に対し恒等式
+\begin{equation}\label{eq:polarization-identity}
+  \sum_{\varepsilon\in\{0,1\}^n}(-1)^{\,n-|\varepsilon|}
+  \Bigl(\sum_{i=1}^n \varepsilon_i w_i\Bigr)^{\otimes n}
+  = \sum_{\pi\in S_n} w_{\pi(1)}\otimes\cdots\otimes w_{\pi(n)}
+\end{equation}
+が成り立つ（$|\varepsilon| := \sum_i\varepsilon_i$）。実際，左辺を展開すると
+\[
+  \sum_{f\colon[n]\to[n]}
+  \Bigl(\sum_{\varepsilon}(-1)^{\,n-|\varepsilon|}\prod_{k=1}^n \varepsilon_{f(k)}\Bigr)\,
+  w_{f(1)}\otimes\cdots\otimes w_{f(n)},
+\]
+内側の和は，$\prod_k\varepsilon_{f(k)}\neq 0$ が「$\varepsilon_j=1\ (\forall j\in J)$,
+$J:=\mathrm{im}\,f$」と同値であることから，残り $n-|J|$ 座標 $\varepsilon'$ の和
+\[
+  \sum_{\varepsilon'\in\{0,1\}^{[n]\setminus J}}(-1)^{\,(n-|J|)-|\varepsilon'|}
+  = (1-1)^{\,n-|J|}
+\]
+（二項定理）に等しい。これは $J\subsetneq[n]$ で $0$，$f$ が全単射（$J=[n]$）で $1$。
+ゆえに全単射 $f=\pi$ の項だけが残り \eqref{eq:polarization-identity} を得る。
+
+ここで $\Pi_{\mathrm{sym}}$ を $W^{\otimes n}$ 上の因子置換作用の平均と定める
+（$W=\End(\mathbb C^d)$ のときは \Cref{lem:commutant-sym-iso} の $\mathrm{Ad}$-平均と
+Step 1 を通じて一致する）。\eqref{eq:polarization-identity} の右辺は
+$n!\,\Pi_{\mathrm{sym}}(w_1\otimes\cdots\otimes w_n)$ であり，
+$\mathrm{Sym}^n W = \Pi_{\mathrm{sym}}(W^{\otimes n})$ は
+$\Pi_{\mathrm{sym}}(w_1\otimes\cdots\otimes w_n)$ 型の元で張られる。各々が
+\eqref{eq:polarization-identity} 左辺の $\frac{1}{n!}$ 倍，すなわち
+$\{w^{\otimes n}\}$ の線形結合で書けるので $\subseteq$ が従う。
+\end{proof}
+
+\begin{example}[$n=2$ の偏極恒等式]\label{ex:polarization-n2}
+\Cref{lem:polarization} の $n=2$ の場合を具体的に展開する。$W$ を $\mathbb C$ 上の有限次元ベクトル空間，$w_1, w_2 \in W$ とする。
+
+\emph{Step 1（恒等式 \eqref{eq:polarization-identity} の左辺）}．
+$\varepsilon = (\varepsilon_1, \varepsilon_2) \in \{0,1\}^2$ の 4 通りを列挙する：
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$\varepsilon$ & $|\varepsilon|$ & $(-1)^{2-|\varepsilon|}$ & $\bigl(\sum_i \varepsilon_i w_i\bigr)^{\otimes 2}$ \\
+\midrule
+$(0,0)$ & $0$ & $+1$ & $0$ \\
+$(1,0)$ & $1$ & $-1$ & $w_1^{\otimes 2}$ \\
+$(0,1)$ & $1$ & $-1$ & $w_2^{\otimes 2}$ \\
+$(1,1)$ & $2$ & $+1$ & $(w_1 + w_2)^{\otimes 2}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+ゆえに
+\[
+  \text{LHS} = (w_1 + w_2)^{\otimes 2} - w_1^{\otimes 2} - w_2^{\otimes 2}.
+\]
+
+\emph{Step 2（$\otimes$ の展開と右辺との一致）}．
+$(w_1 + w_2)^{\otimes 2} = w_1 \otimes w_1 + w_1 \otimes w_2 + w_2 \otimes w_1 + w_2 \otimes w_2$
+を代入：
+\[
+  \text{LHS}
+  = (w_1 \otimes w_1 + w_1 \otimes w_2 + w_2 \otimes w_1 + w_2 \otimes w_2) - w_1 \otimes w_1 - w_2 \otimes w_2
+  = w_1 \otimes w_2 + w_2 \otimes w_1.
+\]
+一方，$S_2 = \{e, (12)\}$ について
+\[
+  \text{RHS}
+  = \sum_{\pi \in S_2} w_{\pi(1)} \otimes w_{\pi(2)}
+  = w_1 \otimes w_2 + w_2 \otimes w_1,
+\]
+両辺が一致する。
+
+\emph{Step 3（対称化の明示形）}．
+$\Pi_{\mathrm{sym}} = \frac{1}{2}(\mathrm{id} + \mathrm{swap})$（$\mathrm{swap}(w_1 \otimes w_2) = w_2 \otimes w_1$）と書ける。\eqref{eq:polarization-identity} を $2! = 2$ で割って
+\[
+  \Pi_{\mathrm{sym}}(w_1 \otimes w_2)
+  = \frac{1}{2}(w_1 \otimes w_2 + w_2 \otimes w_1)
+  = \frac{1}{2}\Bigl[(w_1 + w_2)^{\otimes 2} - w_1^{\otimes 2} - w_2^{\otimes 2}\Bigr].
+\]
+すなわち，対称化された二テンソル $\Pi_{\mathrm{sym}}(w_1 \otimes w_2)$ は，鈍テンソル $w^{\otimes 2}$ 型の $3$ 個の元の線形結合で書ける。これが \Cref{lem:polarization} の $\subseteq$ の $n=2$ 版である。
+
+\emph{Step 4--5（張成と $\End(\mathbb C^d)$ への応用）}．
+Step 3 より $\mathrm{Sym}^2 W$ の任意の元は $\{w^{\otimes 2} : w \in W\}$ の線形包に属し（\Cref{lem:polarization} の $n=2$ 版），$W = \End(\mathbb C^d)$ では $X_1, X_2 \in \End(\mathbb C^d)$ について
+\[
+  \Pi_{\mathrm{sym}}(X_1 \otimes X_2)
+  = \frac{1}{2}\Bigl[(X_1 + X_2)^{\otimes 2} - X_1^{\otimes 2} - X_2^{\otimes 2}\Bigr] \in \End_{S_2}\bigl((\mathbb C^d)^{\otimes 2}\bigr),
+\]
+すなわち $S_2$ 可換子は鈍冪 $X^{\otimes 2}$ 型の線形包に一致する（\Cref{cor:unitary-power-span} の $n=2$ 版）。
+\end{example}
+
+\begin{lemma}[$U(d)$ の Zariski 稠密性]\label{lem:unitary-zariski}
+$f\colon\End(\mathbb C^d)\to\mathbb C$ を行列成分の多項式とする。
+$f(U)=0$ が全ての $U\in U(d)$ で成り立つならば，$f(X)=0$ が全ての
+$X\in\End(\mathbb C^d)$ で成り立つ。
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1（$\mathrm{GL}(d,\mathbb C)$ 上での消滅）}．
+$g\in\mathrm{GL}(d,\mathbb C)$ をとり，極分解 $g = u\,p$
+（$u\in U(d)$，$p=(g^\dagger g)^{1/2}\succ 0$）と
+スペクトル分解 $p = v\,\mathrm{diag}(\lambda_1,\dots,\lambda_d)\,v^\dagger$
+（$v\in U(d)$，$\lambda_j>0$）をとる。多項式
+\[
+  F\colon\mathbb C^d\to\mathbb C,
+  \qquad
+  F(z_1,\dots,z_d) := f\bigl(u\,v\,\mathrm{diag}(z_1,\dots,z_d)\,v^\dagger\bigr)
+\]
+を考える（行列成分が $z$ に線形ゆえ $F$ は多項式）。$|z_j|=1\ (\forall j)$ のとき
+$\mathrm{diag}(z)$ はユニタリ，ゆえに $u\,v\,\mathrm{diag}(z)\,v^\dagger\in U(d)$ で
+$F(z)=0$。すなわち $F$ はトーラス $T^d=\{|z_j|=1\}$ 上で消える。
+$F(z)=\sum_\alpha c_\alpha z^\alpha$（多重指数展開）を $z_j=e^{i\theta_j}$ に制限すると
+三角多項式 $\sum_\alpha c_\alpha e^{i\langle\alpha,\theta\rangle}=0$，指標の直交性
+\(
+c_\alpha = (2\pi)^{-d}\int_{[0,2\pi]^d} F(e^{i\theta})e^{-i\langle\alpha,\theta\rangle}\,d\theta = 0
+\)
+より $F\equiv 0$。$z=(\lambda_1,\dots,\lambda_d)$ を代入して $f(g)=F(\lambda)=0$。
+
+\emph{Step 2（$\End(\mathbb C^d)$ への拡張）}．
+$X\in\End(\mathbb C^d)$ をとる。$t\mapsto\det(X+tI)$ は $t$ の次数 $d$ の
+モニック多項式ゆえ零点は高々 $d$ 個，それ以外の $t\in\mathbb C$ で
+$X+tI\in\mathrm{GL}(d,\mathbb C)$，Step 1 より $f(X+tI)=0$。多項式
+$t\mapsto f(X+tI)$ が無限個の点で消えるので恒等的に $0$，$t=0$ で $f(X)=0$。
+\end{proof}
+
+\begin{remark}[Zariski 稠密性の位相]\label{rem:zariski-topology}
+\Cref{lem:unitary-zariski} を「$U(d)$ は $\mathrm{GL}(d,\mathbb C)$（さらに
+$\End(\mathbb C^d)$）の中で Zariski 稠密」と言い表す。ここで Zariski 位相とは，
+$\End(\mathbb C^d)\cong\mathbb C^{d^2}$ 上で「閉集合 = 行列成分の多項式族の共通零点集合」
+と定めた位相であり，$\mathrm{GL}(d,\mathbb C)$ にはその相対位相を入れる。
+これは距離位相ではない：距離位相（トレース・作用素・Hilbert--Schmidt ノルムは同値）
+では $U(d)$ はコンパクトゆえ $\mathrm{GL}(d,\mathbb C)$ で稠密で\emph{ない}。
+本節が使うのは \Cref{lem:unitary-zariski} の「$U(d)$ 上の多項式恒等式が
+$\End(\mathbb C^d)$ 全体へ延長される」事実だけであり，有限次元の線形包
+$\mathrm{span}\{g^{\otimes n}\}$ には位相は不要である。
+\end{remark}
+
+\begin{corollary}[ユニタリ冪の線形包]\label{cor:unitary-power-span}
+\[
+  \mathrm{span}_{\mathbb C}\{g^{\otimes n}:g\in U(d)\}
+  = \mathrm{span}_{\mathbb C}\{X^{\otimes n}:X\in\End(\mathbb C^d)\}.
+\]
+\end{corollary}
+
+\begin{proof}
+$\subseteq$ は明らか。$\supseteq$：$S := \mathrm{span}\{g^{\otimes n}:g\in U(d)\}$ と置く。
+有限次元性より
+\(
+S = \bigcap\{\ker\ell : \ell\in\End(\mathcal H)^*,\ \ell|_S = 0\}
+\)。
+$\ell|_S=0$ なる線形汎関数 $\ell$ をとると，
+$X\mapsto\ell(X^{\otimes n})$ は $X$ の行列成分の次数 $n$ の多項式で，$U(d)$ 上で消える。
+\Cref{lem:unitary-zariski} より $\End(\mathbb C^d)$ 全体で消えるので，
+任意の $X$ で $X^{\otimes n}\in\ker\ell$。$\ell$ は任意ゆえ $X^{\otimes n}\in S$。
+\end{proof}
+
+\begin{theorem}[Schur--Weyl 双対性]\label{thm:schur-weyl-rigorous}
+$\mathcal H=(\mathbb C^d)^{\otimes n}$ とする。仮定として
+\begin{itemize}
+\item $\mathcal H$ は有限次元複素ベクトル空間，
+\item $\mathbb C[S_n]$ は半単純（Maschke の定理：$|S_n|\in\mathbb C^\times$），
+\item $U(d)$ の有限次元表現は完全可約（コンパクト群上のユニタリ平均化）
+\end{itemize}
+を置く。$U(d)$ 作用 $g\mapsto g^{\otimes n}$ と $S_n$ 作用 $\pi\mapsto U_\pi$ は，
+$\End(\mathcal H)$ の中で互いに二重可換子をなす。したがって
+\begin{equation}
+\mathcal H \;\cong\; \bigoplus_{\substack{\lambda\vdash n \\ \ell(\lambda)\le d}}
+V_\lambda \otimes U_\lambda(d),\label{eq:sw-decomp}
+\end{equation}
+ここで $V_\lambda$ は $S_n$ の Specht 加群，$U_\lambda(d)$ は $\mathrm{GL}(d)$
+（および $U(d)$）の既約 Weyl 加群である。
+\end{theorem}
+
+\begin{proof}
+2 つの代数を導入：
+\[
+  A := \mathrm{span}\{U_\pi:\pi\in S_n\}\subset\End(\mathcal H),
+  \qquad
+  B := \mathrm{span}\{g^{\otimes n}:g\in U(d)\}\subset\End(\mathcal H).
+\]
+
+\emph{Step A（$B\subset A'$）}．
+テンソル因子ラベルへの $S_n$ 作用と各因子への $g$ 作用は可換：
+\[
+  U_\pi\,g^{\otimes n}\,U_\pi^{-1}
+  = g^{\otimes n}
+  \quad(\forall\pi\in S_n,\ \forall g\in U(d)).
+\]
+線形包に拡張して $B\subset A'$。
+
+\emph{Step B（$A'\subset B$）}．
+\Cref{sec:sw-generator-lemmas} の補題群を連結する：
+\[
+  \resizebox{\linewidth}{!}{$\displaystyle
+  \End_{S_n}(\mathcal H)
+  \overset{\text{\Cref{lem:commutant-sym-iso}}}{=}
+  \mathrm{Sym}^n(\End(\mathbb C^d))
+  \overset{\text{\Cref{lem:polarization}}}{=}
+  \mathrm{span}\{X^{\otimes n}:X\in\End(\mathbb C^d)\}
+  \overset{\text{\Cref{cor:unitary-power-span}}}{=}
+  \mathrm{span}\{g^{\otimes n}:g\in U(d)\} = B.$}
+\]
+（位相に関する注意は \Cref{rem:zariski-topology}；cf.~\cite{GoodmanWallach}．）
+
+\emph{Step C（両側半単純）}．
+\begin{itemize}
+\item $A = \mathbb C[S_n]$：Maschke の定理（$|S_n|\in\mathbb C^\times$）で半単純。
+\item $B$：コンパクト群 $U(d)$ のユニタリ表現の像、ユニタリ平均化で半単純。
+\end{itemize}
+$A=A''$, $B=B''$（Step A, B より $A'=B$ で、両側半単純）。
+
+\emph{Step D（二重可換子定理による双対分解）}．
+von Neumann の二重可換子定理から
+\begin{equation}\label{eq:sw-bicommutant}
+  \mathcal H \cong \bigoplus_{\lambda\in\widehat{A}} V_\lambda\otimes W_\lambda,
+\end{equation}
+\(
+V_\lambda \in \widehat{\mathbb C[S_n]}
+\)
+は $S_n$-既約（Specht 加群、Young 対称化子で構成；\Cref{def:specht-module}）、
+\(
+W_\lambda := \mathrm{Hom}_{S_n}(V_\lambda,\mathcal H)
+\)
+は $B$-既約。
+
+\emph{Step E（重複度空間の同定）}．
+$B$-既約 $W_\lambda$ は $U(d)$ の有限次元既約表現で、最高ウェイト
+\(
+\lambda = (\lambda_1\ge\cdots\ge\lambda_d\ge 0)
+\)
+（\Cref{def:weyl-module}）の Weyl 加群 $U_\lambda(d)$。退化条件：
+\[
+  U_\lambda(d) \neq 0 \iff \ell(\lambda)\le d.
+\]
+\eqref{eq:sw-bicommutant} の和は $\ell(\lambda)\le d$ なる $\lambda$ に限定され、\eqref{eq:sw-decomp} を得る。
+\end{proof}

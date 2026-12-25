@@ -1,0 +1,906 @@
+\section{導出の詳細}\label{sec:compact-derivations}
+
+この節では、前節までに用いた行列を計算基底上で組み立てる手順と、
+各有限判定への帰着を記す。
+
+\subsection{PPT 条件と値域制約}\label{subsec:detail-ppt-range}
+
+\paragraph{PPT 線形束}
+$m_\lambda=\dim M_\lambda$ とし、$E_{ab}^{(\lambda)}$ を
+$M_\lambda$ 上の行列単位とする。Hermitian 行列 $\sigma_\lambda$ は
+\[
+ \sigma_\lambda
+ =\sum_a x_{\lambda,aa}E_{aa}^{(\lambda)}
+  +\sum_{a<b}\left[
+   x_{\lambda,ab}(E_{ab}^{(\lambda)}+E_{ba}^{(\lambda)})
+  +y_{\lambda,ab}i(E_{ab}^{(\lambda)}-E_{ba}^{(\lambda)})
+  \right]
+\]
+と実変数で展開できる。従って二分割 $X$ に対して
+\[
+\begin{aligned}
+ \mathcal L_X(\sigma)
+ &=\sum_{\lambda,a}x_{\lambda,aa}
+   T_X(I_{W_\lambda}\otimes E_{aa}^{(\lambda)})\\
+ &\quad+\sum_{\lambda,a<b}x_{\lambda,ab}
+   T_X(I_{W_\lambda}\otimes(E_{ab}^{(\lambda)}+E_{ba}^{(\lambda)}))\\
+ &\quad+\sum_{\lambda,a<b}y_{\lambda,ab}
+   T_X(I_{W_\lambda}\otimes i(E_{ab}^{(\lambda)}-E_{ba}^{(\lambda)}))
+\end{aligned}
+\tag{D1}\label{eq:detail-ppt-pencil}
+\]
+となる。右辺の係数行列は $\sigma$ に依存しない。
+よって $\mathcal L_X(\sigma)\succeq0$ は $\sigma_\lambda$ の実成分に関する
+LMI であり、$7$ カットについて共通部分を取ると
+\Cref{prop:compact-lmi} の領域を得る。
+
+\paragraph{twirl アトム}
+各カット $X|\bar X$ の separable 状態は
+$vv^\dagger=(xx^\dagger)\otimes(yy^\dagger)$ の凸結合で書ける。
+従って
+\[
+ \mathrm{BISEP}
+ =\operatorname{conv}\{vv^\dagger:
+ v=x\otimes y\text{ はいずれかのカットで積}\}.
+\]
+$U^{\otimes4}$ は各カットの積構造を保つので、$\tau$ を作用させると
+\[
+ \tau(\mathrm{BISEP})
+ =\operatorname{conv}\{\tau(vv^\dagger)\}
+ =\operatorname{conv}\mathcal K.
+\]
+一方、$U(3)$-不変な $\mu$ には $\tau(\mu)=\mu$ が成り立つため
+\[
+ \tau(\mathrm{BISEP})
+ =\mathrm{BISEP}\cap\End_{U(3)}(\mathcal H)
+ =\mathrm{BISEP}_\sigma.
+\]
+
+\paragraph{値域制約の導出}
+$Q_{\ker}$ を $\ker\mu$ への直交射影とする。
+$Q_{\ker}\mu=0$ と $\mu=\sum_jt_jA_{v_j}$ から
+\[
+ 0=\Tr(Q_{\ker}\mu)
+   =\sum_jt_j\Tr(Q_{\ker}A_{v_j}).
+\]
+$Q_{\ker},A_{v_j}\succeq0$ なので各項は
+\[
+ \Tr(Q_{\ker}A_{v_j})
+ =\Tr(Q_{\ker}^{1/2}A_{v_j}Q_{\ker}^{1/2})\ge0
+\]
+である。従って全ての項が $0$ となる。$Q_{\ker}$ は $U(3)$-不変で
+$\tau$ は Hilbert--Schmidt 自己随伴だから
+\[
+\begin{aligned}
+ 0
+ &=\Tr(Q_{\ker}\tau(v_jv_j^\dagger))
+  =\Tr(\tau(Q_{\ker})v_jv_j^\dagger)\\
+ &=\langle v_j,Q_{\ker}v_j\rangle
+  =\|Q_{\ker}v_j\|^2.
+\end{aligned}
+\]
+従って $v_j\in(\ker\mu)^\perp=\operatorname{range}\mu$ となる。
+
+\subsection{部分空間 \texorpdfstring{$V$}{V} の構成}\label{subsec:detail-V}
+
+\Cref{eq:compact-geometric-inverse} を $s,t,u$ に適用する。
+$s$ の位数は $4$、$t,u$ の位数は $3$ なので
+\[
+\begin{aligned}
+ (I+\tfrac12U_s)^{-1}
+ &=\frac{16}{15}
+   (I-\tfrac12U_s+\tfrac14U_s^2-\tfrac18U_s^3),\\
+ (I+\tfrac13U_t)^{-1}
+ &=\frac{27}{28}(I-\tfrac13U_t+\tfrac19U_t^2),\\
+ (I+\tfrac12U_u)^{-1}
+ &=\frac89(I-\tfrac12U_u+\tfrac14U_u^2).
+\end{aligned}
+\tag{D2}\label{eq:detail-g-inverses}
+\]
+従って積の順序を逆にして
+\[
+\begin{aligned}
+g^{-1}
+&=\frac89(I-\tfrac12U_u+\tfrac14U_u^2)
+  \frac{27}{28}(I-\tfrac13U_t+\tfrac19U_t^2)\\
+&\qquad\cdot
+  \frac{16}{15}(I-\tfrac12U_s+\tfrac14U_s^2-\tfrac18U_s^3).
+\end{aligned}
+\]
+
+$z_\lambda$ は互いに直交する中心冪等元であり、
+$z_\lambda e_\lambda=e_\lambda z_\lambda=e_\lambda$ である。
+中心元は $g$ と可換するため
+\[
+ z_\lambda(ge_\lambda g^{-1})
+ =(ge_\lambda g^{-1})z_\lambda=ge_\lambda g^{-1}.
+\]
+この等式から
+\[
+ (z_{31}-ge_{31}g^{-1})^2=z_{31}-ge_{31}g^{-1}
+\]
+が従う。他の三項も冪等で、異なる Young ブロックに属する二項の積は $0$ である。
+従って \eqref{eq:compact-Pi} の和は $\Pi^2=\Pi$ を満たす。
+
+$z_\lambda$ の rank は $d_\lambda m_\lambda$、原始冪等元の rank は
+$d_\lambda$ なので、四項の rank は順に
+\[
+ 15,\qquad 15\cdot3-15=30,\qquad 6,\qquad 3.
+\]
+従って $\rank\Pi=54$ である。冪等元の固有値は $0,1$ だけなので
+\[
+ \dim V=\rank\Pi=\Tr\Pi=54.
+\]
+\eqref{eq:detail-g-inverses} を群環内で展開し、係数の分母の最小公倍数を取ると
+$30240$ となる。
+
+\subsection{積ベクトル条件 (E1)}\label{subsec:detail-E1}
+
+\subsubsection*{$1|3$ カット}
+
+カット $a|\widehat a$ で
+\[
+ N_a(\psi)\varphi=(I-\Pi)(\psi\otimes\varphi),\qquad
+ M_a(\psi)\varphi=P_{[2,1,1]}(\psi\otimes\varphi)
+\]
+と置く。両者は $81\times27$ 行列であり、
+$\psi=(\psi_0,\psi_1,\psi_2)$ に線形である。
+
+計算基底ベクトルに、そこに現れる $0,1,2$ の個数
+$n=(n_0,n_1,n_2)$ を付ける。この三つ組をこの節では
+content（文字数ベクトル）と呼ぶ。
+置換作用素は content を保存する。$\varphi$ 側の列の content を $m$、
+出力行の content を $n$ とすると、行列成分に $\psi_i$ が現れる条件は
+\[
+ n=m+e_i
+\tag{D3}\label{eq:detail-content-edge}
+\]
+である。
+
+$S=\{i:\psi_i\ne0\}$ を固定し、$d_i=\psi_i$（$i\in S$）、
+$d_i=1$（$i\notin S$）と置く。content $n,m$ に
+\[
+ d^n=\prod_{i=0}^2d_i^{n_i},\qquad
+ d^m=\prod_{i=0}^2d_i^{m_i}
+\]
+を対応させる。\eqref{eq:detail-content-edge} から $d^n/d^m=\psi_i$ である。
+従って、これらを対角成分とする可逆対角行列を用いて
+\[
+ N_a(\psi)=D_r(\psi)C_{a,S}D_c(\psi)^{-1},\qquad
+ M_a(\psi)=D'_r(\psi)D_{a,S}D_c(\psi)^{-1}
+\tag{D4}\label{eq:detail-content-factor}
+\]
+と分解できる。$C_{a,S},D_{a,S}$ は $\psi$ に依存しない整数行列である。
+
+左右の対角行列は可逆なので
+\[
+\begin{aligned}
+ \ker N_a(\psi)\subseteq\ker M_a(\psi)
+ &\iff \ker C_{a,S}\subseteq\ker D_{a,S}\\
+ &\iff
+ \rank C_{a,S}
+ =\rank\begin{bmatrix}C_{a,S}\\D_{a,S}\end{bmatrix}.
+\end{aligned}
+\tag{D5}\label{eq:detail-kernel-rank}
+\]
+最後の同値は、$D_{a,S}$ の行が $C_{a,S}$ の行空間に含まれることと
+核包含が同値であることによる。非空台の集合を
+\[
+ \mathcal S_*=
+ \bigl\{\{0\},\{1\},\{2\},\{0,1\},\{0,2\},\{1,2\},\{0,1,2\}\bigr\}
+\]
+と書くと、各 $a\in\{0,1,2,3\}$ と $S\in\mathcal S_*$ について
+\[
+ \rank C_{a,S}
+ =\rank\begin{bmatrix}C_{a,S}\\D_{a,S}\end{bmatrix}
+ =19
+\tag{D6}\label{eq:detail-13-table}
+\]
+である。これで $4(2^3-1)=28$ 個の台を尽くす。
+
+\subsubsection*{$2|2$ カット}
+
+一方の因子を $3\times3$ 行列 $A$、他方を列ベクトル化すると
+$N_A,M_A$ は $81\times9$ 行列となる。$\Pi,P_{[2,1,1]}$ は
+$h^{\otimes4}$ と可換するため、$A\mapsto hAh^{\mathsf T}$ は
+$N_A,M_A$ の左右に可逆行列を掛けるだけである。従って
+$\ker N_A\subseteq\ker M_A$ は合同変換で不変である。
+
+$A=S+K$、$S^{\mathsf T}=S$、$K^{\mathsf T}=-K$ と分ける。
+$K=0$ なら非零な複素対称行列は
+\[
+ I_3,\qquad \operatorname{diag}(1,1,0),\qquad
+ \operatorname{diag}(1,0,0)
+\]
+のいずれかに合同である。前二者では $\rank N_A=9$、
+最後の階数 $1$ の代表では
+\[
+ \rank N_A=\rank\begin{bmatrix}N_A\\M_A\end{bmatrix}=6.
+\]
+
+$K\ne0$ なら $3\times3$ 反対称行列の階数は $2$ なので
+\[
+ K\sim J_0=e_0e_1^{\mathsf T}-e_1e_0^{\mathsf T}.
+\]
+$J_0$ を合同変換で変えない行列全体を安定化群と呼ぶ。この群は
+\[
+ \operatorname{Stab}(J_0)
+ =\left\{
+ \begin{pmatrix}P&u\\0&\gamma\end{pmatrix}:
+ P\in SL(2,\mathbb C),\
+ u\in\mathbb C^2,\
+ \gamma\in\mathbb C^\times
+ \right\}.
+\]
+実際、この形なら $P J_2P^{\mathsf T}=(\det P)J_2=J_2$ である。
+逆に $AJ_0A^{\mathsf T}=J_0$ なら
+$A^{\mathsf T}(\ker J_0)=\ker J_0=\mathbb Ce_2$ なので、この形になる。
+$S$ を
+\[
+ S=\begin{pmatrix}S_2&s\\s^{\mathsf T}&\alpha\end{pmatrix}
+\]
+と分けると、合同後の三ブロックは
+\[
+\begin{aligned}
+ S'_2&=PS_2P^{\mathsf T}
+       +us^{\mathsf T}P^{\mathsf T}
+       +Psu^{\mathsf T}+\alpha uu^{\mathsf T},\\
+ s'&=\gamma(Ps+\alpha u),\qquad
+ \alpha'=\gamma^2\alpha.
+\end{aligned}
+\]
+$\alpha\ne0$ なら $u=-Ps/\alpha$ で $s'=0$ とでき、
+$\alpha=0,\ s=0$ は変換で保たれる。
+$\alpha=0,\ s\ne0$ なら $SL(2)$ 作用と $\gamma$ で $s=e_0$ にできる。
+従って次の三場合になる。
+\[
+\begin{array}{c|c}
+\text{場合}&\text{代表}\\ \hline
+S_{22}\ne0&
+A(\delta,1)=
+\begin{pmatrix}1&1&0\\-1&\delta&0\\0&0&1\end{pmatrix}
+\text{ とその退化代表}\\[3mm]
+S_{22}=0,\ (S_{02},S_{12})=(0,0)&
+A(\delta,0)=
+\begin{pmatrix}1&1&0\\-1&\delta&0\\0&0&0\end{pmatrix}
+\text{ とその退化代表}\\[3mm]
+S_{22}=0,\ (S_{02},S_{12})\ne(0,0)&
+A(x,y,z)=
+\begin{pmatrix}x&y+1&1\\y-1&z&0\\1&0&0\end{pmatrix}.
+\end{array}
+\tag{D7}\label{eq:detail-congruence-cases}
+\]
+最初の二場合では残った $2\times2$ 対称行列を $SL(2)$-合同で
+$\operatorname{diag}(1,\delta)$ またはその階数が落ちる形にできる。
+退化代表は
+\[
+ \begin{pmatrix}0&1&0\\-1&0&0\\0&0&\varepsilon\end{pmatrix},
+ \qquad e_0e_1^{\mathsf T},
+\]
+に取れ、いずれも $\rank N_A=9$ である。
+
+第三の場合の正規化
+$(S_{02},S_{12},S_{22})=(1,0,0)$ を保つ安定化群が
+$(x,y,z)$ に誘導する無限小運動は
+\[
+ T(x,y,z)=
+ \begin{pmatrix}
+ 2y&z&0\\
+ 2&0&0\\
+ 0&1&0\\
+ -2x&0&2z
+ \end{pmatrix}.
+\]
+$z\ne0$ では第 $2,3,4$ 行から得る $3\times3$ 小行列式が $4z$ なので
+$\rank T=3$ である。$z=0$ では第三座標方向が消え、第 $2,3$ 行が独立なので
+$\rank T=2$ である。これはそれぞれの部分集合
+$\mathbb C^2\times\mathbb C^\times$ と $\mathbb C^2$ の次元に等しい。
+従って各点から安定化群で到達できる集合は、その部分集合内で開いている。
+両部分集合は連結なので、互いに交わらない二つの開いた到達集合には分かれない。
+従って各部分集合には代表が一つだけあり、第三の場合は
+\[
+ A(0,0,1),\qquad A(0,0,0)
+\]
+の二代表に帰着する。両代表について全三カットで $\rank N_A=9$ である。
+
+残る一径数族では、$A(\delta,1)$ は全 $\delta$ で $\rank N_A=9$ となる。
+$A(\delta,0)$ の $9\times9$ 小行列式の共通零点は
+一変数多項式の最大公約多項式から求まり、
+\[
+\begin{array}{c|c|c|c}
+\text{カット}&\text{最大公約多項式}&\delta&
+\rank N_A=\rank\begin{bmatrix}N_A\\M_A\end{bmatrix}\\ \hline
+12|34&(53\delta-282)(121\delta+2209)&
+282/53,\ -2209/121&8\\
+13|24&(35\delta-36)(625\delta+16)&
+36/35,\ -16/625&8\\
+14|23&(9\delta+3721)(91\delta+61)&
+-3721/9,\ -61/91&8
+\end{array}
+\tag{D8}\label{eq:detail-22-table}
+\]
+となる。表の零点以外では $N_A$ の九本の列が一次独立なので核包含は自明である。
+以上で非零な $A$ の合同類を尽くし、全 $2|2$ カットで
+$\ker N_A\subseteq\ker M_A$ を得る。
+
+ここで用いた定数行列、最大公約多項式、二つの代表は、それぞれ
+\begin{center}
+\small
+\path{tools/numerics/sigma_E1_torus.py}\par
+\path{tools/numerics/sigma_E1_2cut_delta_summary.json}\par
+\path{tools/numerics/sigma_E1_2cut_B1_reduce.py}
+\end{center}
+の順序で再計算できる。
+
+\subsection{反例の係数と符号判定 (E2)}\label{subsec:detail-E2}
+
+\subsubsection*{Hermitian 生成元と係数切片}
+
+Hermitian は $H^\dagger=H$ を満たすことを意味する。
+また、ある一次方程式系の解全体を、この節では係数切片と呼ぶ。
+解が一つ $c_0$ あり、同次方程式の解空間が $L$ なら、
+係数切片は $c_0+L=\{c_0+\ell:\ell\in L\}$ という形になる。
+
+$p\ne p^{-1}$ に対して
+\[
+ S_p=\frac{U_p+U_{p^{-1}}}{2},\qquad
+ A_p=\frac{i(U_p-U_{p^{-1}})}{2}
+\]
+と置く。\eqref{eq:compact-mu} の順序を全て書くと
+\[
+\begin{aligned}
+ (B_0,\ldots,B_7)
+ &=(U_{0123},U_{0132},U_{0213},S_{0231},A_{0231},
+    U_{0321},U_{1023},U_{1032}),\\
+ (B_8,\ldots,B_{15})
+ &=(S_{1203},A_{1203},S_{1230},A_{1230},
+    S_{1302},A_{1302},S_{1320},A_{1320}),\\
+ (B_{16},\ldots,B_{23})
+ &=(U_{2103},S_{2130},A_{2130},U_{2301},
+    S_{2310},A_{2310},U_{3120},U_{3210}).
+\end{aligned}
+\tag{D9}\label{eq:detail-basis-order}
+\]
+
+$F=30240(I-\Pi)$ は整数行列である。$24\times24$ 整数 Gram 行列と trace 行を
+\[
+ G_{k\ell}=\Re\Tr((FB_k)^\dagger FB_\ell),\qquad
+ t_k=\Tr B_k
+\]
+で定める。実係数 $c$ に対し
+\[
+ c^{\mathsf T}Gc
+ =\left\|F\sum_{k=0}^{23}c_kB_k\right\|_{\mathrm{HS}}^2
+\]
+なので
+\[
+ (I-\Pi)\mu(c)=0,\quad\Tr\mu(c)=1
+ \iff
+ \begin{bmatrix}G\\t^{\mathsf T}\end{bmatrix}c
+ =\begin{bmatrix}0\\1\end{bmatrix}.
+\tag{D10}\label{eq:detail-slice-system}
+\]
+自己逆元 $p$ では $t_k=3^{\#\mathrm{cycles}(p)}$、
+$S_p$ でも同じ値、$A_p$ では $t_k=0$ である。
+
+\eqref{eq:detail-slice-system} の係数行列の rank は $17$ であり、自由変数を
+\[
+ c_{16},c_{17},c_{19},c_{20},c_{21},c_{22},c_{23}
+\]
+に選べる。従って係数解空間は $24-17=7$ 次元である。
+$\bigwedge^4\mathbb C^3=0$ から
+\[
+ \sum_{\pi\in S_4}\operatorname{sgn}(\pi)U_\pi=0
+\]
+という生成元の一次関係があるため、作用素としての係数切片は
+$6$ 次元である。$c_{21}=0$ でこの係数の自由度を固定し、
+\eqref{eq:compact-short-coordinates} の六座標を代入して主変数を後退代入すると
+\[
+\begin{array}{c|r@{\qquad}c|r@{\qquad}c|r}
+k&c_k&k&c_k&k&c_k\\ \hline
+0&1397041/783439872&8&-91107861/22850329600&16&1/192\\
+1&1029015299/137101977600&9&0&17&-1/512\\
+2&10977419/2742039552&10&665576237/68550988800&18&0\\
+3&-46791933/11425164800&11&0&19&-5/1536\\
+4&0&12&37504141/4570065920&20&5/768\\
+5&336749087/68550988800&13&0&21&0\\
+6&1008338971/137101977600&14&-33223697/13710197760&22&3/512\\
+7&97036507/137101977600&15&0&23&-1/384
+\end{array}
+\tag{D11}\label{eq:detail-full-coefficients}
+\]
+を得る。\eqref{eq:detail-full-coefficients} は六座標から求めた係数である。
+
+\subsubsection*{値域、trace、Young 重み}
+
+\eqref{eq:detail-full-coefficients} は
+\eqref{eq:detail-slice-system} の解なので
+\[
+ (I-\Pi)\mu_*=0,\qquad \Tr\mu_*=1,\qquad
+ \operatorname{range}\mu_*\subseteq V.
+\]
+$[2,1,1]$ の指標を共役類
+$(1^4),(2,1^2),(2^2),(3,1),(4)$ の順に書くと
+\[
+ \chi^{[2,1,1]}=(3,-1,-1,0,1).
+\]
+$r_\pi=\Tr(U_\pi\mu_*)$ と置き、各共役類における和を
+$R_\lambda=\sum_{\pi:\,\operatorname{type}(\pi)=\lambda}r_\pi$ と書く。
+$\Tr(U_\pi U_\rho)=3^{\#\mathrm{cycles}(\pi\rho)}$ を
+\eqref{eq:detail-full-coefficients} に用いると
+\[
+\begin{aligned}
+ R_{(1^4)}&=1,&
+ R_{(2,1^2)}&=\frac{404956247}{89259100},\\
+ R_{(2^2)}&=\frac{4981000333}{2856291200},&
+ R_{(3,1)}&=\frac{3624443943}{714072800},\\
+ R_{(4)}&=\frac{1339495343}{408041600}.
+\end{aligned}
+\]
+となる。従って
+\[
+\begin{aligned}
+ w_{211}(\mu_*)
+ &=\frac3{24}\left(
+ 3-\frac{404956247}{89259100}
+  -\frac{4981000333}{2856291200}
+  +\frac{1339495343}{408041600}\right)\\
+ &=\frac{1435191}{5712582400}>0.
+\end{aligned}
+\tag{D12}\label{eq:detail-w211}
+\]
+
+\subsubsection*{状態の正値性と全行列照合}
+
+$\widehat\Pi=30240\Pi$ とし、列番号集合
+\[
+\begin{split}
+\mathcal C=\{&
+0,3,4,5,6,8,9,12,13,15,16,17,18,21,22,23,24,26,27,28,\\
+&31,33,34,35,36,37,40,42,43,44,45,46,47,49,52,53,54,56,\\
+&57,58,59,62,63,64,65,67,68,71,72,73,74,76,77,80\}
+\end{split}
+\]
+に対して $Q=\widehat\Pi[:,\mathcal C]$ と置く。
+$Q$ は $81\times54$ 整数行列であり、その列は $V$ を張る。
+
+複素 Hermitian 行列 $H=H_{\mathrm R}+iH_{\mathrm I}$ に対して
+\[
+ \mathcal R(H)=
+ \begin{pmatrix}H_{\mathrm R}&-H_{\mathrm I}\\
+                 H_{\mathrm I}& H_{\mathrm R}\end{pmatrix}
+\]
+と置く。任意の $z=x+iy$ に対し
+\[
+ z^\dagger Hz
+ =\begin{pmatrix}x\\y\end{pmatrix}^{\mathsf T}
+  \mathcal R(H)
+  \begin{pmatrix}x\\y\end{pmatrix},
+\]
+従って $H\succ0\iff\mathcal R(H)\succ0$ である。
+係数の分母を払うと
+\[
+\begin{aligned}
+ K_0&=\mathcal R(357036400\,Q^{\mathsf T}\mu_*Q)
+      \in M_{108}(\mathbb Z),\\
+ K_X&=\mathcal R(137101977600\,\mu_*^{T_X})
+      \in M_{162}(\mathbb Z)
+      \quad(X=12,13,14,1,2,3,4).
+\end{aligned}
+\tag{D13}\label{eq:detail-integer-matrices}
+\]
+
+整数対称行列 $K$ に対する Bareiss 消去を記す。
+$K^{(0)}=K$、$\Delta_0=1$ とし、第 $k$ 段で割り算の基準にする
+対角成分を主元と呼び、
+$p_k=K^{(k)}_{kk}$ として、$i,j>k$ に対し
+\[
+ K^{(k+1)}_{ij}
+ =\frac{p_kK^{(k)}_{ij}
+       -K^{(k)}_{ik}K^{(k)}_{kj}}{\Delta_k},
+ \qquad \Delta_{k+1}=p_k
+\tag{D14}\label{eq:detail-bareiss}
+\]
+と更新する。Sylvester の恒等式により各除算は割り切れ、
+$p_k$ は順に先頭主小行列式になる \cite{Bareiss68}。
+従って Sylvester 判定 \cite{HornJohnson} により、
+全ての主元が正であることと正定値性が同値である。
+
+\eqref{eq:detail-bareiss} の結果は
+\[
+\begin{array}{c|c|c|c}
+\text{対象}&\text{整数行列}&\text{サイズ}&\text{正の主元数}\\ \hline
+Q\text{ の列独立性}&Q^{\mathsf T}Q&54&54\\
+\mu_*\text{ の }V\text{ 上の圧縮}&K_0&108&108\\
+12,13,14,1,2,3,4\text{ の各 PT}&K_X&162&162\text{（各 }X\text{）}
+\end{array}
+\tag{D15}\label{eq:detail-pivot-counts}
+\]
+である。第一行から $Q$ の列は独立である。
+$\mu_*$ は Hermitian で $\operatorname{range}\mu_*\subseteq V$ なので
+$V^\perp\subseteq\ker\mu_*$ である。第二行から $V$ 上の二次形式は
+正定値となるため
+\[
+ \mu_*\succeq0,\qquad \ker\mu_*=V^\perp,\qquad\rank\mu_*=54.
+\]
+第三行は $\mu_*^{T_X}\succ0$ の全行列による照合である。
+部分転置の正値性は、次項で混合 $U(3)$ 表現の小ブロックから導く。
+
+以上の行基本変形と符号判定は
+\begin{center}
+\small
+\path{tools/numerics/sigma_exact_counterexample_compact.json}\par
+\path{tools/numerics/verify_sigma_compact_counterexample.py}
+\end{center}
+のデータとスクリプトで同じ順序に再計算できる。
+
+\subsubsection{部分転置の最高ウェイト分解}
+\label{subsec:detail-pt-blocks}
+
+\paragraph{混合作用}
+$X\subset\{1,2,3,4\}$ とする。$\mu_*$ の $U^{\otimes4}$ 不変性に
+部分転置を施すと
+\[
+ R_X(U)\mu_*^{T_X}R_X(U)^\dagger=\mu_*^{T_X},\qquad
+ R_X(U)=\bigotimes_{j=1}^4R_j(U),\qquad
+ R_j(U)=
+ \begin{cases}
+  \overline U,&j\in X,\\
+  U,&j\notin X
+ \end{cases}
+\tag{D16}\label{eq:detail-mixed-action}
+\]
+を得る。テンソル因子の順序は元の $1,2,3,4$ の順とする。
+従って $\mu_*^{T_X}$ は
+\[
+ (\overline{\mathbb C^3})^{\otimes |X|}
+ \otimes(\mathbb C^3)^{\otimes(4-|X|)}
+\]
+上の混合 $U(3)$ 作用と可換する。
+
+$\mathbb C^3$ の基底 $e_0,e_1,e_2$ に、対角ユニタリ作用の固有値を
+記録する二整数のラベル（Dynkin 重み）として
+\[
+ (1,0),\qquad(-1,1),\qquad(0,-1)
+\]
+とし、双対基底にはその負を割り当てる。
+行列単位 $E_{rs}$ の混合作用は
+\[
+ E_{rs}^{(X)}
+ =\sum_{j\notin X}E_{rs}^{(j)}
+  -\sum_{j\in X}E_{sr}^{(j)}.
+\tag{D17}\label{eq:detail-mixed-generators}
+\]
+従って重み $(a,b)$ の最高ウェイト空間は、同じ重みを持つ計算基底の
+線形結合のうち
+\[
+ E_{01}^{(X)}v=0,\qquad E_{12}^{(X)}v=0
+\tag{D18}\label{eq:detail-highest-kernel}
+\]
+を満たすものとして求まる。\eqref{eq:detail-highest-kernel} は係数
+$0,\pm1$ の一次方程式である。
+
+$X=12$ について解くと
+\[
+\begin{array}{c|ccccc}
+(a,b)&(3,0)&(2,2)&(1,1)&(0,3)&(0,0)\\ \hline
+m_{(a,b)}&1&1&4&1&2\\
+\dim V_{(a,b)}&10&27&8&10&1
+\end{array}
+\tag{D19}\label{eq:detail-22-highest}
+\]
+となり、$X=1$ では
+\[
+\begin{array}{c|cccc}
+(a,b)&(3,1)&(2,0)&(1,2)&(0,1)\\ \hline
+m_{(a,b)}&1&3&2&3\\
+\dim V_{(a,b)}&24&6&15&3
+\end{array}.
+\tag{D20}\label{eq:detail-13-highest}
+\]
+いずれも $\sum_{(a,b)}m_{(a,b)}\dim V_{(a,b)}=81$ である。
+他のカットはテンソル因子の置換で同じ最高ウェイト表を持つ。
+
+\paragraph{整数最高ウェイト基底}
+$\ket{i_1i_2i_3i_4}$ を計算基底とする。
+$X=12$ の $(1,1)$ 最高ウェイト空間には次の整数基底を取れる：
+\[
+\begin{aligned}
+q_1={}&\ket{0200}+\ket{1201}-\ket{2000}-\ket{2101},\\
+q_2={}&\ket{0200}+\ket{1201}+\ket{2202},\\
+q_3={}&\ket{0200}+\ket{1210}-\ket{2000}-\ket{2110},\\
+q_4={}&\ket{0200}+\ket{1210}+\ket{2220}.
+\end{aligned}
+\tag{D21}\label{eq:detail-22-q11}
+\]
+また
+\[
+ s_\parallel=\sum_{a,b=0}^2\ket{abab},\qquad
+ s_\times=\sum_{a,b=0}^2\ket{abba}
+\]
+と置けば、$(0,0)$ 最高ウェイト空間の基底は
+\[
+ s_\parallel-s_\times,\qquad s_\times
+\tag{D22}\label{eq:detail-22-q00}
+\]
+である。残る三つの一次元空間には
+\[
+ \ket{1200}-\ket{2100},\qquad
+ \ket{2200},\qquad
+ \ket{2201}-\ket{2210}
+\]
+を順に取れる。
+
+$X=1$ では $(3,1)$ 空間に $\ket{2000}$ を取り、
+$(2,0)$ 空間には
+\[
+ \sum_{a=0}^2\ket{a00a},\qquad
+ \sum_{a=0}^2\ket{a0a0},\qquad
+ \sum_{a=0}^2\ket{aa00}
+\tag{D23}\label{eq:detail-13-q20}
+\]
+を取る。$(1,2)$ 空間の基底は
+\[
+ \ket{2001}-\ket{2010},\qquad
+ \ket{2001}-\ket{2100},
+\tag{D24}\label{eq:detail-13-q12}
+\]
+$(0,1)$ 空間には
+\[
+\begin{aligned}
+u_1={}&\ket{0010}-\ket{0100}+\ket{1011}-\ket{1101}
+       +\ket{2012}-\ket{2102},\\
+u_2={}&\ket{0001}-\ket{0100}+\ket{1011}-\ket{1110}
+       +\ket{2021}-\ket{2120},\\
+u_3={}&\ket{0001}-\ket{0010}+\ket{1101}-\ket{1110}
+       +\ket{2201}-\ket{2210}
+\end{aligned}
+\tag{D25}\label{eq:detail-13-q01}
+\]
+を取れる。各ベクトルを
+\eqref{eq:detail-mixed-generators} に代入すれば
+\eqref{eq:detail-highest-kernel} が直接確かめられる。
+
+\paragraph{小ブロックの正値性}
+$Q_{(a,b),X}$ を上の最高ウェイト基底を列に持つ行列とし、
+$D=137101977600$ と置く。
+既約表現上で群作用と可換する作用素はスカラーになるという
+Schur の補題により
+\[
+ D\mu_*^{T_X}
+ \simeq\bigoplus_{(a,b)}
+ I_{V_{(a,b)}}\otimes A_{(a,b),X}.
+\]
+最高ウェイト空間への制限
+\[
+ H_{(a,b),X}
+ =Q_{(a,b),X}^{\mathsf T}(D\mu_*^{T_X})Q_{(a,b),X}
+\tag{D26}\label{eq:detail-small-block}
+\]
+は $A_{(a,b),X}$ と合同である。従って
+$\mu_*^{T_X}\succ0$ と、全ての $H_{(a,b),X}\succ0$ は同値である。
+
+例として $X=12$, $(a,b)=(0,0)$ では
+\[
+ H_{(0,0),12}
+ =24\begin{pmatrix}
+ 60305436&-249371428\\
+ -249371428&2706844905
+ \end{pmatrix}
+\]
+であり、括弧内は
+\[
+\widehat H_{(0,0),12}=L\Delta L^{\mathsf T},\qquad
+L=\begin{pmatrix}1&0\\-62342857/15076359&1\end{pmatrix},
+\tag{D27}\label{eq:detail-22-ldl-example}
+\]
+\[
+\Delta=
+\operatorname{diag}\left(
+60305436,\frac{25262838269411099}{15076359}
+\right)
+\]
+と分解する。$X=1$, $(a,b)=(1,2)$ では
+\[
+ H_{(1,2),1}
+ =3\begin{pmatrix}
+ 71602024&-26512600\\
+ -26512600&427119149
+ \end{pmatrix},
+\]
+括弧内の $LDL^{\mathsf T}$ 分解の対角成分は
+\[
+ 71602024,\qquad
+ \frac{3734959699849697}{8950253}
+\tag{D28}\label{eq:detail-13-ldl-example}
+\]
+であり、ともに正である。
+
+同じ代入を全ブロックに行うと
+\[
+\begin{array}{c|c|c|c}
+X&\text{カット型}&\text{ブロックサイズ}&
+ \text{正の }LDL^{\mathsf T}\text{ 対角成分}\\ \hline
+12&2|2&1,1,4,1,2&9/9\\
+13&2|2&1,1,4,1,2&9/9\\
+14&2|2&1,1,4,1,2&9/9\\
+1&1|3&1,3,2,3&9/9\\
+2&1|3&1,3,2,3&9/9\\
+3&1|3&1,3,2,3&9/9\\
+4&1|3&1,3,2,3&9/9
+\end{array}
+\tag{D29}\label{eq:detail-all-small-blocks}
+\]
+を得る。従って七つの部分転置は全て正定値である。
+全ての整数基底、ブロック、$L$、対角成分は
+\begin{center}
+\small
+\path{tools/numerics/sigma_compact_pt_blocks.json}\par
+\path{tools/numerics/sigma_compact_pt_blocks.py}
+\end{center}
+に記録している。スクリプトは
+\eqref{eq:detail-mixed-action} の生成子との可換性、
+\eqref{eq:detail-22-highest}--\eqref{eq:detail-13-highest} の次元和、
+各 $LDL^{\mathsf T}$ の再構成と対角成分の正値性を有理数上で確認する。
+\eqref{eq:detail-pivot-counts} の $162$ 次元判定はこの小ブロック証明の
+独立な照合になっている。
+
+\subsection{Young 重み固定族の導出}
+\label{subsec:detail-fixed-young-family}
+
+\paragraph{固定重み方向の次元}
+\eqref{eq:detail-slice-system} で自由変数を
+\[
+ y=(c_{16},c_{17},c_{19},c_{20},c_{21},c_{22},c_{23})^{\mathsf T}
+\]
+と選んだ。主変数を消去した解を
+\[
+ c(y)=c_*+S(y-y_*),\qquad S\in M_{24\times7}(\mathbb Q)
+\tag{D30}\label{eq:detail-family-slice-map}
+\]
+と書く。$S$ の各列を \eqref{eq:compact-mu} に代入して得る
+Hermitian 作用素を $\dot\mu_j$ とすると、
+\[
+ \rank_{\mathbb R}\{\dot\mu_1,\ldots,\dot\mu_7\}=6.
+\tag{D31}\label{eq:detail-family-operator-rank}
+\]
+失われる一方向は
+$\bigwedge^4\mathbb C^3=0$ に由来する生成元の一次関係である。
+
+Young 重みの微分行列を
+\[
+ J_{\lambda j}
+ =\Tr(P_\lambda\dot\mu_j),\qquad
+ \lambda\in\{4,31,22,211\},\quad 1\le j\le7
+\tag{D32}\label{eq:detail-family-J}
+\]
+と置く。全ての $\dot\mu_j$ は trace $0$ なので
+$\sum_\lambda J_{\lambda j}=0$、従って $\rank J\le3$ である。
+第 $4,31,22$ 行と第 $1,3,7$ 列から取った小行列は
+\[
+ \det J[\{4,31,22\},\{1,3,7\}]
+ =\frac{5600814336}{584801}\ne0
+\tag{D33}\label{eq:detail-family-J-minor}
+\]
+となる。よって $\rank J=3$、$\dim\ker J=7-3=4$ である。
+係数を変えても同じ零作用素を表す一方向は $\ker J$ に含まれるので、
+作用素空間で Young 重みを固定する方向の次元は
+\[
+ \dim\{\delta\mu:J\delta y=0\}=4-1=3.
+\tag{D34}\label{eq:detail-family-dimension}
+\]
+
+\paragraph{開近傍が得られる理由}
+\Cref{prop:compact-E2} は $\mu_*|_V\succ0$ と
+$\mu_*^{T_X}\succ0$ を与える。従って
+\[
+m_0:=\lambda_{\min}(\mu_*|_V)>0,\qquad
+m_X:=\lambda_{\min}(\mu_*^{T_X})>0
+\]
+である。Hermitian 作用素 $A,B$ に対し、単位ベクトル上の二次形式を
+直接評価すると
+\[
+\begin{aligned}
+\lambda_{\min}(A+B)
+&=\min_{\|v\|=1}\langle v,(A+B)v\rangle\\
+&\ge
+\min_{\|v\|=1}\langle v,Av\rangle
+-\max_{\|v\|=1}|\langle v,Bv\rangle|\\
+&\ge\lambda_{\min}(A)-\|B\|_{\mathrm{op}}.
+\end{aligned}
+\tag{D34a}\label{eq:detail-family-perturbation}
+\]
+これを $A=\mu_*|_V,B=D|_V$ と
+$A=\mu_*^{T_X},B=D^{T_X}$ に適用すれば、
+\eqref{eq:compact-family-norm} の $\|D\|_\sharp$ が
+$\min\{m_0,\min_Xm_X\}$ より小さい限り、状態圧縮と七つの部分転置は
+全て正定値のままである。従って三次元族の存在には、箱の八頂点を
+個別に計算する必要はない。
+
+\paragraph{三方向の選択}
+$\ker J$ の有理基底を求め、生成元係数の最大変化が $1$ になるように
+各列を規格化する。作用素を変えない列を除くと
+\eqref{eq:compact-family-directions} の $d_1,d_2,d_3$ を得る。
+三つの作用素方向から三つの行列成分を選んだ座標小行列は
+\[
+ M=
+ \begin{pmatrix}
+ -121524/115351&0&280686/250507\\
+ -2537/7442&0&78463/250507\\
+ 0&-47/50&0
+ \end{pmatrix},
+\qquad
+ \det M=\frac{70613660523}{1444811647850}\ne0.
+\tag{D35}\label{eq:detail-family-independent}
+\]
+従って三方向は作用素として一次独立である。
+また $Jd_r=0$ だから、任意の $t$ について
+\[
+ w_\lambda(\mu(t))=w_\lambda(\mu_*)\qquad(\forall\lambda).
+\tag{D36}\label{eq:detail-family-fixed-weights}
+\]
+四つの値を \eqref{eq:detail-family-J} の指標和から計算すると
+\eqref{eq:compact-family-properties} を得る。それらの和は $1$ であり、
+$w_{211}=1435191/5712582400>0$ である。
+
+\paragraph{八頂点から箱全体へ}
+$\varepsilon=1/8192$ とし、
+\[
+ \mu_s=\mu\left(y_*+\varepsilon\sum_{r=1}^3s_rd_r\right),
+ \qquad s\in\{-1,1\}^3
+\tag{D37}\label{eq:detail-family-vertices}
+\]
+を八頂点とする。各頂点に対する最高ウェイトブロックの個数は
+\[
+\begin{array}{c|c|c|c}
+\text{対象}&\text{最高ウェイト}&\text{重複度}&
+\text{正の主元数}\\ \hline
+\mu_s|_V&(4,0),(2,1),(1,0),(0,2)&1,2,1,1&5/5\\
+\mu_s^{T_X}\ (2|2)&(3,0),(2,2),(1,1),(0,3),(0,0)&1,1,4,1,2&9/9\\
+\mu_s^{T_X}\ (1|3)&(3,1),(2,0),(1,2),(0,1)&1,3,2,3&9/9
+\end{array}
+\tag{D38}\label{eq:detail-family-pivots}
+\]
+である。これは八頂点の各々、および該当する七カットの全てで成り立つ。
+全てのブロックは有理 Hermitian 行列である。
+各ブロックを
+$H=L\operatorname{diag}(\Delta_1,\ldots,\Delta_m)L^\dagger$
+（$L$ は対角成分が $1$ の下三角行列）と分解する。この分解を
+$LDL^*$ 分解と呼ぶ。対角成分は
+\[
+ \Delta_k=\frac{\det H[1\!:\!k,1\!:\!k]}
+                  {\det H[1\!:\!k-1,1\!:\!k-1]}
+\tag{D39}\label{eq:detail-family-ldl-pivots}
+\]
+として有理数上で計算している。従って \eqref{eq:detail-family-pivots} は
+浮動小数点固有値による判定ではない。
+
+任意の $t\in[-1,1]^3$ に対し
+\[
+ \alpha_s(t)=\prod_{r=1}^3\frac{1+s_rt_r}{2}
+\tag{D40}\label{eq:detail-family-convex-coefficients}
+\]
+と置くと、$\alpha_s(t)\ge0$、$\sum_s\alpha_s(t)=1$ である。
+\eqref{eq:compact-family-cube} は各 $t_r$ の一次式なので、式を展開すると
+\[
+ \mu(t)=\sum_{s\in\{-1,1\}^3}\alpha_s(t)\mu_s,\qquad
+ \mu(t)^{T_X}=\sum_s\alpha_s(t)\mu_s^{T_X}.
+\tag{D41}\label{eq:detail-family-convexity}
+\]
+正定値行列の凸結合は正定値なので、八頂点の判定だけで箱全体の
+$\mu(t)|_V\succ0$ と $\mu(t)^{T_X}\succ0$ が従う。
+さらに $\operatorname{range}\mu(t)=V$ と
+\eqref{eq:detail-family-fixed-weights} を
+\Cref{prop:compact-E1} に組み合わせると、箱の全点が GME となる。
+
+\eqref{eq:detail-family-slice-map} の全係数、$J$、三方向、
+八頂点のブロックと全ての主元は
+\begin{center}
+\small
+\path{tools/numerics/sigma_fixed_young_family.json}\par
+\path{tools/numerics/sigma_fixed_young_family.py}
+\end{center}
+から再計算できる。スクリプト中の浮動小数点計算は、
+分母が $2$ の冪である幅（dyadic 幅）の初期候補を選ぶためだけに用い、
+最終判定は
+\eqref{eq:detail-family-vertices} の八頂点を有理数上で再検査している。

@@ -1,0 +1,199 @@
+{
+  "cuts": {
+    "12|34": {
+      "static_kerN0": {
+        "I3 (K=0 sym rank3)": 9,
+        "diag(1,1,0) (K=0 sym r2)": 9,
+        "A2 (S22!=0, B2 rank1)": 9,
+        "A3 (S22!=0, B2 rank0)": 9,
+        "B0 (S22=0, B2 rank1)": 9,
+        "B0 (S22=0, B2 rank0)": 9,
+        "e0e1^T (nonsym rank1)": 9,
+        "J2(1)+1 (redundant)": 9,
+        "J3(1) (redundant)": 9,
+        "J2(-1)+1 (redundant)": 9
+      },
+      "family_M_delta_1": {
+        "gcd_degree": 2,
+        "drops": [
+          {
+            "delta": "282/53",
+            "rankN": 9,
+            "rankT": 9,
+            "ok": true
+          },
+          {
+            "delta": "-2209/121",
+            "rankN": 9,
+            "rankT": 9,
+            "ok": true
+          }
+        ],
+        "all_ok": true
+      },
+      "drops": [
+        {
+          "rep": "v\u2297v=e0e0^T (K=0 sym rank1)",
+          "rankN": 6,
+          "rankT": 6,
+          "ok": true
+        }
+      ],
+      "family_M_delta_0": {
+        "gcd_degree": 2,
+        "drops": [
+          {
+            "delta": "282/53",
+            "rankN": 8,
+            "rankT": 8,
+            "ok": true
+          },
+          {
+            "delta": "-2209/121",
+            "rankN": 8,
+            "rankT": 8,
+            "ok": true
+          }
+        ],
+        "all_ok": true
+      },
+      "family_B1": {
+        "n_minors": 24,
+        "groebner_one": false,
+        "candidates": [
+          {
+            "point": {
+              "x": "0",
+              "y": "-sqrt(14946)*I/53",
+              "z": "0"
+            },
+            "rankN": 9,
+            "verdict": "spurious"
+          },
+          {
+            "point": {
+              "x": "0",
+              "y": "sqrt(14946)*I/53",
+              "z": "0"
+            },
+            "rankN": 9,
+            "verdict": "spurious"
+          }
+        ],
+        "all_ok": true
+      }
+    },
+    "13|24": {
+      "static_kerN0": {
+        "I3 (K=0 sym rank3)": 9,
+        "diag(1,1,0) (K=0 sym r2)": 9,
+        "A2 (S22!=0, B2 rank1)": 9,
+        "A3 (S22!=0, B2 rank0)": 9,
+        "B0 (S22=0, B2 rank1)": 9,
+        "B0 (S22=0, B2 rank0)": 9,
+        "e0e1^T (nonsym rank1)": 9,
+        "J2(1)+1 (redundant)": 9,
+        "J3(1) (redundant)": 9,
+        "J2(-1)+1 (redundant)": 9
+      },
+      "family_M_delta_1": {
+        "gcd_degree": 0,
+        "drops": [],
+        "all_ok": true
+      },
+      "drops": [
+        {
+          "rep": "v\u2297v=e0e0^T (K=0 sym rank1)",
+          "rankN": 6,
+          "rankT": 6,
+          "ok": true
+        }
+      ],
+      "family_M_delta_0": {
+        "gcd_degree": 2,
+        "drops": [
+          {
+            "delta": "36/35",
+            "rankN": 8,
+            "rankT": 8,
+            "ok": true
+          },
+          {
+            "delta": "-16/625",
+            "rankN": 8,
+            "rankT": 8,
+            "ok": true
+          }
+        ],
+        "all_ok": true
+      },
+      "family_B1": {
+        "n_minors": 24,
+        "groebner_one": true
+      }
+    },
+    "14|23": {
+      "static_kerN0": {
+        "I3 (K=0 sym rank3)": 9,
+        "diag(1,1,0) (K=0 sym r2)": 9,
+        "A2 (S22!=0, B2 rank1)": 9,
+        "A3 (S22!=0, B2 rank0)": 9,
+        "B0 (S22=0, B2 rank1)": 9,
+        "B0 (S22=0, B2 rank0)": 9,
+        "e0e1^T (nonsym rank1)": 9,
+        "J2(1)+1 (redundant)": 9,
+        "J3(1) (redundant)": 9,
+        "J2(-1)+1 (redundant)": 9
+      },
+      "family_M_delta_1": {
+        "gcd_degree": 0,
+        "drops": [],
+        "all_ok": true
+      },
+      "drops": [
+        {
+          "rep": "v\u2297v=e0e0^T (K=0 sym rank1)",
+          "rankN": 6,
+          "rankT": 6,
+          "ok": true
+        }
+      ],
+      "family_M_delta_0": {
+        "gcd_degree": 2,
+        "drops": [
+          {
+            "delta": "-3721/9",
+            "rankN": 8,
+            "rankT": 8,
+            "ok": true
+          },
+          {
+            "delta": "-61/91",
+            "rankN": 8,
+            "rankT": 8,
+            "ok": true
+          }
+        ],
+        "all_ok": true
+      },
+      "family_B1": {
+        "n_minors": 24,
+        "groebner_one": false,
+        "candidates": [
+          {
+            "point": {
+              "x": "0",
+              "y": "-61/3",
+              "z": "0"
+            },
+            "rankN": 9,
+            "verdict": "spurious"
+          }
+        ],
+        "all_ok": true
+      }
+    }
+  },
+  "all_ok": true,
+  "elapsed_sec": 198.9454369544983
+}

@@ -1,0 +1,258 @@
+{
+  "variants": {
+    "base": {
+      "pi_denominator": 3360,
+      "cuts": {
+        "12|34": {
+          "M(d,1)": {
+            "gcd_degree": 0,
+            "drop_locus": "1",
+            "roots": []
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(5*d - 6)*(121*d + 144)",
+            "roots": [
+              {
+                "delta": "6/5",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "-144/121",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        },
+        "13|24": {
+          "M(d,1)": {
+            "gcd_degree": 0,
+            "drop_locus": "1",
+            "roots": []
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(7*d - 24)*(225*d + 64)",
+            "roots": [
+              {
+                "delta": "24/7",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "-64/225",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        },
+        "14|23": {
+          "M(d,1)": {
+            "gcd_degree": 0,
+            "drop_locus": "1",
+            "roots": []
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(9*d + 676)*(14*d - 39)",
+            "roots": [
+              {
+                "delta": "-676/9",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "39/14",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "3factor": {
+      "pi_denominator": 17472,
+      "cuts": {
+        "12|34": {
+          "M(d,1)": {
+            "gcd_degree": 0,
+            "drop_locus": "1",
+            "roots": []
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(88*d - 123)*(2809*d + 6724)",
+            "roots": [
+              {
+                "delta": "123/88",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "-6724/2809",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        },
+        "13|24": {
+          "M(d,1)": {
+            "gcd_degree": 0,
+            "drop_locus": "1",
+            "roots": []
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(28*d - 225)*(289*d + 100)",
+            "roots": [
+              {
+                "delta": "225/28",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "-100/289",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        },
+        "14|23": {
+          "M(d,1)": {
+            "gcd_degree": 0,
+            "drop_locus": "1",
+            "roots": []
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(d + 2116)*(80*d - 207)",
+            "roots": [
+              {
+                "delta": "-2116",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "207/80",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "winner": {
+      "pi_denominator": 30240,
+      "cuts": {
+        "12|34": {
+          "M(d,1)": {
+            "gcd_degree": 2,
+            "drop_locus": "(53*d - 282)*(121*d + 2209)",
+            "roots": [
+              {
+                "delta": "282/53",
+                "rankN": 9,
+                "rankT": 9,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "-2209/121",
+                "rankN": 9,
+                "rankT": 9,
+                "inclusion_ok": true
+              }
+            ]
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(53*d - 282)*(121*d + 2209)",
+            "roots": [
+              {
+                "delta": "282/53",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "-2209/121",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        },
+        "13|24": {
+          "M(d,1)": {
+            "gcd_degree": 0,
+            "drop_locus": "1",
+            "roots": []
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(35*d - 36)*(625*d + 16)",
+            "roots": [
+              {
+                "delta": "36/35",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "-16/625",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        },
+        "14|23": {
+          "M(d,1)": {
+            "gcd_degree": 0,
+            "drop_locus": "1",
+            "roots": []
+          },
+          "M(d,0)": {
+            "gcd_degree": 2,
+            "drop_locus": "(9*d + 3721)*(91*d + 61)",
+            "roots": [
+              {
+                "delta": "-3721/9",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              },
+              {
+                "delta": "-61/91",
+                "rankN": 8,
+                "rankT": 8,
+                "inclusion_ok": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "all_ok": true
+}

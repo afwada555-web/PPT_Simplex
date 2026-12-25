@@ -1,0 +1,2732 @@
+{
+  "description": "Highest-weight small-block LDL* proof for all seven partial transposes of the compact counterexample",
+  "source_certificate": "sigma_exact_counterexample_compact.json",
+  "cuts": {
+    "12": {
+      "type": "2|2",
+      "denominator": 137101977600,
+      "mixed_invariance_verified": true,
+      "dimension_sum": 81,
+      "blocks": [
+        {
+          "highest_weight": [
+            3,
+            0
+          ],
+          "irrep_dimension": 10,
+          "multiplicity": 1,
+          "positive_scale": "336243992/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "1200"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2100"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            2,
+            2
+          ],
+          "irrep_dimension": 27,
+          "multiplicity": 1,
+          "positive_scale": "2378872952/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "2200"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            1,
+            1
+          ],
+          "irrep_dimension": 8,
+          "multiplicity": 4,
+          "positive_scale": "1/137101977600",
+          "normalized_real": [
+            [
+              1283275092,
+              1581148097,
+              1223624496,
+              2093482367
+            ],
+            [
+              1581148097,
+              10713440289,
+              1337015389,
+              9606113569
+            ],
+            [
+              1223624496,
+              1337015389,
+              1284846708,
+              1911750583
+            ],
+            [
+              2093482367,
+              9606113569,
+              1911750583,
+              9437537921
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1581148097/1283275092",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "101968708/106939591",
+              "-218972996968593324/11248261767856260179",
+              "1",
+              "0"
+            ],
+            [
+              "2093482367/1283275092",
+              "9017180613335817749/11248261767856260179",
+              "49089589062318313787033623/107587978678390984691612726",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1283275092",
+            "11248261767856260179/1283275092",
+            "1291055744140691816299352712/11248261767856260179",
+            "19659843384025650171197168479086330/53793989339195492345806363"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0200"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1201"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2101"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0200"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1201"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2202"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0200"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1210"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2110"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0200"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1210"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2220"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            3
+          ],
+          "irrep_dimension": 10,
+          "multiplicity": 1,
+          "positive_scale": "253538680/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "2201"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2210"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            0
+          ],
+          "irrep_dimension": 1,
+          "multiplicity": 2,
+          "positive_scale": "24/137101977600",
+          "normalized_real": [
+            [
+              60305436,
+              -249371428
+            ],
+            [
+              -249371428,
+              2706844905
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "-62342857/15076359",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "60305436",
+            "25262838269411099/15076359"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0101"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0202"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0220"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1001"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1212"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1221"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2002"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2020"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2112"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2121"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0220"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1001"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1221"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2002"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2112"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2222"
+              }
+            ]
+          ]
+        }
+      ],
+      "positive": true
+    },
+    "13": {
+      "type": "2|2",
+      "denominator": 137101977600,
+      "mixed_invariance_verified": true,
+      "dimension_sum": 81,
+      "blocks": [
+        {
+          "highest_weight": [
+            3,
+            0
+          ],
+          "irrep_dimension": 10,
+          "multiplicity": 1,
+          "positive_scale": "1300406098/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "1020"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2010"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            2,
+            2
+          ],
+          "irrep_dimension": 27,
+          "multiplicity": 1,
+          "positive_scale": "1185757649/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "2020"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            1,
+            1
+          ],
+          "irrep_dimension": 8,
+          "multiplicity": 4,
+          "positive_scale": "1/137101977600",
+          "normalized_real": [
+            [
+              5042669139,
+              2308500938,
+              4669318128,
+              3136827563
+            ],
+            [
+              2308500938,
+              10713440289,
+              3265542448,
+              7931117974
+            ],
+            [
+              4669318128,
+              3265542448,
+              5053866903,
+              4479596560
+            ],
+            [
+              3136827563,
+              7931117974,
+              4479596560,
+              10804209680
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2308500938/5042669139",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1556439376/1680889713",
+              "5687924846315708208/48695158137112661327",
+              "1",
+              "0"
+            ],
+            [
+              "3136827563/5042669139",
+              "32752634473728250292/48695158137112661327",
+              "13250650337943769063227230048/9714752262789622026103482931",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "5042669139",
+            "48695158137112661327/5042669139",
+            "29144256788368866078310448793/48695158137112661327",
+            "32746637872595585402714187023857995495/9714752262789622026103482931"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0020"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1021"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2011"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0020"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1021"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2022"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0020"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1120"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2110"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0020"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1120"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2220"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            3
+          ],
+          "irrep_dimension": 10,
+          "multiplicity": 1,
+          "positive_scale": "1462704602/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "2021"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2120"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            0
+          ],
+          "irrep_dimension": 1,
+          "multiplicity": 2,
+          "positive_scale": "24/137101977600",
+          "normalized_real": [
+            [
+              376297791,
+              951802790
+            ],
+            [
+              951802790,
+              2706844905
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "951802790/376297791",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "376297791",
+            "112651207279320755/376297791"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0011"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0022"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0110"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0220"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1001"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1122"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1221"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2002"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2112"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2200"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2211"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0220"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1001"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1221"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2002"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2112"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2222"
+              }
+            ]
+          ]
+        }
+      ],
+      "positive": true
+    },
+    "14": {
+      "type": "2|2",
+      "denominator": 137101977600,
+      "mixed_invariance_verified": true,
+      "dimension_sum": 81,
+      "blocks": [
+        {
+          "highest_weight": [
+            3,
+            0
+          ],
+          "irrep_dimension": 10,
+          "multiplicity": 1,
+          "positive_scale": "694115250/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "1002"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2001"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            2,
+            2
+          ],
+          "irrep_dimension": 27,
+          "multiplicity": 1,
+          "positive_scale": "1239648625/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "2002"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            1,
+            1
+          ],
+          "irrep_dimension": 8,
+          "multiplicity": 4,
+          "positive_scale": "1/137101977600",
+          "normalized_real": [
+            [
+              2970163839,
+              634297104,
+              2226074388,
+              733719777
+            ],
+            [
+              634297104,
+              9437537921,
+              1618901640,
+              6722914586
+            ],
+            [
+              2226074388,
+              1618901640,
+              2979789987,
+              2474790240
+            ],
+            [
+              733719777,
+              6722914586,
+              2474790240,
+              10804209680
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "211432368/990054613",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "742024796/990054613",
+              "1132136857476274536/9209567015334217301",
+              "1",
+              "0"
+            ],
+            [
+              "244573259/990054613",
+              "6500920488774743282/9209567015334217301",
+              "1143719333373173930045254228/1198085405030757420831672311",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "2970163839",
+            "9209567015334217301/990054613",
+            "10782768645276816787485050799/9209567015334217301",
+            "5895737782774934476689302132568061275/1198085405030757420831672311"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0002"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1012"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2011"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0002"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1012"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2022"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0002"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1102"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2101"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0002"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1102"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2202"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            3
+          ],
+          "irrep_dimension": 10,
+          "multiplicity": 1,
+          "positive_scale": "1711959050/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "2012"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2102"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            0
+          ],
+          "irrep_dimension": 1,
+          "multiplicity": 2,
+          "positive_scale": "24/137101977600",
+          "normalized_real": [
+            [
+              734463303,
+              991938744
+            ],
+            [
+              991938744,
+              2268407485
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "330646248/244821101",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "734463303",
+            "227373194044908473/244821101"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0011"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0022"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0101"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0202"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1122"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1212"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2020"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2121"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2200"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2211"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0101"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0202"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1212"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2020"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2121"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2222"
+              }
+            ]
+          ]
+        }
+      ],
+      "positive": true
+    },
+    "1": {
+      "type": "1|3",
+      "denominator": 137101977600,
+      "mixed_invariance_verified": true,
+      "dimension_sum": 81,
+      "blocks": [
+        {
+          "highest_weight": [
+            3,
+            1
+          ],
+          "irrep_dimension": 24,
+          "multiplicity": 1,
+          "positive_scale": "1934363402/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "2000"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            2,
+            0
+          ],
+          "irrep_dimension": 6,
+          "multiplicity": 3,
+          "positive_scale": "2/137101977600",
+          "normalized_real": [
+            [
+              7180273303,
+              6478669159,
+              7521902918
+            ],
+            [
+              6478669159,
+              6170389287,
+              6588099834
+            ],
+            [
+              7521902918,
+              6588099834,
+              10250400928
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "6478669159/7180273303",
+              "1",
+              "0"
+            ],
+            [
+              "7521902918/7180273303",
+              "-71378154813488713/116596369739276884",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "7180273303",
+            "2331927394785537680/7180273303",
+            "65553443085035699877991105/29149092434819221"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1001"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2002"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2020"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2200"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            1,
+            2
+          ],
+          "irrep_dimension": 15,
+          "multiplicity": 2,
+          "positive_scale": "3/137101977600",
+          "normalized_real": [
+            [
+              71602024,
+              -26512600
+            ],
+            [
+              -26512600,
+              427119149
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "-3314075/8950253",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "71602024",
+            "3734959699849697/8950253"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "2001"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2010"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "2001"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2100"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            1
+          ],
+          "irrep_dimension": 3,
+          "multiplicity": 3,
+          "positive_scale": "8/137101977600",
+          "normalized_real": [
+            [
+              1766583493,
+              1563722205,
+              -204607528
+            ],
+            [
+              1563722205,
+              1633574317,
+              67407376
+            ],
+            [
+              -204607528,
+              67407376,
+              276904376
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1563722205/1766583493",
+              "1",
+              "0"
+            ],
+            [
+              "-204607528/1766583493",
+              "54878761573975451/55077286073860907",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1766583493",
+            "440618288590887256/1766583493",
+            "307496563776278689551360/55077286073860907"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0010"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1011"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1101"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2012"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2102"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0001"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1011"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2021"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2120"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0001"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1101"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2201"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2210"
+              }
+            ]
+          ]
+        }
+      ],
+      "positive": true
+    },
+    "2": {
+      "type": "1|3",
+      "denominator": 137101977600,
+      "mixed_invariance_verified": true,
+      "dimension_sum": 81,
+      "blocks": [
+        {
+          "highest_weight": [
+            3,
+            1
+          ],
+          "irrep_dimension": 24,
+          "multiplicity": 1,
+          "positive_scale": "2523124874/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0200"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            2,
+            0
+          ],
+          "irrep_dimension": 6,
+          "multiplicity": 3,
+          "positive_scale": "2/137101977600",
+          "normalized_real": [
+            [
+              5969349709,
+              5743044739,
+              7123601452
+            ],
+            [
+              5743044739,
+              5908754361,
+              6986401300
+            ],
+            [
+              7123601452,
+              6986401300,
+              10250400928
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "5743044739/5969349709",
+              "1",
+              "0"
+            ],
+            [
+              "7123601452/5969349709",
+              "198277681367715168/572214562808063207",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "5969349709",
+            "2288858251232252828/5969349709",
+            "974664235162011127274493360/572214562808063207"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0101"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0202"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0220"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2200"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            1,
+            2
+          ],
+          "irrep_dimension": 15,
+          "multiplicity": 2,
+          "positive_scale": "3/137101977600",
+          "normalized_real": [
+            [
+              72038584,
+              -8610258
+            ],
+            [
+              -8610258,
+              297721983
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "-4305129/36019292",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "72038584",
+            "5343333384541377/18009646"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0201"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0210"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0201"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1200"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            1
+          ],
+          "irrep_dimension": 3,
+          "multiplicity": 3,
+          "positive_scale": "8/137101977600",
+          "normalized_real": [
+            [
+              1432534739,
+              828097785,
+              -602908994
+            ],
+            [
+              828097785,
+              495064551,
+              -330894090
+            ],
+            [
+              -602908994,
+              -330894090,
+              276904376
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "828097785/1432534739",
+              "1",
+              "0"
+            ],
+            [
+              "-602908994/1432534739",
+              "2104193636098815/1954268819419247",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1432534739",
+            "23451225833030964/1432534739",
+            "8169451671024654285744/1954268819419247"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0212"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1101"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1202"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0001"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0221"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1110"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1220"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0001"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1101"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2201"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2210"
+              }
+            ]
+          ]
+        }
+      ],
+      "positive": true
+    },
+    "3": {
+      "type": "1|3",
+      "denominator": 137101977600,
+      "mixed_invariance_verified": true,
+      "dimension_sum": 81,
+      "blocks": [
+        {
+          "highest_weight": [
+            3,
+            1
+          ],
+          "irrep_dimension": 24,
+          "multiplicity": 1,
+          "positive_scale": "2397414250/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0020"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            2,
+            0
+          ],
+          "irrep_dimension": 6,
+          "multiplicity": 3,
+          "positive_scale": "2/137101977600",
+          "normalized_real": [
+            [
+              10362033552,
+              6944218957,
+              7281541911
+            ],
+            [
+              6944218957,
+              5908754361,
+              5785227082
+            ],
+            [
+              7281541911,
+              5785227082,
+              6170389287
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "41090053/61313808",
+              "1",
+              "0"
+            ],
+            [
+              "2427180637/3454011184",
+              "55515359497436973/76949905422781967",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "10362033552",
+            "76949905422781967/61313808",
+            "5206105862624897917210752900/13004534016450152423"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0011"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0022"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0220"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2020"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            1,
+            2
+          ],
+          "irrep_dimension": 15,
+          "multiplicity": 2,
+          "positive_scale": "3/137101977600",
+          "normalized_real": [
+            [
+              428625281,
+              316816176
+            ],
+            [
+              316816176,
+              298791555
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "316816176/428625281",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "428625281",
+            "27697124847038979/428625281"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0021"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0120"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0021"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1020"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            1
+          ],
+          "irrep_dimension": 3,
+          "multiplicity": 3,
+          "positive_scale": "8/137101977600",
+          "normalized_real": [
+            [
+              388537000,
+              -373076433,
+              -760849453
+            ],
+            [
+              -373076433,
+              495064551,
+              870280128
+            ],
+            [
+              -760849453,
+              870280128,
+              1633574317
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "-373076433/388537000",
+              "1",
+              "0"
+            ],
+            [
+              "-760849453/388537000",
+              "18093676705831617/17721623530627837",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "388537000",
+            "53164870591883511/388537000",
+            "17859124616555462004324/17721623530627837"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0122"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1011"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1022"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0001"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0221"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1110"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1220"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0001"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1011"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1110"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2021"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2120"
+              }
+            ]
+          ]
+        }
+      ],
+      "positive": true
+    },
+    "4": {
+      "type": "1|3",
+      "denominator": 137101977600,
+      "mixed_invariance_verified": true,
+      "dimension_sum": 81,
+      "blocks": [
+        {
+          "highest_weight": [
+            3,
+            1
+          ],
+          "irrep_dimension": 24,
+          "multiplicity": 1,
+          "positive_scale": "1969117730/137101977600",
+          "normalized_real": [
+            [
+              1
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "1"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0002"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            2,
+            0
+          ],
+          "irrep_dimension": 6,
+          "multiplicity": 3,
+          "positive_scale": "2/137101977600",
+          "normalized_real": [
+            [
+              10362033552,
+              6545917491,
+              7679843377
+            ],
+            [
+              6545917491,
+              5969349709,
+              6320728700
+            ],
+            [
+              7679843377,
+              6320728700,
+              7180273303
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "2181972497/3454011184",
+              "1",
+              "0"
+            ],
+            [
+              "7679843377/10362033552",
+              "5074660590948178431/6335188723099900429",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "10362033552",
+            "6335188723099900429/3454011184",
+            "5919567287593684643997914300/19005566169299701287"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0011"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0022"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0101"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0202"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0000"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1001"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2002"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            1,
+            2
+          ],
+          "irrep_dimension": 15,
+          "multiplicity": 2,
+          "positive_scale": "3/137101977600",
+          "normalized_real": [
+            [
+              553427129,
+              423846650
+            ],
+            [
+              423846650,
+              388225279
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "423846650/553427129",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "553427129",
+            "35208418845971491/553427129"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0012"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0102"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0012"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1002"
+              }
+            ]
+          ]
+        },
+        {
+          "highest_weight": [
+            0,
+            1
+          ],
+          "irrep_dimension": 3,
+          "multiplicity": 3,
+          "positive_scale": "8/137101977600",
+          "normalized_real": [
+            [
+              388537000,
+              25225033,
+              -362547987
+            ],
+            [
+              25225033,
+              1432534739,
+              1405781746
+            ],
+            [
+              -362547987,
+              1405781746,
+              1766583493
+            ]
+          ],
+          "normalized_imag": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ldl_lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "25225033/388537000",
+              "1",
+              "0"
+            ],
+            [
+              "-362547987/388537000",
+              "555343507181760571/555956447596991911",
+              "1"
+            ]
+          ],
+          "ldl_diagonal": [
+            "388537000",
+            "555956447596991911/388537000",
+            "301583318037504774444300/555956447596991911"
+          ],
+          "positive": true,
+          "ket_vectors": [
+            [
+              {
+                "coefficient": 1,
+                "ket": "0100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0122"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1011"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1022"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0010"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0111"
+              },
+              {
+                "coefficient": 1,
+                "ket": "0212"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1000"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1101"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1202"
+              }
+            ],
+            [
+              {
+                "coefficient": 1,
+                "ket": "0010"
+              },
+              {
+                "coefficient": -1,
+                "ket": "0100"
+              },
+              {
+                "coefficient": 1,
+                "ket": "1011"
+              },
+              {
+                "coefficient": -1,
+                "ket": "1101"
+              },
+              {
+                "coefficient": 1,
+                "ket": "2012"
+              },
+              {
+                "coefficient": -1,
+                "ket": "2102"
+              }
+            ]
+          ]
+        }
+      ],
+      "positive": true
+    }
+  },
+  "all_positive": true
+}

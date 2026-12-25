@@ -1,0 +1,19 @@
+\section{検証プログラム}\label{app:symbolic-check}
+本文の計算を確かめるプログラムを同じパッケージに収めた。\Cref{prop:finite-product-decomposition} のうち $[3,1]$ と $[2,2]$ の整数等式は、プログラムと Lean で確認した。\Cref{cor:young-simplex-bisep} の証明はこの命題を使わない。ほかの定理と命題の証明は紙の上で追える。
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{22mm}}
+\toprule
+プログラム（\texttt{tools/numerics/}） & 確かめる内容 & 演算\\
+\midrule
+\texttt{verify\_pt\_spectrum.py} & \Cref{tab:pt-spectrum} の固有値と重複度、\Cref{prop:ppt-vertices} の恒等式と $10$ 通りの連立方程式 & 有理数\\
+\texttt{verify\_finite\_product\_decomposition.py} & \Cref{prop:finite-product-decomposition} の $81\times81$ 行列の等式 & 整数\\
+\texttt{verify\_column\_criterion.py} & \Cref{thm:column-criterion} の例 & \Cref{rem:column-numerics} に記載\\
+\texttt{verify\_cutwise\_ppt.py} & \Cref{sec:cutwise-ppt} の公式と例 & \Cref{rem:cutwise-numerics} に記載\\
+\texttt{verify\_orbit\_hull.py} & \Cref{app:orbit-extension} の例 & 浮動小数\\
+\texttt{verify\_consistency.py} & 全二分割のスペクトルの一致、$n=2$ の場合 & 一部有理数\\
+\texttt{verify\_errata.py} & 正誤表の数値と反例 & 浮動小数\\
+\bottomrule
+\end{tabularx}
+\end{center}
+実行方法はパッケージの \texttt{README.md} に記す。Lean 4 の形式化は \texttt{lean\_ppt/} にあり、\texttt{lake build} で確認できる。対応する主張は\Cref{subsec:lean-scope}の表の通りである。

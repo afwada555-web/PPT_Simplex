@@ -1,0 +1,96 @@
+\subsection{Young 中心化写像と BISEP の保存}
+
+\begin{definition}[Young 中心化写像]\label{def:young-twirl}
+\begin{equation}
+  \mathcal{Y}(\tau) := \int_{U(3)} dU\; \frac{1}{|S_4|} \sum_{\pi \in S_4} U(\pi) \bigl(U^{\otimes 4} \tau U^{\otimes 4\dagger}\bigr) U(\pi)^\dagger
+\end{equation}
+\end{definition}
+
+\begin{lemma}[BISEP の保存]\label{lem:bisep-twirl}
+$\mathcal{Y}$ は $\mathrm{BISEP}$ を保存する。すなわち $\tau \in \mathrm{BISEP}$ ならば $\mathcal{Y}(\tau) \in \mathrm{BISEP}$ である。
+\end{lemma}
+
+\begin{proof}
+2 分割 $s = X|X^c$ ごとに $\mathrm{SEP}_s$ への作用を追う：
+\begin{align}
+  U^{\otimes 4}\,\mathrm{SEP}_s\,(U^{\otimes 4})^\dagger
+    &= \mathrm{SEP}_s,
+    \label{eq:bisep-twirl-loc}\\
+  U(\pi)\,\mathrm{SEP}_s\,U(\pi)^\dagger
+    &= \mathrm{SEP}_{\pi(s)},
+    \quad \pi \in S_4.
+    \label{eq:bisep-twirl-perm}
+\end{align}
+\eqref{eq:bisep-twirl-loc} は $U^{\otimes 4}$ が各分割で local unitary、\eqref{eq:bisep-twirl-perm} は $\pi$ が因子ラベルを並べ替えるため。
+
+合併 $\bigcup_s \mathrm{SEP}_s$ は \eqref{eq:bisep-twirl-perm} の置換作用で閉じるので、両側作用 $U(\pi)U^{\otimes 4}(\cdot)(U^{\otimes 4})^\dagger U(\pi)^\dagger$ で像は $\bigcup_s \mathrm{SEP}_s$ に留まる。よって、平均の中の各項は $\mathrm{BISEP}$ に属する。純粋積状態の全体はコンパクトなので、有限次元ではその凸包 $\mathrm{SEP}_s$ も、有限個の合併の凸包 $\mathrm{BISEP}$ もコンパクトな凸集合である。$\mathcal Y(\tau)$ は $\mathrm{BISEP}$ の元を確率測度で平均したものなので、閉凸集合 $\mathrm{BISEP}$ に属する。
+\end{proof}
+
+\begin{lemma}[Young-diagonal 出力]\label{lem:twirl-young-diagonal}
+任意の状態 $\tau\in\mathcal{D}(H)$ に対し、$\mathcal{Y}(\tau)$ は Young-diagonal である。
+\end{lemma}
+
+\begin{proof}
+2 段の射影で示す：
+\begin{align}
+  \tau\;
+  &\xrightarrow{\ \int_{U(3)}\,U^{\otimes 4}(\cdot)(U^{\otimes 4})^\dagger\,dU\ }\;
+    \tau_1 \in \mathrm{End}_{U(3)}(\mathcal H),
+    \label{eq:twirl-young-Haar}\\
+  \tau_1\;
+  &\xrightarrow{\ \tfrac{1}{|S_4|}\sum_{\pi}\,U(\pi)(\cdot)U(\pi)^\dagger\ }\;
+    \mathcal Y(\tau) \in Z\bigl(\mathbb C[S_4]\bigr).
+    \label{eq:twirl-young-S4}
+\end{align}
+Schur--Weyl 双対性（\Cref{thm:schur-weyl-rigorous}）で
+\(
+\mathrm{End}_{U(3)}(\mathcal H) = \mathbb C[S_4]
+\)
+（$S_4$ の群環の $\mathcal H$ 上での像）なので、\eqref{eq:twirl-young-Haar} の像は $\mathbb C[S_4]$ に入る。$S_4$ 平均は $\mathbb C[S_4]$ をその中心
+\(
+Z(\mathbb C[S_4]) = \mathrm{span}\{P_\lambda\}_\lambda
+\)
+へ写す射影（指標公式）。したがって
+\[
+  \mathcal Y(\tau) \in \mathrm{span}\{P_\lambda\}_\lambda,
+\]
+すなわち $\mathcal Y(\tau)$ は Young-diagonal。
+\end{proof}
+
+\begin{lemma}[重み保存]\label{lem:twirl-weight-preserve}
+任意の状態 $\tau\in\mathcal{D}(H)$ に対し、$\mathcal{Y}$ は Young 重みを保存する：
+\[
+  w_\lambda(\mathcal{Y}(\tau)) = w_\lambda(\tau) = \mathrm{Tr}(P_\lambda\,\tau).
+\]
+特に $\mathcal{Y}(\tau) = \rho\bigl(\Phi(\tau)\bigr)$ が成り立つ。
+ここで $\Phi$ は Young 写像（\Cref{def:young-map}）、$\rho$ は Young-diagonal パラメータ化である。
+\end{lemma}
+
+\begin{proof}
+\(
+P_\lambda\in Z(\mathbb C[S_4])
+\)
+は次の 2 性質を持つ：
+\begin{align}
+  U(\pi)\,P_\lambda\,U(\pi)^\dagger &= P_\lambda
+    && (\pi\in S_4;\ \text{\Cref{prop:perm-invariance}}),
+    \label{eq:twirl-weight-perm-inv}\\
+  [P_\lambda,\,g^{\otimes 4}] &= 0
+    && (g\in U(3);\ \text{\Cref{prop:plambda-commute-g4}}).
+    \label{eq:twirl-weight-comm-g4}
+\end{align}
+$\mathcal Y$ の定義にトレースのサイクル性を適用：
+\begin{align*}
+  \mathrm{Tr}\bigl(P_\lambda\,\mathcal Y(\tau)\bigr)
+  &= \int_{U(3)}dU\,\tfrac{1}{|S_4|}\sum_\pi
+     \mathrm{Tr}\bigl(P_\lambda\,U(\pi)U^{\otimes 4}\tau (U^{\otimes 4})^\dagger U(\pi)^\dagger\bigr)\\
+  &\stackrel{\text{cyclic}}{=}
+     \int_{U(3)}dU\,\tfrac{1}{|S_4|}\sum_\pi
+     \mathrm{Tr}\bigl(\underbrace{U(\pi)^\dagger P_\lambda U(\pi)}_{=P_\lambda\ \text{\eqref{eq:twirl-weight-perm-inv}}}
+       \,U^{\otimes 4}\tau (U^{\otimes 4})^\dagger\bigr)\\
+  &\stackrel{\text{cyclic}}{=}
+     \int_{U(3)}dU\,\mathrm{Tr}\bigl(\underbrace{(U^{\otimes 4})^\dagger P_\lambda U^{\otimes 4}}_{=P_\lambda\ \text{\eqref{eq:twirl-weight-comm-g4}}}\,\tau\bigr)\\
+  &= \mathrm{Tr}(P_\lambda\,\tau).
+\end{align*}
+ゆえに $w_\lambda(\mathcal Y(\tau)) = w_\lambda(\tau)$。$\mathcal Y(\tau)$ は Young-diagonal（\Cref{lem:twirl-young-diagonal}）で $\rho$ は単射ゆえ、補題の主張 $\mathcal Y(\tau)=\rho(\Phi(\tau))$ が従う。
+\end{proof}

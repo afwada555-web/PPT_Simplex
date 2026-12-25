@@ -1,0 +1,66 @@
+\section{まとめ}\label{sec:discussion}
+
+\paragraph{得られたこと}
+四つの qutrit の Young 対角状態について、次を示した。
+\begin{enumerate}
+\item すべての $\rho(w)$ は biseparable である。$\Omega_{[4]},\Omega_{[3,1]},\Omega_{[2,2]}$ は積状態の平均、$\Omega_{[2,1,1]}$ は $1|3$ 分割の積状態の混合であり（\Cref{lem:omega211-bisep}）、$2|2$ 分割の状態の混合では書けない（\Cref{thm:column-criterion}）。
+\item 全二分割で PPT となる重みの集合 $\mathrm{PPPT}$ は、五本の不等式で囲まれ、六つの有理数の頂点をもつ（\Cref{prop:ppt-vertices}）。
+\item $w\in\mathrm{PPPT}$ は、$\rho(w)$ が七つの二分割のそれぞれで分離可能であることと同値である（\Cref{cor:pppt-cutwise}）。
+\item $w_{\mathrm{V2}}$ は $\mathrm{PPPT}$ に属し、完全分離可能でない。$\Tr(S\rho(w_{\mathrm{V2}}))=\frac{66}{115}<\frac23$ による（\Cref{thm:swap-witness}）。
+\end{enumerate}
+この族に PPT かつ GME の状態はない。PPT かつ完全分離可能でない状態はある。「PPT エンタングル状態があるか」という問いの答えは、エンタングルという語をどちらの意味で使うかによって変わる。
+
+\paragraph{一般の $n,d$}
+$1|(n-1)$ 分割では、任意の $n,d$ で PPT と分離可能性が一致する（\Cref{thm:one-vs-rest}）。$n=4$ の $2|2$ 分割を単独で見ると、奇数の $d\ge5$ で一致しない（\Cref{prop:two-two-cut}）。すべての二分割の PPT を課せば、$n=4$ では任意の $d$ で各二分割の分離可能性が従い（\Cref{prop:four-all-cuts}）、$n=5$, $d=2$ では従わない（\Cref{prop:five-qubits}）。$\rho(\Delta_{n,d})\subset\mathrm{BISEP}_n$ は $d<n$ と同値である（\Cref{cor:simplex-d-less-n}）。
+
+\subsection{証明と形式化の対応}\label{subsec:lean-scope}
+Lean 4 で確認した主張と、本文の証明だけによる主張を分けて示す。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X}
+\toprule
+主張 & Lean 4 & ファイルと定理名\\
+\midrule
+$P_\lambda$ の冪等性、対称性、トレース & あり & \texttt{YoungAlgebra.lean}\\
+$\Omega_\lambda\in\mathrm{BISEP}$（$81\times81$ 複素行列） & あり & \texttt{YoungBisepCert.lean}: \texttt{youngProjector\_bisep}\\
+任意の $w\in\Delta$ で $\rho(w)\in\mathrm{BISEP}$ & あり & \texttt{QI4QutritYoungBisep.lean}: \texttt{young\_simplex\_bisep}\\
+不等式の定める多面体が六点の凸包であること & あり & \texttt{Bisep.lean}: \texttt{pppt\_convex\_vertices}\\
+六点の重みがアトムの重みの凸結合であること & あり & \texttt{Bisep.lean}: \texttt{wVi\_bisep}\\
+$\Tr(S\rho(w_{\mathrm{V2}}))$ の値 & あり & \texttt{Witness.lean}\\
+\midrule
+部分転置の固有値と、不等式と PPT の同値 & なし & \Cref{thm:pt-spectrum,thm:main-PPT} の証明\\
+完全分離可能なら $\Tr(S\rho)\ge\frac23$ & なし（仮定） & \Cref{thm:swap-witness} の証明\\
+Haar 測度による写像 $\mathcal Y$ の性質 & なし & \Cref{lem:bisep-twirl,lem:twirl-young-diagonal,lem:twirl-weight-preserve} の証明\\
+一般の $n,d$ の結果 & なし & \Cref{sec:column-criterion,sec:cutwise-ppt} の証明\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Lean の側で $\Omega_\lambda\in\mathrm{BISEP}$ を示すときは、Haar 測度を使わず、\Cref{prop:finite-product-decomposition} の有限分解を使う。\texttt{sorry} はなく、依存する公理は \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} の三つである。\texttt{AxiomAudit.lean} がビルドのたびにこれを検査する。
+
+\subsection{対角対称状態との違い}\label{subsec:dicke}
+
+置換対称な状態の研究には、対角対称（Dicke 対角）状態を扱うものがある。名前は似ているが、本稿の族とは別である。$\mathcal H=(\mathbb C^3)^{\otimes4}=\bigoplus_\lambda W_\lambda\otimes M_\lambda$（$W_\lambda=U_\lambda(3)$, $M_\lambda=V_\lambda$）に対し、置換不変代数 $\mathcal A_S=\mathrm{End}_{S_4}(\mathcal H)=\bigoplus_\lambda\mathrm{End}(W_\lambda)\otimes I_{M_\lambda}$ と $U(3)$-不変代数 $\mathcal A_U=\mathrm{End}_{U(3)}(\mathcal H)=\bigoplus_\lambda I_{W_\lambda}\otimes\mathrm{End}(M_\lambda)$ を考える。本稿の Young 対角族は $\mathcal D_{\mathrm Y}=\{\rho\succeq0,\ \mathrm{tr}\,\rho=1:\rho\in\mathcal A_S\cap\mathcal A_U\}$、対角対称（Dicke 対角）族は $\mathcal D_{\mathrm{DS}}=\{\sum_k p_k\ket{D_k}\bra{D_k}\}$（$\{\ket{D_k}\}$ は対称部分空間 $\mathrm{Sym}^4(\mathbb C^3)=W_{[4]}$ の Dicke 基底）である。
+
+\begin{proposition}[Young 対角と Dicke 対角の関係]\label{prop:young-vs-dicke}
+次が成り立つ。
+\begin{enumerate}
+\item $\mathcal A_S\cap\mathcal A_U=\bigoplus_\lambda\mathbb C\,P_\lambda$。ゆえに $\mathcal D_{\mathrm Y}$ は $S_4$ かつ $U(3)$ 二重不変な状態の集合で、アフィン次元 $3$。
+\item $\mathcal D_{\mathrm{DS}}$ は $W_{[4]}$ に台をもち（アフィン次元 $\dim\mathrm{Sym}^4(\mathbb C^3)-1=14$）、$S_4$ 不変だが一般に $U(3)$ 不変でない。
+\item $\mathcal D_{\mathrm Y}\cap\mathcal D_{\mathrm{DS}}=\{\Omega_{[4]}\}$（対称部分空間の最大混合状態のみ）。
+\item いずれも他方を含まない。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $X\in\mathcal A_S$ は $X=\bigoplus_\lambda A_\lambda\otimes I_{M_\lambda}$、$X\in\mathcal A_U$ は $X=\bigoplus_\lambda I_{W_\lambda}\otimes B_\lambda$ と書け、両立は各 $\lambda$ で $A_\lambda=a_\lambda I_{W_\lambda}$、$B_\lambda=a_\lambda I_{M_\lambda}$ を強制し $X=\sum_\lambda a_\lambda P_\lambda$。(2) Dicke 状態は対称ゆえ $U_\pi\ket{D_k}=\ket{D_k}$、よって $\mathcal D_{\mathrm{DS}}\subset\mathcal A_S$ かつ台は $W_{[4]}$。(3) $\mathcal D_{\mathrm Y}$ の元で台が $W_{[4]}$ に含まれるのは $w=\delta_{[4]}$、すなわち $\Omega_{[4]}=I_{\mathrm{Sym}^4}/15$ のみで、これは一様 Dicke 混合ゆえ $\mathcal D_{\mathrm{DS}}$ に属す。(4) (3) と次元 $3\ne14$ より。
+\end{proof}
+
+対角対称状態については、Tura ら \cite{TuraEtAl18} が二体の場合に $d\le4$ で PPT と分離可能性が同値であることを示している。また、台が対称部分空間に含まれる状態では、biseparable と完全分離可能が一致する。biseparable な分解に現れる純粋状態はすべて対称で、ある二分割で積なら、対称性からすべての因子について積になるからである。\Cref{prop:young-vs-dicke} と合わせると、$w_{\mathrm{V2}}$ のような「biseparable だが完全分離可能でない」状態は対角対称状態には現れず、$[3,1],[2,2],[2,1,1]$ の成分をもつことが必要である。
+
+biseparability の判定には、各二分割で PPT な状態の混合（PPT mixture）で外側から近似する方法がある \cite{JungnitschMoroderGuhne11}。この近似は一般には biseparable な状態の集合より大きい。本稿はこの近似を使わず、状態を積状態の混合として書き下した。
+
+\subsection{残る問題}
+\begin{enumerate}
+\item 完全分離可能となる重みの集合を決めること。本稿が与えるのは $\Tr(S\rho)\ge\frac23$ という必要条件だけである。
+\item $n=6$, $d=3$ で PPT 領域の境界が曲がることの証明（\Cref{rem:six-qutrits} は数値的な観察である）。
+\item $B_G$ と拡張稿の族との交わりを決めること（\Cref{rem:orbit-rotation}）。
+\end{enumerate}

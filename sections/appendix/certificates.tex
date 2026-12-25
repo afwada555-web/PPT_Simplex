@@ -1,0 +1,10 @@
+\section{頂点の係数表}\label{app:certificates}
+biseparability の証明に使う積状態の重みと、PPT 多面体の頂点を積状態の重みの凸結合に書いた係数をまとめる。
+\input{sections/bisep/atoms}
+\input{sections/bisep/vertex_decomp}
+\begin{center}
+\input{sections/generated/ppt_vertices_table}
+\end{center}
+\paragraph{機械検証.} 係数の非負性、和が $1$ であること、および各頂点の等式は \texttt{lean\_ppt/Ppt/Bisep.lean} の \texttt{wVi\_bisep} と関連する定理で確認している。
+\section{Young 対角族の軌道凸包拡張}\label{app:orbit-extension}
+\input{sections/bisep/orbit_hull}

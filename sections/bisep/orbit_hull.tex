@@ -1,0 +1,236 @@
+\subsection{ユニタリ軌道凸包への拡張}\label{subsec:orbit-bisep}
+
+\Cref{cor:young-simplex-bisep} は biseparability を Young-diagonal 族 $\rho(\Delta)$ の上で与える。本節では、$\mathrm{BISEP}$ を保存するユニタリ群 $G$（局所積ユニタリと置換で生成）で $\rho(\Delta)$ を回転し、回転コピー全体の凸包 $B_G$ を構成する。$B_G$ の全体が biseparable であり（\Cref{thm:orbit-bisep}）、$B_G$ は Young-diagonal クラスにも $S_4$-不変クラスにも含まれない状態を含む（\Cref{prop:orbit-strict}）。回転コピーはすべて不動点 $\rho_*=I/81$ を共有する（\Cref{prop:orbit-fixed-point}）。
+
+\begin{definition}[積ユニタリ・置換群と軌道凸包]\label{def:orbit-group}
+\begin{align}
+  G &:= \bigl\{\,U(\pi)\,(u_1\otimes u_2\otimes u_3\otimes u_4) \;\bigm|\; \pi\in S_4,\ u_k\in U(3)\,\bigr\}
+      \;\subset\; U(\mathcal H),
+  \label{eq:orbit-group-def}\\
+  \mathrm{Ad}_g(\tau) &:= g\,\tau\,g^\dagger,
+  \qquad
+  B_G := \mathrm{conv}\bigl\{\,\mathrm{Ad}_g\bigl(\rho(w)\bigr) \;\bigm|\; g\in G,\ w\in\Delta\,\bigr\}.
+  \label{eq:orbit-hull-def}
+\end{align}
+$G$ は $U(\mathcal H)$ の部分群である：積の閉性は
+\[
+  U(\pi)\,u\;U(\pi')\,u'
+  = U(\pi\pi')\,\bigl(U(\pi')^\dagger u\,U(\pi')\bigr)u',
+  \qquad
+  U(\pi')^\dagger\Bigl(\bigotimes_k u_k\Bigr)U(\pi') = \bigotimes_k u_{\pi'(k)}
+  \in U(3)^{\times 4}
+\]
+から従い、$G\cong U(3)^{\times 4}\rtimes S_4$。なお \Cref{def:young-twirl} の $\mathcal Y$ が平均する集合 $\{U(\pi)\,U^{\otimes 4}\}$ は、$u_1=\cdots=u_4$ と制限した $G$ の部分群である。
+\end{definition}
+
+\begin{lemma}[積ユニタリは各 $\mathrm{SEP}_s$ を保存する]\label{lem:product-unitary-sep}
+任意の二分割 $s=X|X^c$ と $u=u_1\otimes u_2\otimes u_3\otimes u_4$（$u_k\in U(3)$）について
+\[
+  \mathrm{Ad}_u(\mathrm{SEP}_s)=\mathrm{SEP}_s.
+\]
+\end{lemma}
+
+\begin{proof}
+分割 $s$ に伴う因子の組分け $\mathcal H\cong\mathcal H_X\otimes\mathcal H_{X^c}$ の下で
+\[
+  u = u_X\otimes u_{X^c},
+  \qquad u_X:=\bigotimes_{k\in X}u_k,\quad u_{X^c}:=\bigotimes_{k\in X^c}u_k.
+\]
+純粋積状態（\Cref{def:sep-bisep}）に対して
+\[
+  \mathrm{Ad}_u\bigl(\ket{\psi_X}\!\bra{\psi_X}\otimes\ket{\phi_{X^c}}\!\bra{\phi_{X^c}}\bigr)
+  = \ket{u_X\psi_X}\!\bra{u_X\psi_X}\otimes\ket{u_{X^c}\phi_{X^c}}\!\bra{u_{X^c}\phi_{X^c}}
+  \;\in\;\mathrm{SEP}_s.
+\]
+$\mathrm{SEP}_s=\mathrm{conv}\{\text{純粋積}\}$ と $\mathrm{Ad}_u$ の線形性から
+$\mathrm{Ad}_u(\mathrm{conv}\,A)=\mathrm{conv}(\mathrm{Ad}_u A)$、よって
+$\mathrm{Ad}_u(\mathrm{SEP}_s)\subset\mathrm{SEP}_s$。$\mathrm{Ad}_{u^\dagger}$ に同じ議論を適用して
+$\mathrm{SEP}_s\subset\mathrm{Ad}_u(\mathrm{SEP}_s)$、ゆえに等号。
+\end{proof}
+
+\begin{lemma}[置換は分割ラベルを置換する]\label{lem:perm-unitary-sep}
+$\mathrm{Ad}_{U(\pi)}(\mathrm{SEP}_{X|X^c})=\mathrm{SEP}_{\pi(X)|\pi(X)^c}$、したがって
+\[
+  \mathrm{Ad}_{U(\pi)}\Bigl(\bigcup_s\mathrm{SEP}_s\Bigr)=\bigcup_s\mathrm{SEP}_s.
+\]
+\end{lemma}
+
+\begin{proof}
+$U(\pi)$ はテンソル因子 $k$ を位置 $\pi(k)$ へ移すので、$X$ 上に台を持つ作用素は $\pi(X)$ 上に台を持つ作用素へ移る。純粋積 $\ket{\psi_X}\otimes\ket{\phi_{X^c}}$ の像は $\pi(X)|\pi(X)^c$ に関する純粋積であり、凸結合へは \Cref{lem:product-unitary-sep} と同じ線形性の議論を適用する。二分割の集合は $\pi\in S_4$ の作用 $s\mapsto\pi(s)$ で閉じるから、合併 $\bigcup_s\mathrm{SEP}_s$ は不変。
+\end{proof}
+
+\begin{lemma}[$G$ は $\mathrm{BISEP}$ を保存する]\label{lem:orbit-bisep-invariant}
+任意の $g\in G$ に対し $\mathrm{Ad}_g(\mathrm{BISEP})=\mathrm{BISEP}$。
+\end{lemma}
+
+\begin{proof}
+$g=U(\pi)\,u$ と分解する。\Cref{lem:product-unitary-sep} と \Cref{lem:perm-unitary-sep} より
+\[
+  \mathrm{Ad}_g\Bigl(\bigcup_s\mathrm{SEP}_s\Bigr)
+  = \mathrm{Ad}_{U(\pi)}\Bigl(\bigcup_s\mathrm{SEP}_s\Bigr)
+  = \bigcup_s\mathrm{SEP}_s.
+\]
+$\mathrm{Ad}_g$ は線形同型ゆえ凸包と可換であり、
+\[
+  \mathrm{Ad}_g(\mathrm{BISEP})
+  = \mathrm{Ad}_g\Bigl(\mathrm{conv}\bigcup_s\mathrm{SEP}_s\Bigr)
+  = \mathrm{conv}\Bigl(\mathrm{Ad}_g\bigcup_s\mathrm{SEP}_s\Bigr)
+  = \mathrm{BISEP}.
+\]
+\end{proof}
+
+\begin{lemma}[軌道の簡約]\label{lem:orbit-reduce}
+$G$-軌道は積ユニタリ軌道に一致する：
+\begin{equation}
+  \bigl\{\mathrm{Ad}_g(\rho(w))\bigm| g\in G,\ w\in\Delta\bigr\}
+  = \bigl\{\mathrm{Ad}_u(\rho(w))\bigm| u\in U(3)^{\times 4},\ w\in\Delta\bigr\}.
+  \label{eq:orbit-reduce}
+\end{equation}
+さらに対角部分群 $\{U^{\otimes 4}\mid U\in U(3)\}$ と置換 $\{U(\pi)\}$ は各 $\rho(w)$ を固定する。
+\end{lemma}
+
+\begin{proof}
+$g=U(\pi)\,u$（$u=\bigotimes_k u_k$）に対し
+\[
+  U(\pi)\,u = u^\pi\,U(\pi),
+  \qquad
+  u^\pi := U(\pi)\,u\,U(\pi)^\dagger = \bigotimes_k u_{\pi^{-1}(k)}\in U(3)^{\times 4}.
+\]
+\Cref{prop:perm-invariance}（$\mathrm{Ad}_{U(\pi)}\rho(w)=\rho(w)$）より
+\[
+  \mathrm{Ad}_g(\rho(w))
+  = \mathrm{Ad}_{u^\pi}\bigl(\mathrm{Ad}_{U(\pi)}\rho(w)\bigr)
+  = \mathrm{Ad}_{u^\pi}(\rho(w)),
+\]
+これで \eqref{eq:orbit-reduce} の両包含を得る。固定性は \Cref{prop:perm-invariance} と、\Cref{prop:plambda-commute-g4}（$[P_\lambda,U^{\otimes4}]=0$）から従う $\mathrm{Ad}_{U^{\otimes4}}\rho(w)=\rho(w)$ による。
+\end{proof}
+
+\begin{theorem}[軌道凸包の biseparability]\label{thm:orbit-bisep}
+\begin{equation}
+  B_G \;\subset\; \mathrm{BISEP}.
+  \label{eq:orbit-bisep}
+\end{equation}
+$B_G$ はコンパクト凸集合で、$\mathrm{Ad}_h(B_G)=B_G$（$\forall h\in G$）。
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1（軌道が $\mathrm{BISEP}$ に入る）}．
+$w\in\Delta$ に対し $\rho(w)\in\mathrm{BISEP}$（\Cref{cor:young-simplex-bisep}）。$g\in G$ に対し
+\[
+  \mathrm{Ad}_g(\rho(w)) \in \mathrm{Ad}_g(\mathrm{BISEP}) = \mathrm{BISEP}
+  \qquad(\text{\Cref{lem:orbit-bisep-invariant}}).
+\]
+
+\emph{Step 2（凸包）}．
+$\mathrm{BISEP}$ は凸（\Cref{def:sep-bisep}）。Step 1 より軌道 $G\cdot\rho(\Delta)\subset\mathrm{BISEP}$、よって
+\[
+  B_G=\mathrm{conv}\bigl(G\cdot\rho(\Delta)\bigr)\subset\mathrm{BISEP}.
+\]
+
+\emph{Step 3（コンパクト性）}．
+\Cref{lem:orbit-reduce} より $G\cdot\rho(\Delta)=U(3)^{\times4}\cdot\rho(\Delta)$ で、これはコンパクト集合 $U(3)^{\times4}\times\Delta$ の連続写像 $(u,w)\mapsto\mathrm{Ad}_u(\rho(w))$ による像ゆえコンパクト。有限次元では Carathéodory の定理によりコンパクト集合の凸包はコンパクト。
+
+\emph{Step 4（$G$-不変性）}．
+$h\in G$ に対し $h\cdot\bigl(G\cdot\rho(\Delta)\bigr)=G\cdot\rho(\Delta)$（群の積で軌道は閉じる）。$\mathrm{Ad}_h$ は凸包と可換（\Cref{lem:orbit-bisep-invariant} の論法）ゆえ $\mathrm{Ad}_h(B_G)=B_G$。
+\end{proof}
+
+\begin{proposition}[Young-diagonal クラスからの真の拡張]\label{prop:orbit-strict}
+$\rho(\Delta)\subsetneq B_G$。証人として
+\begin{equation}
+  u:=\ket{0}\!\bra{1}+\ket{1}\!\bra{0}+\ket{2}\!\bra{2}\in U(3),
+  \qquad g:=u\otimes I\otimes I\otimes I,
+  \qquad X := \mathrm{Ad}_g\bigl(\Omega_{[4]}\bigr)
+  \label{eq:orbit-strict-witness}
+\end{equation}
+が取れる：$X\in B_G\setminus\rho(\Delta)$。さらに $X\notin\mathcal S_{S_4}$（$S_4$-不変でない）。
+\end{proposition}
+
+\begin{proof}
+$\rho(\Delta)=\mathrm{Ad}_e(\rho(\Delta))\subset B_G$ は $e\in G$ から。$X=\mathrm{Ad}_g(\rho(1,0,0,0))\in B_G$。
+
+\emph{Step 1（スペクトルによる絞り込み）}．
+ユニタリ共役はスペクトルを保つ：
+\[
+  \mathrm{Spec}\,X=\mathrm{Spec}\,\Omega_{[4]}
+  =\Bigl\{\tfrac{1}{15}\ (\text{重複度 }15),\ 0\ (\text{重複度 }66)\Bigr\}.
+\]
+一方 $\rho(w)$ の固有値は $w_\lambda/\Tr(P_\lambda)$（重複度 $\Tr(P_\lambda)$）で
+\[
+  \mathrm{rank}\,\rho(w)=\sum_{\lambda:\,w_\lambda>0}\Tr(P_\lambda),
+  \qquad \Tr(P_\lambda)\in\{15,45,12,9\}.
+\]
+$\{15,45,12,9\}$ の部分和で $15$ になるのは $\{15\}$ のみ。ゆえに $X\in\rho(\Delta)$ ならば $w=(1,0,0,0)$、すなわち $X=\Omega_{[4]}$。
+
+\emph{Step 2（テストベクトルによる排除）}．
+$u^\dagger=u$、$g^\dagger\ket{1000}=\ket{0000}$、$P_{[4]}\ket{0000}=\ket{0000}$ より
+\[
+  X\ket{1000}
+  = \tfrac{1}{15}\,g\,P_{[4]}\,g^\dagger\ket{1000}
+  = \tfrac{1}{15}\,g\ket{0000}
+  = \tfrac{1}{15}\ket{1000}.
+\]
+一方 $P_{[4]}=\tfrac{1}{24}\sum_\pi U(\pi)$ を $\ket{1000}$ に適用すると、$1$ の位置の一様平均が現れ
+\[
+  \Omega_{[4]}\ket{1000}
+  = \tfrac{1}{15}\cdot\tfrac{1}{4}\bigl(\ket{1000}+\ket{0100}+\ket{0010}+\ket{0001}\bigr).
+\]
+$\ket{0100}$ 成分は $X\ket{1000}$ で $0$、$\Omega_{[4]}\ket{1000}$ で $\tfrac{1}{60}$。よって $X\neq\Omega_{[4]}$、Step 1 と合わせて $X\notin\rho(\Delta)$。
+
+\emph{Step 3（$S_4$-不変性の破れ）}．
+$X\in\mathcal S_{S_4}$ と仮定すると、互換 $(12)$ に対し $U((12))^\dagger\ket{0100}=\ket{1000}$ と Step 2 から
+\[
+  X\ket{0100}
+  = U((12))\,X\,U((12))^\dagger\ket{0100}
+  = U((12))\,X\ket{1000}
+  = \tfrac{1}{15}\ket{0100}.
+\]
+直接計算では $g^\dagger\ket{0100}=\ket{1100}$、
+$P_{[4]}\ket{1100}=\tfrac{1}{6}\bigl(\ket{1100}+\ket{1010}+\ket{1001}+\ket{0110}+\ket{0101}+\ket{0011}\bigr)$ より
+\[
+  X\ket{0100}
+  = \tfrac{1}{90}\bigl(\ket{0100}+\ket{0010}+\ket{0001}+\ket{1110}+\ket{1101}+\ket{1011}\bigr)
+  \neq \tfrac{1}{15}\ket{0100}.
+\]
+矛盾。ゆえに $X\notin\mathcal S_{S_4}$。
+\end{proof}
+
+\begin{proposition}[不動点と $\mathcal Y$-像]\label{prop:orbit-fixed-point}
+\begin{enumerate}
+\item[(i)] $G$-不動な状態は最大混合状態 $\rho_*:=I/81$ のみであり、
+\[
+  \rho_* = \rho(w_*),
+  \qquad
+  w_* = \Bigl(\tfrac{15}{81},\tfrac{45}{81},\tfrac{12}{81},\tfrac{9}{81}\Bigr)
+      = \Bigl(\tfrac{5}{27},\tfrac{5}{9},\tfrac{4}{27},\tfrac{1}{9}\Bigr)\in\Delta.
+\]
+\item[(ii)] 各回転コピーは $\rho_*$ を含む：$\rho_*\in\mathrm{Ad}_g(\rho(\Delta))$（$\forall g\in G$）。
+\item[(iii)] $\mathcal Y(B_G)=\rho(\Delta)$ かつ $B_G\cap\{\text{Young-diagonal}\}=\rho(\Delta)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) ユニタリ共役は $I$ を固定するから $\mathrm{Ad}_g(I/81)=I/81$。逆に $\mathrm{Ad}_g\tau=\tau$（$\forall g\in G$）は $[\tau,\,u_1\otimes u_2\otimes u_3\otimes u_4]=0$（$\forall u_k\in U(3)$）を含む。可換子環の分解（有限次元の双可換子定理）より
+\[
+  \End_{U(3)^{\times4}}\bigl((\mathbb C^3)^{\otimes4}\bigr)
+  = \bigotimes_{k=1}^{4}\End_{U(3)}(\mathbb C^3)
+  = \bigotimes_{k=1}^{4}\mathbb C\,I
+  = \mathbb C\,I
+\]
+（$\mathbb C^3$ は $U(3)$-既約）。よって $\tau=cI$、$\Tr\tau=1$ で $c=1/81$。重み $w_*$ は $w_\lambda(I/81)=\Tr(P_\lambda)/81$ と\Cref{tab:young_multiplicities_d3_n4} の $\Tr(P_\lambda)=(15,45,12,9)$ から。
+
+(ii) $\rho_*=\rho(w_*)\in\rho(\Delta)$ と (i) より
+$\rho_*=\mathrm{Ad}_g(\rho_*)\in\mathrm{Ad}_g(\rho(\Delta))$。
+
+(iii) 包含 $\subset$：\Cref{lem:twirl-young-diagonal} と \Cref{lem:twirl-weight-preserve} より任意の $\tau\in\mathcal D(\mathcal H)$ で
+$\mathcal Y(\tau)=\rho\bigl((\Tr(P_\lambda\tau))_\lambda\bigr)\in\rho(\Delta)$、$\mathcal Y$ は線形ゆえ凸包と可換で $\mathcal Y(B_G)\subset\rho(\Delta)$。包含 $\supset$：$\rho(w)$ は Young-diagonal ゆえ $\mathcal Y(\rho(w))=\rho(w)$、$\rho(\Delta)\subset B_G$ より $\rho(\Delta)=\mathcal Y(\rho(\Delta))\subset\mathcal Y(B_G)$。交わり：Young-diagonal 状態の全体は $\rho(\Delta)$（\Cref{def:young-diagonal}）で、$\rho(\Delta)\subset B_G$ ゆえ $B_G\cap\rho(\Delta)=\rho(\Delta)$。
+\end{proof}
+
+\begin{remark}[回転描像と既存結果の位置づけ]\label{rem:orbit-rotation}
+\Cref{lem:orbit-reduce} と \Cref{prop:orbit-fixed-point} は回転描像を与える：独立な局所因子 $u_1\otimes\cdots\otimes u_4$ だけが単体 $\rho(\Delta)$ を動かし、各コピー $\mathrm{Ad}_u(\rho(\Delta))$ は不動点 $\rho_*=I/81$ を共有する等長像である。$B_G$ はこれら回転コピー族の凸包である。
+
+同じ構成は任意の部分集合 $S\subset\Delta$ に適用でき、特に PPT 多面体に対して
+\[
+  \mathrm{conv}\bigl(G\cdot\rho(\mathrm{PPPT})\bigr)\;\subset\;B_G\;\subset\;\mathrm{BISEP}.
+\]
+\Cref{prop:orbit-strict} の証人 $X$ は $S_4$-不変でないから、$B_G$ は $U(3)$-不変族を扱う 拡張稿の族（\Cref{sec:beyond-young}）とは別方向の拡張である。$B_G$ と拡張稿の族との交わりの特徴付けは今後の課題である。
+\end{remark}

@@ -1,0 +1,47 @@
+\section{全二分割で PPT となる重みの多面体}\label{sec:PPT-linear-ineq}
+Young 対角状態 $\rho(w)$ について、部分転置の固有値を求め、七つの二分割すべてで PPT となる重みの集合を有限個の一次不等式で表す。導出は\Cref{app:ppt-derivation}に置く。
+
+二分割は七つあるが、$\rho(w)$ は粒子の入れ替えで変わらないので、$1|234$ と $12|34$ の二つを調べれば足りる（\Cref{cor:bipartition-reduction}）。
+
+\begin{theorem}[部分転置の固有値]\label{thm:pt-spectrum}
+$w\in\Delta$ とする。$\rho(w)^{T_{12}}$ と $\rho(w)^{T_1}$ の固有値と重複度は\Cref{tab:pt-spectrum}の通りである。
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{部分転置の固有値。$\mu$ は $K=S_X\times S_{X^c}$ の既約表現、「$U(3)$ 成分」は $\overline U^{\otimes X}\otimes U^{\otimes X^c}$ の既約成分の次元。重複度の和はどちらの分割でも $81$ である。}
+\label{tab:pt-spectrum}\label{tab:block-dict-1234}\label{tab:block-dict-1-234}
+\begin{tabular}{cccccc}
+\toprule
+分割 & $\mu$ & $U(3)$ 成分 & 固有値 & 重複度 & $w_{211}$ を消去しない形\\
+\midrule
+$12|34$ & $\phi_{++}$ & $\mathbf8$ & $f_1/360$ & $8$ & $f_1=24w_4+4w_{31}-15w_{22}$\\
+ & $\phi_{++}$ & $\mathbf1$ & $f_2/36$ & $1$ & $f_2=6w_4-2w_{31}+3w_{22}$\\
+ & $\phi_{++}$ & $\mathbf{27}$ & $f_3/180$ & $27$ & $f_3=2w_4+2w_{31}+5w_{22}$\\
+ & $\phi_{--}$ & $\mathbf1$ & $f_4/18$ & $1$ & $f_4=3w_{22}-2w_{211}$\\
+ & $\phi_{+-},\phi_{-+}$ & $\mathbf8$ & $f_5/36$ & $8+8$ & $f_5=w_{31}-w_{211}$\\
+ & $\phi_{--}$ & $\mathbf8$ & $f_6/72$ & $8$ & $f_6=3w_{22}+4w_{211}$\\
+ & $\phi_{+-},\phi_{-+}$ & $\mathbf{10}$ & $f_7/90$ & $10+10$ & $f_7=w_{31}+5w_{211}$\\
+\midrule
+$1|234$ & $[3]$ & $\mathbf6$ & $g_1/90$ & $6$ & $g_1=9w_4-w_{31}$\\
+ & $[3]$ & $\mathbf{24}$ & $g_2/60$ & $24$ & $g_2=w_4+w_{31}$\\
+ & $[2,1]$ & $\mathbf6$ & $g_3/12$ & $2\cdot6$ & $g_3=\frac16w_{31}+\frac34w_{22}-\frac12w_{211}$\\
+ & $[2,1]$ & $\mathbf3$ & $g_4/144$ & $2\cdot3$ & $g_4=6w_{31}-9w_{22}-2w_{211}$\\
+ & $[1,1,1]$ & $\mathbf3$ & $g_5/9$ & $3$ & $g_5=w_{211}$\\
+ & $[2,1]$ & $\mathbf{15}$ & $g_6/240$ & $2\cdot15$ & $g_6=2w_{31}+5w_{22}+10w_{211}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表の右端の列から、$f_3,f_6,f_7,g_2,g_5,g_6$ は $\Delta$ 上で常に非負であることが読み取れる。条件として働くのは残りの $f_1,f_2,f_4,f_5,g_1,g_3,g_4$ である。
+
+\begin{theorem}[全二分割 PPT 領域]\label{thm:main-PPT}
+$w=(w_4,w_{31},w_{22},w_{211})\in\Delta$ に対し、$\rho(w)$ が全二分割で PPT であることは、次の $13$ 本の線形不等式 $f_i(w)\ge0$, $g_j(w)\ge0$ と同値である。
+\end{theorem}
+\input{sections/generated/ppt_inequality_definitions_1234}
+\input{sections/generated/ppt_inequality_definitions_1_234}
+すなわち
+\[
+ \mathrm{PPPT}=\{w\in\Delta:f_i(w)\ge0\ (1\le i\le7),\ g_j(w)\ge0\ (1\le j\le6)\}.
+\]
+ここでは $w_{211}=1-w_4-w_{31}-w_{22}$ を代入してある。証明は\Cref{subsec:proof-main-ppt}に置く。

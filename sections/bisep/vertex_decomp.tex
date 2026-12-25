@@ -1,0 +1,14 @@
+\subsection{頂点の Biseparable 分解}
+
+\begin{proposition}[頂点は biseparable]\label{prop:vertices-bisep}
+各頂点 $w_{\mathrm{V}i}$ は biseparable アトムの凸結合で表せる：
+\begin{align}
+  w_{\mathrm{V1}} &= \tfrac{9}{10}\bigl(\tfrac{2}{9}\cdot\Phi(\psi_{22}) + \tfrac{7}{9}\cdot\Phi(\psi_{\mathrm{mix}})\bigr) + \tfrac{1}{10}\cdot\Phi(\phi^{\mathrm{cross}}), \\
+  w_{\mathrm{V2}} &= \tfrac{31}{115}\bigl(\tfrac{7}{31}\cdot\Phi(\psi_0) + \tfrac{24}{31}\cdot\Phi(\psi_{22})\bigr) + \tfrac{84}{115}\cdot\Phi(\psi_{\mathrm{mix}}), \\
+  w_{\mathrm{V3}} &= \tfrac{5}{14}\bigl(\tfrac{1}{5}\cdot\Phi(\psi_0) + \tfrac{4}{5}\cdot\Phi(\psi_{22})\bigr) + \tfrac{9}{14}\cdot\Phi(\phi^{\mathrm{anti/sym}}), \\
+  w_{\mathrm{V4}} &= \tfrac{11}{23}\bigl(\tfrac{3}{11}\cdot\Phi(\psi_0) + \tfrac{8}{11}\cdot\Phi(\psi_{22})\bigr) + \tfrac{12}{23}\cdot\Phi(\phi^{\mathrm{anti/sym}}), \\
+  w_{\mathrm{V5}} &= \Phi(0001), \\
+  w_{\mathrm{V6}} &= \Phi(\psi_0).
+\end{align}
+\leanref{\leanfile{Bisep.lean}: \leandef{wVi\_bisep}}
+\end{proposition}

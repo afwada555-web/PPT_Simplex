@@ -1,0 +1,144 @@
+\section{分岐則}\label{sec:branching-major}
+
+$S_4$ の既約表現を、二分割を保つ部分群 $K$ に制限したときの分解を求める。この結果は、アトムの重みの計算（\Cref{lem:atom-weight}）に使う。
+
+\begin{definition}[制限表現 Restriction]
+$G$ を有限群、$K$ をその部分群とする。
+$G$ のユニタリ表現 $(\pi, V)$ に対し、写像 $\pi$ の定義域を $K$ に制限して得られる準同型
+\[
+  \pi|_K : K \to \mathrm{U}(V), \quad k \mapsto \pi(k)
+\]
+を $\pi$ の $K$ への\textbf{制限表現 (Restricted Representation)} と呼び、
+$\operatorname{Res}^G_K(V)$ または $V \downarrow_K$ と表記する。
+\end{definition}
+
+既約表現 $V_\lambda$ の制限 $V_\lambda \downarrow_K$ は、$K$ において既約とは限らない。
+Maschke の定理により、これは $K$ の既約表現の直和に分解される。
+
+\begin{definition}[既約表現の同値]\label{def:irrep-equivalence}
+群 $G$ の 2 つの既約表現 $(\pi, V), (\pi', V')$ が \textbf{同値} とは、$G$-同変な線型同型 $T \colon V \to V'$ が存在することをいう。すなわち
+\[
+  T\,\pi(g) \;=\; \pi'(g)\,T \qquad (\forall g\in G).
+\]
+ユニタリ表現の場合は $T$ をユニタリに取れるから、同値は基底変換 $\pi'(g) = T\,\pi(g)\,T^{-1}$ で与えられる。注意：ここでの $T$ は \emph{intertwining unitary} であり群 $G$ の元ではない（共役 $\pi \mapsto T\pi T^{-1}$ は $G$ の内部自己同型ではなく、表現の空間の基底変換である）。同値関係で類別された集合を $\widehat G$ と書き、$G$ の \textbf{既約表現の同値類の集合} と呼ぶ。
+\end{definition}
+
+\begin{definition}[分岐則と重複度]\label{def:branching-rule}
+$G$ の既約表現 $V_\lambda$ の $K$ への制限が
+\begin{equation}
+  V_\lambda \downarrow_K \cong \bigoplus_{\mu \in \widehat{K}} m(\lambda, \mu) \, U_\mu
+\end{equation}
+と分解されるとき（同値類の代表 $U_\mu$ を 1 つずつ固定；\Cref{def:irrep-equivalence}）、非負整数 $m(\lambda, \mu)$ を
+\textbf{分岐重複度 (Branching Multiplicity)} と呼ぶ。
+この分解を与える規則を \textbf{分岐則 (Branching Rule)} と呼ぶ。
+\end{definition}
+
+Schur の補題の一般化（\Cref{thm:schur-generalized}）により、
+演算子のブロック構造は重複度によって決定される。
+
+\begin{proposition}[重複度フリーによる対角化]\label{prop:multiplicity-free}
+制限表現 $V_\lambda \downarrow_K$ において、
+すべての $\mu \in \widehat{K}$ に対して $m(\lambda, \mu) \le 1$ が成り立つとき、
+この制限は\textbf{重複度フリー (Multiplicity-free)} であるという。
+このとき、$\operatorname{End}_K(V_\lambda)$
+（$V_\lambda$ 上の演算子のうち $K$ と可換なもの全体）は可換代数となり、
+その元は $K$ の既約分解に沿った基底で対角化される。
+\end{proposition}
+
+\begin{proof}
+等型分解
+\(
+V_\lambda\downarrow_K \cong \bigoplus_\mu U_\mu \otimes \mathbb C^{m(\lambda,\mu)}
+\)
+と \Cref{thm:schur-generalized}（Schur 一般化）から
+\[
+  M \in \operatorname{End}_K(V_\lambda)
+  \iff M = \bigoplus_\mu I_{U_\mu}\otimes A_\mu,
+  \qquad A_\mu \in M_{m(\lambda,\mu)}(\mathbb C).
+\]
+$m(\lambda,\mu)\le 1$ ゆえ $A_\mu\in M_{0,0}(\mathbb C)\sqcup\mathbb C$、すなわち
+\[
+  \operatorname{End}_K(V_\lambda) \cong \bigoplus_{\mu:m(\lambda,\mu)=1}\mathbb C\cdot I_{U_\mu},
+\]
+これは可換 $*$-代数で、$M$ は $\bigoplus_\mu U_\mu$ の基底で対角。
+\end{proof}
+
+\begin{remark}[部分群 $K=S_{12}\times S_{34}$ の埋め込み]\label{rem:K-embedding}
+$12|34$ 分割に付随する部分群 $K = S_{\{1,2\}} \times S_{\{3,4\}} \cong S_2 \times S_2$ は、自然な単射
+\[
+  \iota \colon S_2 \times S_2 \;\hookrightarrow\; S_4,\qquad
+  (\sigma, \tau) \;\longmapsto\; \tilde\sigma\,\tilde\tau
+\]
+で $S_4$ に埋め込まれる。ここで $\tilde\sigma \in S_4$ は $\sigma \in S_{\{1,2\}}$ を $\{3,4\}$ 上恒等で延長したもの、$\tilde\tau \in S_4$ は $\tau \in S_{\{3,4\}}$ を $\{1,2\}$ 上恒等で延長したもの。元の対応は
+\[
+  \begin{array}{c|c}
+    (\sigma,\tau)\in S_2\times S_2 & \iota(\sigma,\tau)\in S_4\\\hline
+    (e,e) & e\\
+    ((12),e) & (12)\\
+    (e,(34)) & (34)\\
+    ((12),(34)) & (12)(34)
+  \end{array}
+\]
+すなわち $\iota$ の像 $K \subset S_4$ の元は 4 つで、上の表のクラス代表 $\{e,(12),(34),(12)(34)\}$ と一致する。
+\end{remark}
+
+\begin{theorem}[主要分割の重複度フリー分岐]
+\label{thm:branching-major-two}
+$S_4$ の既約表現 $V_\lambda$ を二つの部分群に制限したときの分岐則は、いずれも重複度フリーとなる。
+\begin{description}
+  \item[$12|34$ 分割] $K = S_{12} \times S_{34} \cong S_2 \times S_2$（\Cref{rem:K-embedding} の埋め込み $\iota$）に対して
+  \begin{align*}
+    [4]       \downarrow_K &\cong \phi_{++},\\
+    [3,1]     \downarrow_K &\cong \phi_{++} \oplus \phi_{+-} \oplus \phi_{-+},\\
+    [2,2]     \downarrow_K &\cong \phi_{++} \oplus \phi_{--},\\
+    [2,1,1]   \downarrow_K &\cong \phi_{+-} \oplus \phi_{-+} \oplus \phi_{--}.
+  \end{align*}
+  \item[$1|234$ 分割] $K = S_1 \times S_{234} \cong S_3$ に対して
+  \begin{align*}
+    [4]       \downarrow_{S_3} &\cong [3],\\
+    [3,1]     \downarrow_{S_3} &\cong [3] \oplus [2,1],\\
+    [2,2]     \downarrow_{S_3} &\cong [2,1],\\
+    [2,1,1]   \downarrow_{S_3} &\cong [2,1] \oplus [1,1,1].
+  \end{align*}
+\end{description}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1（$12|34$ 分岐：指標内積）}．
+$K=S_{12}\times S_{34}\cong S_2\times S_2$ の既約は 4 個の 1 次元表現
+\(
+\{\phi_{++},\phi_{+-},\phi_{-+},\phi_{--}\}
+\)
+で、$\phi_{\epsilon_1\epsilon_2}(\sigma,\tau)=\mathrm{sgn}(\sigma)^{(1-\epsilon_1)/2}\,\mathrm{sgn}(\tau)^{(1-\epsilon_2)/2}$ ($\epsilon_i\in\{\pm 1\}$、$+=1$, $-=-1$)。共役類代表は \Cref{rem:K-embedding} のとおり $\{e,(12),(34),(12)(34)\}$。
+
+指標内積
+\[
+  m(\lambda,\mu) = \tfrac{1}{|K|}\sum_{k\in K}\chi^\lambda(k)\,\overline{\chi^\mu(k)}
+  = \tfrac{1}{4}\sum_{k}\chi^\lambda(k)\,\phi_\mu(k)
+\]
+を $S_4$ 指標表
+\(
+(\chi^{[4]},\chi^{[3,1]},\chi^{[2,2]},\chi^{[2,1,1]})|_K
+\)
+で評価する。これらの共役類代表における指標値は
+\begin{center}
+\begin{tabular}{l|cccc}
+$\lambda$ & $e$ & $(12)$ & $(34)$ & $(12)(34)$ \\\hline
+$[4]$     & 1 & 1  & 1  & 1\\
+$[3,1]$   & 3 & 1  & 1  & $-1$\\
+$[2,2]$   & 2 & 0  & 0  & 2\\
+$[2,1,1]$ & 3 & $-1$ & $-1$ & $-1$
+\end{tabular}
+\end{center}
+これを上記内積に代入すると、いずれも $\{0,1\}$ に収まり、表記の直和分解を得る（計算例は \Cref{rem:S4-char-table}）。
+
+\emph{Step 2（$1|234$ 分岐：Young's branching rule）}．
+$S_n\downarrow S_{n-1}$ の分岐則：$V_\lambda\downarrow_{S_{n-1}} \cong \bigoplus_{\mu = \lambda\setminus\square} V_\mu$、ただし $\mu$ は $\lambda$ から removable box を 1 つ除いた図形（\cite{FultonHarris}）。$n=4$ で
+\begin{align*}
+  [4]\setminus\square     &= \{[3]\},\\
+  [3,1]\setminus\square   &= \{[3],[2,1]\},\\
+  [2,2]\setminus\square   &= \{[2,1]\},\\
+  [2,1,1]\setminus\square &= \{[2,1],[1,1,1]\}.
+\end{align*}
+各 removable box は一意ゆえ重複度はすべて 1。直和分解が表記の通り。
+\end{proof}
