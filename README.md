@@ -1,6 +1,7 @@
 # PPT_Simplex
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18005753.svg)](https://doi.org/10.5281/zenodo.18005753)
+[![verify](https://github.com/afwada555-web/PPT_Simplex/actions/workflows/verify.yml/badge.svg)](https://github.com/afwada555-web/PPT_Simplex/actions/workflows/verify.yml)
 
 四つの qutrit の Young 対角状態：全状態の biseparability と PPT 領域の多面体表示
 
@@ -76,11 +77,24 @@ latexmk -lualatex main.tex main_ext.tex supplementary.tex
 cd errata && latexmk -lualatex errata_zenodo.tex
 ```
 
-Lean（初回は Mathlib のキャッシュをダウンロードします）：
+Lean（[elan](https://github.com/leanprover/elan) が必要です。Lean 4.9.1 は `lean_ppt/lean-toolchain` に従って自動で入り、初回は Mathlib のキャッシュをダウンロードします）：
 
 ```bash
-cd lean_ppt && lake exe cache get && lake build
+git clone https://github.com/afwada555-web/PPT_Simplex.git
 ```
+
+```bash
+cd PPT_Simplex/lean_ppt && lake exe cache get && lake build
+```
+
+終わりに `Build completed successfully.` と出て、途中に次の行があれば、証明はすべて検査に通っています。
+
+```text
+axiom audit: 1474 declarations, axioms [propext, Quot.sound, Classical.choice]
+'Ppt.young_simplex_bisep' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+主定理は [`young_simplex_bisep`](lean_ppt/Ppt/QI4QutritYoungBisep.lean) です。GitHub 上でも、変更のたびに [Actions](https://github.com/afwada555-web/PPT_Simplex/actions/workflows/verify.yml) が Lean と検証プログラムを実行します。
 
 `Ppt/AxiomAudit.lean` が、`sorry` や `propext`, `Classical.choice`, `Quot.sound` 以外の公理が使われていればビルドを失敗させます。
 
