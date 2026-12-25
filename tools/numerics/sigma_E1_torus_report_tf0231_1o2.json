@@ -1,0 +1,274 @@
+{
+  "reports": [
+    {
+      "site": 0,
+      "strata": [
+        {
+          "support": [
+            0
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            1
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            1
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            1,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            1,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        }
+      ],
+      "all_zero": true
+    },
+    {
+      "site": 1,
+      "strata": [
+        {
+          "support": [
+            0
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            1
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            1
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            1,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            1,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        }
+      ],
+      "all_zero": true
+    },
+    {
+      "site": 2,
+      "strata": [
+        {
+          "support": [
+            0
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            1
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            1
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            1,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            1,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        }
+      ],
+      "all_zero": true
+    },
+    {
+      "site": 3,
+      "strata": [
+        {
+          "support": [
+            0
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            1
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            1
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            1,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        },
+        {
+          "support": [
+            0,
+            1,
+            2
+          ],
+          "rank": 19,
+          "kernel_dim": 8,
+          "M_kernel_zero": true
+        }
+      ],
+      "all_zero": true
+    }
+  ],
+  "all_zero": true,
+  "elapsed_sec": 15.469295263290405
+}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{ltjsarticle}
+\input{preamble/preamble}
+\title{四つの qutrit の Young 対角状態：\\全状態の biseparability と PPT 領域の多面体表示}
+\author{和田一紘}\date{2026 年 12 月 25 日}
+\begin{document}\maketitle
+
+% 本文の正本。拡張稿は main_ext.tex、公開済み PDF の正誤表は errata/errata_zenodo.tex。
+\input{sections/setup/abstract_and_summary}
+\setcounter{tocdepth}{2}\tableofcontents
+
+\input{sections/setup/notation_conventions}
+\input{sections/setup/state_space}
+\input{sections/setup/n2_base_case}
+
+\input{sections/ppt/main_lemmas}
+\input{sections/ppt_vertices}
+
+\input{sections/bisep/unified_proof}
+\input{sections/sep_bound/index}
+
+\input{sections/bisep/column_criterion}
+\input{sections/bisep/cutwise_ppt}
+\input{sections/beyond}
+\input{sections/discussion}
+
+\appendix
+\input{sections/appendix/n2_details}
+\input{sections/appendix/ppt_derivation}
+\input{sections/appendix/certificates}
+\input{sections/appendix/verification}
+\input{sections/bibliography}
+\end{document}

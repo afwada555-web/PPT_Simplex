@@ -1,0 +1,50 @@
+\begin{abstract}
+$\mathbb C^3$ を状態空間に持つ量子系を qutrit と呼ぶ。
+本稿では、全ての $3\times3$ ユニタリ行列 $U$ に対する
+$U^{\otimes4}$ の作用で変わらない $4$-qutrit 状態を扱う。
+Schur--Weyl 分解で同じ既約表現が複数回現れる空間を重複度空間と呼ぶ。
+この重複度空間上の行列自由度を許す状態の中に、
+同じ四つの Young 重みを持つ三次元の開近傍を構成する。
+ここで Young 型 $\lambda$ の直交射影子を $P_\lambda$ とし、
+$w_\lambda(\mu)=\Tr(P_\lambda\mu)$ を Young 重みと呼ぶ。
+ここで開近傍とは、Young 重みを変えない三次元実線形空間
+$\mathcal W$ の原点周りの小さな球を、基準状態 $\mu_*$ だけ平行移動した
+集合である。その全点は、七つの部分転置が全て半正定値である一方、
+biseparable、すなわち各項がいずれかの二分割で積である純粋状態の
+凸結合ではない。
+部分転置とは、固定した計算基底で一方の部分系の行列添字だけを転置する
+操作であり、その結果が半正定値であることを PPT と呼ぶ。
+
+証明は手で追える二つの事実に分かれる。第一に、$\mu_*$ は部分空間 $V$ 上で
+正定値であり、七つの部分転置も正定値なので、最小固有値より小さい摂動では
+正値性が保たれる。第二に、$V$ 内の全二分割積ベクトルでは
+$w_{211}$ が消える一方、近傍の全点 $\mu$ は
+作用素 $\mu$ の値域を
+$\operatorname{range}\mu:=\{\mu v:v\in\mathcal H\}$ と書くと、
+$\operatorname{range}\mu=V$ と
+\[
+  w_{211}(\mu)
+  =\frac{1435191}{5712582400}>0
+\]
+を満たす。従って近傍の全点が biseparable でない。
+再計算用には、三方向を具体的な有理数で与え、幅 $1/8192$ の箱も併記する。
+\end{abstract}
+
+\noindent
+証明の要点は次の二つである：
+\[
+  \boxed{\quad
+  \mu\in\mathrm{BISEP}_\sigma,\quad
+  \operatorname{range}\mu\subseteq V
+  \Longrightarrow
+  w_{211}(\mu)=0
+  \quad\text{しかし}\quad
+  w_{211}(\mu)>0
+  \quad}
+\]
+以下ではこの矛盾を導き、三次元開近傍の手計算証明を先に示す。
+具体的な三方向と八頂点の整数証明書は、その後に再計算用として与える。
+
+\paragraph{先行研究との関係}
+全ての二分割で PPT かつ genuinely multipartite entangled な状態の存在は既知である。Piani--Mora \cite{ExtPianiMora07} は純粋状態の組からそのような状態を構成する方法を与えた。Denker--Imai--G\"uhne \cite{ExtDenkerImaiGuhne25} は、三者系の $U^{\otimes3}$ 不変状態で局所次元 $d\ge3$ の例を射影子の差 $\Pi_J-\Pi_A$ の形の witness で検出し、三者 $U^{\otimes3}$ 不変状態の genuine multipartite entanglement の判定を一つの半正定値計画に帰着した。四者の $U^{\otimes4}$ 不変状態については、Huber--Klep--Magron--Vol\v{c}i\v{c} \cite{ExtHuberKlepMagronVolcic22} が、全二分割で PPT かつ完全分離可能でない $4$-qubit の例を与えている。同例の witness が示すのは完全分離可能でないことであり、genuine multipartite entanglement とは別の主張である。
+本稿の対象は四者 qutrit 系で、Young 重みを固定した三次元の開近傍を構成する。その全点が $[4],[3,1],[2,2],[2,1,1]$ の重みを共有するため、Young 射影子の測定値だけでは近傍内の点を区別できない。

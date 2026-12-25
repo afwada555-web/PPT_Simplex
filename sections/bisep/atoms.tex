@@ -1,0 +1,81 @@
+\subsection{証明に使う積状態（アトム）}
+
+\begin{definition}[Biseparable アトム]\label{def:bisep-atoms}
+以下の純粋状態を biseparable アトムと呼ぶ：
+\begin{align}
+  &\ket{\psi_0} = \ket{0000}, & \Phi(\ket{\psi_0}\!\bra{\psi_0}) &= (1,0,0,0), \label{eq:atom-psi0}\\
+  &\ket{\psi_{22}} = \ket{A}_{12} \otimes \ket{A}_{34}, & \Phi(\ket{\psi_{22}}\!\bra{\psi_{22}}) &= (0,0,1,0), \label{eq:atom-psi22}\\
+  &\ket{\psi_{\mathrm{mix}}} = \ket{A}_{12} \otimes \ket{B}_{34}, & \Phi(\ket{\psi_{\mathrm{mix}}}\!\bra{\psi_{\mathrm{mix}}}) &= \bigl(0,\tfrac{4}{7},0,\tfrac{3}{7}\bigr), \label{eq:atom-psimix}\\
+  &\ket{\phi^{\mathrm{cross}}} = \ket{00}_{12} \otimes \tfrac{1}{\sqrt{2}}(\ket{01}+\ket{10})_{34}, & \Phi(\cdot) &= \bigl(\tfrac{1}{2},\tfrac{1}{2},0,0\bigr), \label{eq:atom-cross}\\
+  &\ket{\phi^{\mathrm{anti/sym}}} = \ket{A}_{12} \otimes \tfrac{1}{\sqrt{2}}(\ket{01}+\ket{10})_{34}, & \Phi(\cdot) &= (0,1,0,0), \label{eq:atom-antisym}\\
+  &\ket{0001}, & \Phi(\ket{0001}\!\bra{0001}) &= \bigl(\tfrac{1}{4},\tfrac{3}{4},0,0\bigr). \label{eq:atom-0001}
+\end{align}
+ここで $\ket{A} = \tfrac{1}{\sqrt{2}}(\ket{01}-\ket{10})$、$\ket{B} = \tfrac{1}{\sqrt{14}}(\ket{00}+\ket{11}+2\sqrt{3}\ket{22})$。各アトムの separable bipartition：
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Atom & 状態 & Separable bipartition \\
+\midrule
+$\psi_0$ & $\ket{0000}$ & 全分割（純粋積） \\
+$\psi_{22}$ & $\ket{A}_{12}\otimes\ket{A}_{34}$ & $12|34$ \\
+$\psi_{\mathrm{mix}}$ & $\ket{A}_{12}\otimes\ket{B}_{34}$ & $12|34$ \\
+$\phi^{\mathrm{cross}}$ & $\ket{00}_{12}\otimes\mathrm{sym}_{34}$ & $12|34$ \\
+$\phi^{\mathrm{anti/sym}}$ & $\ket{A}_{12}\otimes\mathrm{sym}_{34}$ & $12|34$ \\
+$\ket{0001}$ & $\ket{0001}$ & 全分割（純粋積） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\leanref{\leanfile{Atoms.lean}: \leandef{Atom}, \leandef{atomWeight}}
+\end{definition}
+
+\begin{lemma}[$\phi^{\mathrm{anti/sym}}$ の重み]\label{lem:atom-weight}
+アトム $\ket{\phi^{\mathrm{anti/sym}}}=\ket{A_{01}}_{12}\otimes\ket{S_{01}}_{34}$ の
+Young 重みは $(0,1,0,0)$ である。同じ論法で、$\ket{\psi_{22}}=\ket A_{12}\otimes\ket A_{34}$ の重みは $(0,0,1,0)$、$\ket{0000}$ の重みは $(1,0,0,0)$ である。
+\end{lemma}
+
+\begin{proof}
+$\ket{A_{01}}=\tfrac{1}{\sqrt 2}(\ket{01}-\ket{10})$, $\ket{S_{01}}=\tfrac{1}{\sqrt 2}(\ket{01}+\ket{10})$ より
+\begin{equation}\label{eq:atom-weight-incl}
+  \phi^{\mathrm{anti/sym}} \in (\mathbb C^2)^{\otimes 4} \hookrightarrow (\mathbb C^3)^{\otimes 4}.
+\end{equation}
+
+\emph{Step 1（$d=2$ Schur--Weyl による消滅）}．
+Schur--Weyl 分解
+\(
+(\mathbb C^d)^{\otimes n}\cong\bigoplus_{\lambda\vdash n} U_\lambda(d)\otimes V_\lambda
+\)
+で $U_\lambda(d)=0\Leftrightarrow\ell(\lambda)>d$（\Cref{def:weyl-module}）。$d=2$ で $\ell([2,1,1])=3>2$ ゆえ
+\begin{equation}\label{eq:atom-weight-vanish}
+  P_{[2,1,1]}\,\phi^{\mathrm{anti/sym}} = 0.
+\end{equation}
+
+\emph{Step 2（$S_2\times S_2$ isotype の同定）}．
+$K=S_{12}\times S_{34}$ の既約 $[1,1]\boxtimes[2]$ を $\mu_-^+$ と書く。$\ket{A_{01}}$ は $S_{12}$-反対称、$\ket{S_{01}}$ は $S_{34}$-対称ゆえ
+\begin{equation}\label{eq:atom-weight-Kiso}
+  \phi^{\mathrm{anti/sym}} \in \{\psi\in\mathcal H : U_{(12)}\psi=-\psi,\ U_{(34)}\psi=\psi\}.
+\end{equation}
+\Cref{thm:branching-major-two}（$12|34$ 分岐則）から
+\[
+  \mu_-^+ \subset [\lambda]\downarrow_K
+  \iff \lambda \in \{[3,1],[2,1,1]\}.
+\]
+ゆえに $V_\lambda$-isotype への射影 $P_\lambda$ について
+\begin{equation}\label{eq:atom-weight-supp}
+  P_\lambda\,\phi^{\mathrm{anti/sym}} = 0
+  \quad (\lambda \in \{[4],[2,2]\}).
+\end{equation}
+
+\emph{Step 3（重みの確定）}．
+$\sum_\lambda P_\lambda = I$ と \eqref{eq:atom-weight-vanish}, \eqref{eq:atom-weight-supp} より
+\[
+  \phi^{\mathrm{anti/sym}}
+  = P_{[3,1]}\,\phi^{\mathrm{anti/sym}}.
+\]
+$\|\phi^{\mathrm{anti/sym}}\|=1$ ゆえ Young 重み $w_\lambda=\bra{\phi^{\mathrm{anti/sym}}}P_\lambda\ket{\phi^{\mathrm{anti/sym}}}$ は
+\[
+  w_{[3,1]} = 1,\quad w_{[4]}=w_{[2,2]}=w_{[2,1,1]}=0.
+\]
+
+\emph{Step 4（残る二つ）}．
+$\ket{\psi_{22}}$ も $(\mathbb C^2)^{\otimes4}$ に属するので $P_{[2,1,1]}\psi_{22}=0$ である。$U_{(12)}$ と $U_{(34)}$ はどちらも $\psi_{22}$ を $-1$ 倍するので、\Cref{thm:branching-major-two} で $\phi_{--}$ を含む $[2,2]$ と $[2,1,1]$ の成分だけが残りうる。よって $\psi_{22}=P_{[2,2]}\psi_{22}$ である。$\ket{0000}$ はすべての置換で変わらないので $[4]$ の成分に属する。
+\end{proof}

@@ -1,0 +1,27 @@
+\section{PPT 不等式の表現論的導出}\label{app:ppt-derivation}
+本付録で\Cref{thm:pt-spectrum,thm:main-PPT}を証明する。流れは次の通りである。
+\begin{enumerate}
+\item Schur--Weyl 双対性と $S_4$ の表現の準備（\Cref{sec:schur-weyl-proof}）。
+\item 部分転置のあとも残る対称性は、二分割を保つ置換 $K$ と $U(3)$ の作用 $\overline U^{\otimes X}\otimes U^{\otimes X^c}$ の二つである。
+\item この二つで $\mathcal H$ を同時に分解すると、同じ成分は二度現れない。よって部分転置は各成分で数を掛けるだけになり、その数は $w$ の一次式である（\Cref{prop:Ax-comm}）。
+\item 成分ごとに一次式を計算する（\Cref{subsec:eig-12-34,subsec:eig-1-234}）。
+\item 粒子の入れ替えで、残りの二分割を二つの代表に帰着させる（\Cref{cor:bipartition-reduction}）。
+\end{enumerate}
+計算には\Cref{sec:cutwise-ppt}の三つの補題（\Cref{lem:cut-blocks,lem:interlacing-weights,lem:two-two-weights}）と式 \eqref{eq:dual-weights-Q} を使う。これらは本付録の結果に依存しない。
+\begingroup
+\let\AppendixSection\section
+\let\AppendixSubsection\subsection
+\let\AppendixSubsubsection\subsubsection
+\let\AppendixParagraph\paragraph
+\let\AppendixSubparagraph\subparagraph
+\let\section\AppendixSubsection
+\let\subsection\AppendixSubsubsection
+\let\subsubsection\AppendixParagraph
+\let\paragraph\AppendixSubparagraph
+\input{sections/ppt/schur_weyl_proof}
+\input{sections/ppt/math_prep_representation}
+\input{sections/ppt/math_prep_branching}
+\input{sections/ppt/math_prep_partial_transpose}
+\input{sections/ppt/bipartition_reduction}
+\input{sections/ppt/pt_spectrum}
+\endgroup

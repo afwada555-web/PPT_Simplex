@@ -1,0 +1,205 @@
+\section{表現論の準備}
+
+\subsection{Young 図形と加群}\label{subsec:young-modules}
+
+\begin{definition}[Young 図形と分割]\label{def:young-diagram}
+正整数 $n$ の \emph{分割} とは、$\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_\ell > 0$ で
+$\sum_i \lambda_i = n$ を満たす整数列 $\lambda = (\lambda_1, \dots, \lambda_\ell)$ である。
+これを $\lambda\vdash n$ と書く。$\lambda$ に対応する \emph{Young 図形} は、
+$i$ 行目に $\lambda_i$ 個の箱を並べた左揃え図形であり、$\lambda$ と同一視する。
+本稿では $n=4$ の分割 $\{[4],[3,1],[2,2],[2,1,1]\}$ を主に用いる
+（$[1,1,1,1]$ は $\mathrm{GL}(3)$-既約として消滅；\Cref{tab:young_multiplicities_d3_n4}）。
+行数を $\ell(\lambda)$ で表す。
+\end{definition}
+
+\begin{definition}[Specht 加群 $V_\lambda$ と Specht 次元 $f^\lambda$]\label{def:specht-module}
+分割 $\lambda\vdash n$ に対し、対称群 $S_n$ の既約表現 $V_\lambda$ を
+\emph{Specht 加群} と呼ぶ。Specht 加群 $V_\lambda$ は Young 対称化子（行・列対称化子の積；
+\cite{FultonHarris}）から構成される群環 $\mathbb{C}[S_n]$ の極小左イデアルとして実現される。
+\emph{Specht 次元} は
+\[
+  f^\lambda := \dim V_\lambda
+\]
+であり、$S_n$ の既約指標 $\chi^\lambda$ を用いて $f^\lambda = \chi^\lambda(e)$。
+$n=4$ では $f^{[4]}=1,\ f^{[3,1]}=3,\ f^{[2,2]}=2,\ f^{[2,1,1]}=3,\ f^{[1,1,1,1]}=1$。
+\end{definition}
+
+\begin{definition}[Weyl 加群 $U_\lambda(d)$]\label{def:weyl-module}
+分割 $\lambda\vdash n$ で $\ell(\lambda)\le d$ なるものに対し、一般線型群 $\mathrm{GL}(d)$
+（および $U(d)$）の既約多項式表現 $U_\lambda(d)$ を \emph{Weyl 加群} と呼ぶ。
+$\dim U_\lambda(d)$ は Weyl 次元公式で与えられ、本稿 $d=3$ では
+$\dim U_{[4]}(3) = 15,\ \dim U_{[3,1]}(3) = 15,\ \dim U_{[2,2]}(3) = 6,\ \dim U_{[2,1,1]}(3) = 3$
+（\Cref{tab:young_multiplicities_d3_n4}）。$\ell(\lambda) > d$ なる $\lambda$（本稿では
+$[1,1,1,1]$）に対しては $U_\lambda(d) = 0$。
+\end{definition}
+
+\begin{definition}[等型成分・重複度空間・重複度]\label{def:isotypic-multiplicity}
+有限群 $G$ のユニタリ表現空間 $V$ が既約分解
+\[
+  V \cong \bigoplus_{\mu\in\widehat G} V_\mu \otimes M_\mu,
+  \qquad
+  M_\mu := \mathrm{Hom}_G(V_\mu, V)
+\]
+を持つとき、$V_\mu\otimes M_\mu$ を $\mu$-\emph{等型成分} (isotypic component)、
+$M_\mu$ を $\mu$-\emph{重複度空間} (multiplicity space)、
+$m_\mu := \dim M_\mu$ を $\mu$-\emph{重複度} (multiplicity) と呼ぶ。
+$G$ と可換な作用素 $X\in\mathrm{End}_G(V)$ の等型成分上のブロック形は
+\Cref{thm:schur-generalized} で与える。
+\end{definition}
+
+
+\subsection{群環・commutant・中心冪等元}\label{subsec:algebra-basics}
+
+\begin{definition}[群環]\label{def:group-algebra}
+有限群 $G$ に対し、$G$ の元を基底とする $\mathbb{C}$-ベクトル空間
+\[
+  \mathbb{C}[G] := \Bigl\{\sum_{g\in G} c_g\,g \;\Big|\; c_g\in\mathbb{C}\Bigr\}
+\]
+に $g\cdot h := gh$ で乗法を入れた結合的代数を $G$ の \emph{群環} と呼ぶ。
+$\mathbb{C}[G]$ の \emph{中心} は
+$Z(\mathbb{C}[G]) = \{z\in\mathbb{C}[G] \mid zg=gz\ \forall g\in G\}$ であり、
+共役類和（および同値に既約指標の重み付き和）で張られる。
+$G=S_n$ の場合、$Z(\mathbb{C}[S_n])$ の基底は中心射影子 $\{P_\lambda\}_{\lambda\vdash n}$
+（\Cref{def:central-proj}）からなる。
+\end{definition}
+
+\begin{definition}[commutant と二重可換子]\label{def:commutant}
+有限次元 Hilbert 空間 $V$ 上の作用素集合 $A\subset\mathrm{End}(V)$ に対し、その
+\emph{commutant} を
+\[
+  A' := \{X\in\mathrm{End}(V) \mid XY = YX\ \forall Y\in A\}
+\]
+で定める。\emph{二重可換子} は $A'':=(A')'$。von Neumann の二重可換子定理：
+$A$ が単位元を含む半単純代数なら $A''=A$。本稿で用いる Schur--Weyl 双対性（\Cref{thm:schur-weyl-rigorous}）は、$S_n$ の作用と
+$U(d)$ の作用が互いに commutant をなすという主張である。
+\end{definition}
+
+\begin{definition}[Wedderburn 分解]\label{def:wedderburn}
+有限次元半単純 $\mathbb C$-代数 $A$ は、完全直交中心冪等元の族 $\{e_\alpha\}_\alpha\subset Z(A)$
+（$e_\alpha e_\beta=\delta_{\alpha\beta}e_\alpha$, $\sum_\alpha e_\alpha=1$）と、各 $\alpha$ ごとの正整数 $m_\alpha$ により
+\[
+  A \;\cong\; \bigoplus_\alpha A\,e_\alpha
+  \;\cong\; \bigoplus_\alpha M_{m_\alpha}(\mathbb C)
+\]
+と分解する。これを $A$ の \textbf{Wedderburn 分解}（Artin--Wedderburn 分解）と呼ぶ。各 $A e_\alpha\cong M_{m_\alpha}(\mathbb C)$ は $A$ の単純両側イデアル、$m_\alpha$ は対応する既約表現の次元である。
+特に $A$ が可換 $*$-代数のときは $m_\alpha = 1$（$\forall\alpha$）となり、
+\[
+  A \;\cong\; \bigoplus_\alpha \mathbb C\cdot e_\alpha
+\]
+すなわち最小冪等元の直和となる（各既約成分が 1 次元）。
+\end{definition}
+
+\begin{definition}[中心冪等元]\label{def:central-idempotent}
+結合的代数 $A$（単位元 $1$ を持つ）の元 $e\in A$ が \emph{冪等元} とは $e^2 = e$、
+\emph{中心冪等元} とは中心 $Z(A)$ に属する冪等元、すなわち $e^2=e$ かつ
+$ea = ae$（$\forall a\in A$）を満たすもの。中心冪等元の族 $\{e_i\}$ が
+\emph{完全直交} とは $e_i e_j = \delta_{ij} e_i$ かつ $\sum_i e_i = 1$。
+群環 $\mathbb{C}[G]$ では中心射影子 $\{P_\lambda\}$ が完全直交中心冪等元の族をなす
+（\Cref{def:central-proj}）。
+\end{definition}
+
+\subsection{既約性と中心射影子}
+
+\begin{definition}[既約性]\label{def:irreducible}
+有限群 $G$ の表現 $(\pi, V)$ が\textbf{既約}であるとは、
+$V$ の非自明な $G$ 不変部分空間が存在しないことをいう。
+\end{definition}
+
+\begin{definition}[群作用の不変性]\label{def:G-invariance}
+群 $G$ が Hilbert 空間 $V$ にユニタリ表現 $U$ として作用するとき、
+状態 $\rho$ が\textbf{$G$-不変}とは、すべての $g\in G$ に対して
+$U_g \rho U_g^\dagger = \rho$ が成り立つことをいう。
+\end{definition}
+
+\begin{definition}[中心射影子と指標]\label{def:central-proj}
+既約表現 $\lambda$ に対応する射影子 $P_\lambda$ は、
+指標 $\chi^\lambda$ を用いて次のように構成される：
+\begin{equation}
+  P_\lambda = \frac{f^\lambda}{n!} \sum_{\pi \in S_n} \chi^\lambda(\pi) \, U_\pi.
+\end{equation}
+ここで $n=4$、$f^\lambda$ は表現の次元、
+$\chi^\lambda(\pi)$ は置換 $\pi$ の指標（トレース）、
+$U_\pi$ はヒルベルト空間上の置換演算子である。
+\end{definition}
+
+\subsection{指標とその計算}\label{subsec:character-computation}
+
+\begin{definition}[指標]\label{def:character}
+群 $G$ の有限次元表現 $(\pi, V)$ の \textbf{指標} は、写像
+\[
+  \chi^\pi \colon G \longrightarrow \mathbb C,\qquad
+  \chi^\pi(g) \;:=\; \mathrm{Tr}\bigl(\pi(g)\bigr).
+\]
+である。$\chi^\pi$ は類関数：$\chi^\pi(hgh^{-1}) = \chi^\pi(g)$（共役不変）。同値な表現は同じ指標を持つ（\Cref{def:irrep-equivalence}）。既約表現 $\lambda$ の指標を $\chi^\lambda$ と書く。
+\end{definition}
+
+\begin{proposition}[指標の直交性と計算手順]\label{prop:char-orthogonality}
+有限群 $G$ の既約指標 $\chi^\mu, \chi^\nu$ は内積
+\[
+  \langle \chi^\mu, \chi^\nu\rangle_G
+  \;:=\; \frac{1}{|G|}\sum_{g\in G} \overline{\chi^\mu(g)}\,\chi^\nu(g)
+  \;=\; \delta_{\mu\nu}
+\]
+で直交する。任意の表現 $V \cong \bigoplus_\mu m_\mu V_\mu$ の重複度は内積
+\[
+  m_\mu \;=\; \langle \chi^V, \chi^\mu\rangle_G
+\]
+で計算できる。
+\end{proposition}
+
+\begin{proof}
+指標の直交性は群代数のトレース内積と Schur 補題の標準帰結（\cite{FultonHarris}）。重複度公式は $\chi^V = \sum_\mu m_\mu \chi^\mu$ の両辺に $\chi^\mu$ との内積をとって得られる。
+\end{proof}
+
+\begin{remark}[$S_4$ 指標表と計算例]\label{rem:S4-char-table}
+$S_4$ の共役類は循環型で $\{e,\,(12),\,(123),\,(12)(34),\,(1234)\}$ の 5 種（位数 $|S_4|=24$）。各 $\lambda$ の指標値は次表で与えられる：
+\begin{center}
+\begin{tabular}{l|ccccc}
+\toprule
+類 & $e$ & $(12)$ & $(123)$ & $(12)(34)$ & $(1234)$ \\
+類の元数 & 1 & 6 & 8 & 3 & 6 \\
+\midrule
+$\chi^{[4]}$     & 1 & 1  & 1  & 1  & 1  \\
+$\chi^{[3,1]}$   & 3 & 1  & 0  & $-1$ & $-1$ \\
+$\chi^{[2,2]}$   & 2 & 0  & $-1$ & 2  & 0  \\
+$\chi^{[2,1,1]}$ & 3 & $-1$ & 0 & $-1$ & 1  \\
+$\chi^{[1,1,1,1]}$ & 1 & $-1$ & 1 & 1 & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+これらの値は (a) 置換表現のトレース、(b) Murnaghan--Nakayama 公式、(c) $\chi^\lambda \otimes \chi^{[1,1,1,1]}=\chi^{\lambda'}$（共役分割との関係）、いずれの方法でも導出できる。
+
+\emph{計算例（$V_{[3,1]}\downarrow_K$ の分岐）}：
+$K = S_{\{1,2\}}\times S_{\{3,4\}}$（\Cref{rem:K-embedding}）の元 $\{e,(12),(34),(12)(34)\}$ における $\chi^{[3,1]}$ の値はそれぞれ $3, 1, 1, -1$（$S_4$ 指標表から該当共役類の値を読む；$(34) \in S_4$ は $(12)$ と同じ転置類）。$K$ の既約 $\phi_{+-}(\sigma,\tau) = 1\cdot \mathrm{sgn}(\tau) \in\{1,1,-1,-1\}$ ゆえ
+\[
+  m([3,1], \phi_{+-})
+  = \tfrac{1}{4}\bigl(3\cdot 1 + 1\cdot 1 + 1\cdot(-1) + (-1)\cdot(-1)\bigr)
+  = \tfrac{1}{4}\cdot 4 = 1.
+\]
+\Cref{thm:branching-major-two} の $[3,1]\downarrow_K=\phi_{++}\oplus\phi_{+-}\oplus\phi_{-+}$ と整合。
+\end{remark}
+
+\subsection{Schur の補題の一般化}
+
+部分転置に対する対称性を用い、高次元行列の対角化を表現論的分解に帰着させる。
+
+\begin{theorem}[Schur の補題の一般化]\label{thm:schur-generalized}
+有限群またはコンパクト群 $G$ のユニタリ表現 $U$ が作用する有限次元空間 $V$ において、
+線形演算子 $M$ がすべての $g \in G$ に対して可換（$M U_g = U_g M$）であるとする。
+空間 $V$ が既約表現空間 $V_\mu$ の直和として
+\begin{equation}
+  V \cong \bigoplus_{\mu} V_\mu \otimes \mathbb{C}^{m_\mu}
+\end{equation}
+と分解されるとき（$m_\mu$ は重複度、$\mathbb{C}^{m_\mu}$ は重複度空間）、
+$M$ は次のブロック構造を持つ。
+\begin{enumerate}
+  \item 異なる既約表現 $\mu \neq \nu$ に属する部分空間の間では、行列要素はすべて $0$ である。
+  \item 同一の既約表現 $\mu$ に対応する等型成分（isotypic component）上では、
+    \[
+      M|_{V_\mu \otimes \mathbb{C}^{m_\mu}} = I_{V_\mu} \otimes A_\mu
+    \]
+    という形で作用する。ここで $I_{V_\mu}$ は $V_\mu$ 上の恒等演算子、
+    $A_\mu$ は重複度空間 $\mathbb{C}^{m_\mu}$ 上に作用する
+    $m_\mu \times m_\mu$ 行列である。
+\end{enumerate}
+\end{theorem}

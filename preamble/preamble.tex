@@ -1,0 +1,90 @@
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{physics}
+\usepackage{fix-cm}
+\ifdefined\XRExternal\usepackage{xr}\makeatletter\providecommand\XR@prefix{}\makeatother\fi
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\renewcommand*{\theHtable}{\thesection.\arabic{table}}
+\renewcommand*{\theHfigure}{\thesection.\arabic{figure}}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{cleveref}
+\ifdefined\XRExternal
+  \ifdefined\XRExternalPrefix
+    \externaldocument[\XRExternalPrefix]{\XRExternal}
+  \else
+    \externaldocument{\XRExternal}
+  \fi
+\fi
+\usepackage{newunicodechar}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命題}
+\newtheorem{definition}{定義}
+\newtheorem{lemma}{補題}
+\newtheorem{corollary}{系}
+\newtheorem{remark}{注釈}
+\newtheorem{construction}{構成}
+\newtheorem{conjecture}{予想}
+\newtheorem{example}{例}
+% cleveref の crefname を明示設定（外部参照 xr でも日本語名を用いるため）
+\crefname{theorem}{定理}{定理}\Crefname{theorem}{定理}{定理}
+\crefname{proposition}{命題}{命題}\Crefname{proposition}{命題}{命題}
+\crefname{definition}{定義}{定義}\Crefname{definition}{定義}{定義}
+\crefname{lemma}{補題}{補題}\Crefname{lemma}{補題}{補題}
+\crefname{corollary}{系}{系}\Crefname{corollary}{系}{系}
+\crefname{remark}{注釈}{注釈}\Crefname{remark}{注釈}{注釈}
+\crefname{construction}{構成}{構成}\Crefname{construction}{構成}{構成}
+\crefname{conjecture}{予想}{予想}\Crefname{conjecture}{予想}{予想}
+\crefname{example}{例}{例}\Crefname{example}{例}{例}
+% 節・付録・式・表・図の日本語表記
+\newcommand{\jacrefsec}[1]{%
+  \crefformat{#1}{第##2##1##3節}%
+  \crefmultiformat{#1}{第##2##1##3節}{と第##2##1##3節}{、第##2##1##3節}{、第##2##1##3節}%
+  \crefrangeformat{#1}{第##3##1##4節から第##5##2##6節}%
+  \Crefformat{#1}{第##2##1##3節}%
+  \Crefmultiformat{#1}{第##2##1##3節}{と第##2##1##3節}{、第##2##1##3節}{、第##2##1##3節}%
+  \Crefrangeformat{#1}{第##3##1##4節から第##5##2##6節}}
+\newcommand{\jacrefapp}[1]{%
+  \crefformat{#1}{付録##2##1##3}%
+  \crefmultiformat{#1}{付録##2##1##3}{と付録##2##1##3}{、付録##2##1##3}{、付録##2##1##3}%
+  \crefrangeformat{#1}{付録##3##1##4から付録##5##2##6}%
+  \Crefformat{#1}{付録##2##1##3}%
+  \Crefmultiformat{#1}{付録##2##1##3}{と付録##2##1##3}{、付録##2##1##3}{、付録##2##1##3}%
+  \Crefrangeformat{#1}{付録##3##1##4から付録##5##2##6}}
+\jacrefsec{section}\jacrefsec{subsection}\jacrefsec{subsubsection}
+% ltjsarticle は付録の節番号に「付録」を含めるので、節だけは番号のみを出す
+\crefformat{appendix}{#2#1#3}\Crefformat{appendix}{#2#1#3}%
+\crefmultiformat{appendix}{#2#1#3}{と#2#1#3}{、#2#1#3}{、#2#1#3}%
+\Crefmultiformat{appendix}{#2#1#3}{と#2#1#3}{、#2#1#3}{、#2#1#3}%
+\crefrangeformat{appendix}{#3#1#4から#5#2#6}\Crefrangeformat{appendix}{#3#1#4から#5#2#6}%
+\jacrefapp{subappendix}\jacrefapp{subsubappendix}
+\crefname{equation}{式}{式}\Crefname{equation}{式}{式}
+\crefname{table}{表}{表}\Crefname{table}{表}{表}
+\crefname{figure}{図}{図}\Crefname{figure}{図}{図}
+\newcommand{\crefpairconjunction}{と}
+\newcommand{\crefmiddleconjunction}{、}
+\newcommand{\creflastconjunction}{、}
+\newcommand{\crefpairgroupconjunction}{と}
+\newcommand{\crefmiddlegroupconjunction}{、}
+\newcommand{\creflastgroupconjunction}{、}
+\newcommand{\crefrangeconjunction}{から}
+\newcommand{\extCref}[1]{%
+  \ifdefined\XRExternalPrefix
+    \Cref{\XRExternalPrefix#1}%
+  \else
+    \Cref{#1}%
+  \fi
+}
+\DeclareMathOperator{\End}{End}
+\providecommand{\Tr}{\operatorname{Tr}}
+
+% Lean 参照用マクロ（本版では出力を抑制）
+\newcommand{\leanref}[1]{}
+\newcommand{\leanfile}[1]{}
+\newcommand{\leandef}[1]{}

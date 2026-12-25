@@ -1,0 +1,79 @@
+\section{二分割の \texorpdfstring{$S_4$}{S\_4} 軌道による還元}\label{sec:bipartition-reduction}
+
+二分割は $7$ 通りあるが、粒子の入れ替えで移り合うものをまとめると $1|234$ と $12|34$ の二種類になる（\Cref{prop:bipartition-orbits}）。$\rho(w)$ は粒子の入れ替えで変わらないので、同じ種類の二分割に関する部分転置は互いにユニタリ共役で、固有値が等しい（\Cref{lem:pt-perm-conjugation}）。よって全二分割の PPT 条件は、二つの代表の PPT 条件に帰着する（\Cref{cor:bipartition-reduction}）。$13|24$ も $12|34$ と同じ種類なので、独立な条件を生まない。
+
+\begin{proposition}[二分割の軌道]\label{prop:bipartition-orbits}
+$\{1,2,3,4\}$ の真二分割は全部で $7$ 通り存在する。$S_4$ の自然な作用の下で，これらは $1$ 対 $3$ 型（代表 $1|234$）
+と $2$ 対 $2$ 型（代表 $12|34$）の二つの軌道に分かれる。
+\end{proposition}
+
+\begin{proof}
+真二分割の集合
+\(
+\mathcal P = \{\{X,X^c\}:\emptyset\subsetneq X\subsetneq\{1,2,3,4\}\}
+\)
+を非順序対の同一視
+\(
+\{X,X^c\}=\{X^c,X\}
+\)
+で数える：
+\begin{align*}
+  |\mathcal P| &= \tfrac{1}{2}\bigl(\tbinom{4}{1}+\tbinom{4}{2}+\tbinom{4}{3}\bigr)
+   = \tfrac{1}{2}(4+6+4) = 7,\\
+  \mathcal P &= \underbrace{\{1|234,\,2|134,\,3|124,\,4|123\}}_{|X|=1\text{ 型, 4 個}}
+   \sqcup \underbrace{\{12|34,\,13|24,\,14|23\}}_{|X|=2\text{ 型, 3 個}}.
+\end{align*}
+
+$S_4$ の作用は $|X|$ を保つ：
+\(
+\pi\cdot\{X,X^c\} = \{\pi(X),\pi(X^c)\}
+\)、$|\pi(X)|=|X|$。$S_4$ は $\{1,2,3,4\}$ の各サイズ部分集合の集合に推移的に作用する（任意の単元集合間／2 元集合間を移す $\pi$ が存在）ので、各サイズ型は単一軌道。
+\[
+  \mathcal P/S_4 = \{\text{1 対 3 型軌道},\ \text{2 対 2 型軌道}\}.
+\]
+\end{proof}
+
+\begin{lemma}[置換ユニタリによる部分転置のユニタリ同値]\label{lem:pt-perm-conjugation}
+$S_4$ の任意の元 $\pi$ と対応する実置換ユニタリ $U_\pi$ を取る。$S_4$-不変な状態 $\rho$ と分割 $X|X^c$ に対し，
+\[
+U_\pi\,\rho^{T_X}\,U_\pi^\dagger=\rho^{\,T_{\pi(X)}}
+\]
+が成立する。
+\end{lemma}
+
+\begin{proof}
+$U_\pi$ は因子 $k$ を位置 $\pi(k)$ に移す。したがって、$\pi$ で並べ替えたあとに $\pi(X)$ の位置を転置することは、先に $X$ を転置してから並べ替えることに等しい。計算基底の行列要素で見ると、すべての作用素 $\sigma$ について
+\begin{equation}\label{eq:pt-perm-conj-2}
+  (U_\pi\,\sigma\,U_\pi^\dagger)^{T_{\pi(X)}} = U_\pi\,\sigma^{T_X}\,U_\pi^\dagger
+\end{equation}
+である。$\rho$ が $S_4$ 不変なら $U_\pi\rho U_\pi^\dagger=\rho$ なので、$\sigma=\rho$ とすれば左辺は $\rho^{T_{\pi(X)}}$ である。
+\end{proof}
+
+\begin{corollary}[二分割 PPT の代表分割への還元]\label{cor:bipartition-reduction}
+Young 単体 $\Delta$ 上で
+\[
+\bigl\{\,w\in\Delta\ \big|\ \rho(w)^{T_s}\succeq0\ (\forall\,\text{二分割}\ s)\,\bigr\}
+=\bigl\{\,w\in\Delta\ \big|\ \rho(w)^{T_{12|34}}\succeq0\,\bigr\}\cap\bigl\{\,w\in\Delta\ \big|\ \rho(w)^{T_{1|234}}\succeq0\,\bigr\}
+\]
+が成り立つ。
+\end{corollary}
+
+\begin{proof}
+任意の二分割 $s$ について \Cref{prop:bipartition-orbits} より
+\[
+  \exists\,\pi\in S_4,\ s_0\in\{12|34,\,1|234\}:\quad s = \pi(s_0).
+\]
+\Cref{lem:pt-perm-conjugation} を $S_4$ 不変な $\rho(w)$ に適用：
+\[
+  \rho(w)^{T_s} = \rho(w)^{T_{\pi(s_0)}} = U_\pi\,\rho(w)^{T_{s_0}}\,U_\pi^\dagger.
+\]
+ユニタリ相似はスペクトルを保つので
+\[
+  \rho(w)^{T_s}\succeq 0 \iff \rho(w)^{T_{s_0}}\succeq 0.
+\]
+$\{s\}_s = \bigsqcup_{s_0\in\{12|34,\,1|234\}} S_4\cdot s_0$ にわたって交差を取ると
+\[
+  \bigcap_s \{\rho(w)^{T_s}\succeq 0\}
+  = \bigcap_{s_0\in\{12|34,1|234\}} \{\rho(w)^{T_{s_0}}\succeq 0\}.
+\]
+\end{proof}

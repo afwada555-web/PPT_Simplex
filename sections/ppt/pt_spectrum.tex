@@ -1,0 +1,141 @@
+\section{部分転置の固有値}\label{sec:diagonalization}
+
+\Cref{thm:pt-spectrum} の表を導く。考え方は音響の周波数分解に似ている。$\rho(w)^{T_X}$ は $81\times81$ 行列だが、二つの対称性がこの行列を「混ざり合わない帯域」に分ける。各帯域の中では行列は数を掛けるだけの作用になり、その数が固有値である。残る仕事は、帯域ごとに重み $w$ の一次式を一つ計算することだけになる。
+
+$X\subset\{1,2,3,4\}$, $K=S_X\times S_{X^c}$ とし、$U\in U(3)$ に対して
+\[
+  M(U)=\overline U^{\otimes X}\otimes U^{\otimes X^c}
+\]
+とおく。$V=\mathbb C^3$ と書き、$\overline V$ をその複素共役表現とする。
+
+\subsection{二つの対称性と可換性}
+
+\begin{lemma}[部分転置後の $U(3)$ 対称性]\label{lem:mixed-commute}
+作用素 $A$ がすべての $U^{\otimes4}$ と可換なら、$A^{T_X}$ はすべての $M(U)$ と可換である。
+\end{lemma}
+\begin{proof}
+$L=L_X\otimes L_{X^c}$, $R=R_X\otimes R_{X^c}$ に対し
+\[
+  (LAR)^{T_X}=(R_X^{T}\otimes L_{X^c})\,A^{T_X}\,(L_X^{T}\otimes R_{X^c})
+\]
+が成り立つ。$A=A_X\otimes A_{X^c}$ のときは $(L_XA_XR_X)^T=R_X^TA_X^TL_X^T$ であり、一般の $A$ には線形に延長する。$L=U^{\otimes4}$, $R=U^{\dagger\otimes4}$ とすると $LAR=A$ である。$(U^\dagger)^T=\overline U$, $U^T=\overline U^{\dagger}$ なので、右辺は $M(U)A^{T_X}M(U)^\dagger$ となる。
+\end{proof}
+
+$X$ 側だけが転置されるので、$X$ 側だけ $U$ が $\overline U$ に変わる。同じ理由で、$X$ と $X^c$ にまたがる積では $(AB)^{T_X}$ を $A^{T_X}$ と $B^{T_X}$ の積に書き直せない。以下で使うのは $\rho(w)$ の対称性だけであり、積の公式は使わない。
+
+\begin{definition}[部分転置が生成する代数]\label{def:Ax}
+$\mathcal A_X=\operatorname{alg}\langle\Omega_\lambda^{T_X}:\lambda\in\Lambda\rangle\subset\End(\mathcal H)$ とおく。$\rho(w)^{T_X}=\sum_\lambda w_\lambda\Omega_\lambda^{T_X}$ は $\mathcal A_X$ に属する。
+\end{definition}
+
+\begin{lemma}[同時分解は重複度をもたない]\label{lem:joint-mult-free}
+$X=\{1,2\}$ と $X=\{1\}$ のどちらでも、$\mathcal H$ を $K$ と $\{M(U)\}$ の作用で同時に既約分解すると、同じ組 $(\mu,\alpha)$（$\mu$ は $K$ の既約表現、$\alpha$ は $U(3)$ の既約表現）は二度現れない。分解は次の通りである。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$X$ & $\mu$ と、その重複度空間としての $U(3)$ 表現 & 既約分解（次元）\\
+\midrule
+$\{1,2\}$ & $\phi_{++}$：$\overline{\mathrm{Sym}^2V}\otimes\mathrm{Sym}^2V$ & $\mathbf1\oplus\mathbf8\oplus\mathbf{27}$\\
+ & $\phi_{--}$：$\overline{\Lambda^2V}\otimes\Lambda^2V$ & $\mathbf1\oplus\mathbf8$\\
+ & $\phi_{+-}$：$\overline{\mathrm{Sym}^2V}\otimes\Lambda^2V$ & $\mathbf8\oplus\mathbf{10}$\\
+ & $\phi_{-+}$：$\overline{\Lambda^2V}\otimes\mathrm{Sym}^2V$ & $\mathbf8\oplus\mathbf{10}$\\
+\midrule
+$\{1\}$ & $V_{[3]}$：$\overline V\otimes U_{[3]}$ & $\mathbf6\oplus\mathbf{24}$\\
+ & $V_{[2,1]}$：$\overline V\otimes U_{[2,1]}$ & $\mathbf3\oplus\mathbf6\oplus\mathbf{15}$\\
+ & $V_{[1,1,1]}$：$\overline V\otimes U_{[1,1,1]}$ & $\mathbf3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\phi_{+-}$ と $\phi_{-+}$ の $\mathbf{10}$ は互いに複素共役な表現であり、表では次元だけを記した。
+\end{lemma}
+\begin{proof}
+$V^{\otimes k}=\bigoplus_{\nu\vdash k}V_\nu\otimes U_\nu$ を $X$ と $X^c$ に使い、$X$ 側で複素共役をとると、$\mathcal H$ は $V_{\nu_1}\otimes V_{\nu_2}\otimes(\overline{U_{\nu_1}}\otimes U_{\nu_2})$ の直和になる。$V_{\nu_1}\otimes V_{\nu_2}$ は $K$ の既約表現で、組 $(\nu_1,\nu_2)$ ごとに異なる。よって $\overline{U_{\nu_1}}\otimes U_{\nu_2}$ が重複度をもたないことを示せばよい。どの場合も $\nu_1$ は一行か一列なので、Pieri の規則 \cite{FultonHarris} から重複度は $1$ 以下である。成分は次の通りである。$1|3$ では $\overline V\otimes U_\nu=\bigoplus_iU_{\nu-\varepsilon_i}$ で、$\nu-\varepsilon_i$ が非増加列となる $i$ だけが現れる。$2|2$ では、自明表現（$\nu_1=\nu_2$ のとき）、随伴表現、残りの一つに分かれる。次元の和は $6\cdot6=36=1+8+27$, $3\cdot3=9=1+8$, $6\cdot3=18=8+10$, $3\cdot10=30=6+24$, $3\cdot8=24=3+6+15$, $3\cdot1=3$ で、$V_{[2,1]}$ の次元 $2$ を掛けて合計はどちらの $X$ でも $81$ になる。
+\end{proof}
+
+\begin{theorem}[可換性と固有値の線形性]\label{prop:Ax-comm}
+$X=\{1,2\}$ と $X=\{1\}$ について、$\mathcal A_X$ は可換な $*$-代数である。$\Omega_\lambda^{T_X}$ は\Cref{lem:joint-mult-free} の各成分の上でスカラーであり、$\rho(w)^{T_X}$ の固有値は $w$ の一次式である。相異なる一次式は $X=\{1,2\}$ で $7$ 個、$X=\{1\}$ で $6$ 個である。
+\end{theorem}
+\begin{proof}
+$\Omega_\lambda$ は $S_4$ とも $U^{\otimes4}$ とも可換なので、\Cref{lem:partial-transpose-commute,lem:mixed-commute} から $\Omega_\lambda^{T_X}$ は $K$ と $\{M(U)\}$ の両方と可換である。\Cref{lem:joint-mult-free} と Schur の補題により、$K$ と $\{M(U)\}$ の両方と可換な作用素は、各成分の上でスカラーになる。スカラーどうしは可換なので $\mathcal A_X$ は可換であり、$\Omega_\lambda^{T_X}$ はエルミートなので $\mathcal A_X$ は $*$ で閉じる。$\Omega_\lambda^{T_X}$ の成分上の値を $a_\lambda$ とすると、$\rho(w)^{T_X}$ の値は $\sum_\lambda w_\lambda a_\lambda$ である。
+
+成分の個数は $X=\{1,2\}$ で $3+2+2+2=9$、$X=\{1\}$ で $2+3+1=6$ である。$X=\{1,2\}$ では $\phi_{+-}$ と $\phi_{-+}$ の値が一致する。実際、$\rho(w)$ は実対称なので $\rho(w)^{T_{34}}=(\rho(w)^{T_{12}})^T=\rho(w)^{T_{12}}$ である。一方、$\pi=(1\,3)(2\,4)$ について\Cref{lem:pt-perm-conjugation} から $U_\pi\rho(w)^{T_{12}}U_\pi^\dagger=\rho(w)^{T_{34}}$ である。よって $\rho(w)^{T_{12}}$ は $U_\pi$ と可換であり、$U_\pi$ は $\phi_{+-}$ と $\phi_{-+}$ の成分を入れ替え、次元の等しい成分どうしを対応させる。これで $9$ 個の値は高々 $7$ 個になる。残る値が互いに異なることは、次の計算で得る表から分かる。
+\end{proof}
+
+\begin{remark}[重複度のない分岐だけでは足りない]\label{rem:mf-scope}
+$V_\lambda\downarrow_K$ が重複度をもたないこと（\Cref{thm:branching-major-two}）からは、$\mathcal A_X$ の可換性は出ない。部分転置のあとでは $S_4$ の作用が残らず、$V_\lambda$ による分解は保たれないからである。可換性を支えるのは、$K$ と $M(U)$ による同時分解の重複度である。$n=6$, $d=3$ の $3|3$ カットでは後者が $2$ になる成分があり、部分転置どうしが可換でない（\Cref{rem:six-qutrits}）。
+\end{remark}
+
+\subsection{\texorpdfstring{$12|34$}{12|34} の固有値}\label{subsec:eig-12-34}
+
+\Cref{lem:cut-blocks} により、$\rho(w)$ の $\phi_{\epsilon_1\epsilon_2}$ のブロックで $U_\lambda$ 成分のトレースは $q_\lambda=w_\lambda/f^\lambda$、すなわち
+\[
+  q_{[4]}=w_4,\qquad q_{[3,1]}=\tfrac{w_{31}}3,\qquad q_{[2,2]}=\tfrac{w_{22}}2,\qquad q_{[2,1,1]}=\tfrac{w_{211}}3
+\]
+である。$x$ を $(1\,3)$、$y$ を $(1\,3)(2\,4)$ の（規格化しない）期待値、$t$ をブロックのトレースとする。\Cref{lem:two-two-weights} の証明の式から、$x,y$ は $q_\lambda$ の一次式である。
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+ブロック & $t$ & $x$ & $y$\\
+\midrule
+$\phi_{++}$ & $w_4+\frac{w_{31}}3+\frac{w_{22}}2$ & $w_4-\frac{w_{22}}4$ & $w_4-\frac{w_{31}}3+\frac{w_{22}}2$\\[2pt]
+$\phi_{--}$ & $\frac{w_{22}}2+\frac{w_{211}}3$ & $\frac{w_{22}}4$ & $\frac{w_{22}}2-\frac{w_{211}}3$\\[2pt]
+$\phi_{+-},\phi_{-+}$ & $\frac{w_{31}+w_{211}}3$ & $\frac{w_{31}-w_{211}}6$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+同じ補題は、部分転置の自明成分、随伴成分、残りの成分のトレースを $x,y,t$ で与える。成分の次元で割ると固有値になる。$d=3$ では次の通りである。
+\begin{align*}
+\phi_{++}:\quad
+ &\mathbf1:\ \frac y6=\frac{f_2}{36},\qquad
+  \mathbf8:\ \frac18\cdot\frac45\Bigl(x-\frac y3\Bigr)=\frac{f_1}{360},\\
+ &\mathbf{27}:\ \frac1{27}\Bigl(t-\frac y6-\frac45\Bigl(x-\frac y3\Bigr)\Bigr)
+   =\frac1{27}\Bigl(\frac{3w_4}{10}+\frac{3w_{31}}{10}+\frac{3w_{22}}4\Bigr)=\frac{f_3}{180},\\
+\phi_{--}:\quad
+ &\mathbf1:\ \frac y3=\frac{f_4}{18},\qquad
+  \mathbf8:\ \frac18\cdot4\Bigl(x-\frac y3\Bigr)=\frac{f_6}{72},\\
+\phi_{+-},\phi_{-+}:\quad
+ &\mathbf8:\ \frac18\cdot\frac{4x}3=\frac{f_5}{36},\qquad
+  \mathbf{10}:\ \frac1{10}\Bigl(t-\frac{4x}3\Bigr)=\frac{f_7}{90}.
+\end{align*}
+$\phi_{--}$ では残りの成分のトレースが $t-\frac y3-4\bigl(x-\frac y3\bigr)=0$ となる。$d=3$ でこの成分が現れないことと合う。
+
+\subsection{\texorpdfstring{$1|234$}{1|234} の固有値}\label{subsec:eig-1-234}
+
+$\nu\vdash3$ のブロックで $U_\lambda$ 成分のトレースは $w_\lambda f^\nu/f^\lambda$ である（\Cref{lem:cut-blocks}）。$l_i=\nu_i-i$ とし、$\lambda=\nu+\varepsilon_i$ の重みを $p_i$ とする。\eqref{eq:dual-weights-Q} の通り、$2$ 次以下の多項式 $Q$ を
+\[
+  Q(l_i)=p_i\prod_{j\ne i}(l_i-l_j)
+\]
+で定めると、$U_{\nu-\varepsilon_i}$ 成分のトレースは $p'_i=Q(l_i-1)\big/\prod_{j\ne i}(l_i-l_j)$ である。両辺は $(p_i)$ について一次なので、トレースが $1$ でないブロックにもそのまま使える。固有値は $p'_i$ を $f^\nu\dim U_{\nu-\varepsilon_i}$ で割ったものである。
+
+\emph{$\nu=[3]$。} $l=(2,-2,-3)$, $p=(w_4,\frac{w_{31}}3,0)$ で
+\[
+  Q(x)=(x+3)\Bigl(w_4(x+2)+\frac{w_{31}}3(x-2)\Bigr).
+\]
+$p'_1=\frac{Q(1)}{20}=\frac{3w_4}5-\frac{w_{31}}{15}$、$p'_2=0$、$p'_3=\frac{Q(-4)}5=\frac25(w_4+w_{31})$ である。次元 $6$, $24$ で割って $\frac{g_1}{90}$, $\frac{g_2}{60}$ を得る。
+
+\emph{$\nu=[2,1]$。} $f^\nu=2$, $l=(1,-1,-3)$, $p=(\frac{2w_{31}}3,\,w_{22},\,\frac{2w_{211}}3)$ で
+\[
+  Q(x)=p_1(x+1)(x+3)+p_2(x-1)(x+3)+p_3(x-1)(x+1).
+\]
+\begin{align*}
+  p'_1&=\frac{Q(0)}8=\frac{3p_1-3p_2-p_3}8, & \frac{p'_1}{2\cdot3}&=\frac{g_4}{144},\\
+  p'_2&=\frac{Q(-2)}{-4}=\frac{p_1+3p_2-3p_3}4, & \frac{p'_2}{2\cdot6}&=\frac{g_3}{12},\\
+  p'_3&=\frac{Q(-4)}8=\frac{3p_1+5p_2+15p_3}8, & \frac{p'_3}{2\cdot15}&=\frac{g_6}{240}.
+\end{align*}
+
+\emph{$\nu=[1,1,1]$。} $U_\nu=\det$ で、現れる $\lambda$ は $[2,1,1]$ だけである。$p'=\frac{w_{211}}3$ を次元 $3$ で割って $\frac{w_{211}}9=\frac{g_5}9$ を得る。
+
+これで\Cref{thm:pt-spectrum} の表がすべて得られた。
+
+\subsection{\texorpdfstring{\Cref{thm:pt-spectrum,thm:main-PPT}}{定理} の証明}\label{subsec:proof-main-ppt}
+
+\begin{proof}[\Cref{thm:pt-spectrum} の証明]
+\Cref{prop:Ax-comm} と、上の二つの小節の計算による。重複度は $\dim V_\mu$ と $U(3)$ 成分の次元の積であり、$\phi_{+-}$ と $\phi_{-+}$ は同じ値をもつので合算する。
+\end{proof}
+
+\begin{proof}[\Cref{thm:main-PPT} の証明]
+表の一次式に $w_{211}=1-w_4-w_{31}-w_{22}$ を代入すると、\eqref{eq:PPT-1234-gen} と \eqref{eq:PPT-1-234-gen} の $f_i$, $g_j$ になる。表の分母は正なので、$\rho(w)^{T_{12}}\succeq0$ は $f_1,\dots,f_7\ge0$ と、$\rho(w)^{T_1}\succeq0$ は $g_1,\dots,g_6\ge0$ と同値である。残る五つの二分割は\Cref{cor:bipartition-reduction} により、この二つのどちらかと同じ条件を与える。
+\end{proof}
+
+\begin{remark}[交差カット $13|24$]\label{rem:cross-cut}
+$\rho(w)^{T_{13}}=U_{(23)}\,\rho(w)^{T_{12}}\,U_{(23)}^\dagger$ なので、$13|24$ の固有値は $12|34$ の固有値と重複度も含めて一致し、新しい条件は生じない。以前の版は、このことを「$13|24$ に $2\times2$ のブロックが現れ、その行列式が $f_3f_4$ に分解する」と説明していた。しかし $f_3$ は $27$ 次元の既約成分の、$f_4$ は自明な成分の固有値である。異なる既約成分の間に行列要素はなく、両者を結ぶ $2\times2$ ブロックは $\rho(w)^{T_{13}}$ の構造からは定まらない。本版ではこの説明を除いた。不等式、頂点、包含関係は変わらない。
+\end{remark}

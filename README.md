@@ -1,74 +1,127 @@
 # PPT_Simplex
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18005754.svg)](https://doi.org/10.5281/zenodo.18005754)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18005753.svg)](https://doi.org/10.5281/zenodo.18005753)
 
-4-qutrit PPT (Positive Partial Transpose) 検証用のスクリプト群です。
-解析・検証用に最小限のソースコードで構成されており、有理数演算のみを用いた検証と、ログ・テストによる再現性を確保しています。
+四つの qutrit の Young 対角状態：全状態の biseparability と PPT 領域の多面体表示
 
-## 📁 フォルダ構成（PPT_Simplex）
+和田一紘（Kazuhiro Wada）、2026 年 12 月 25 日
 
-```text
-PPT_Simplex/
-├─ src/             # 解析・検証用のコア実装
-├─ scripts/         # CLI エントリーポイントおよび補助スクリプト
-├─ tests/           # SymPy ベースの回帰テスト
-└─ logs/verify/     # 検証ログの出力先（実行時に生成）
+論文の PDF、TeX ソース、Lean 4 の形式化、検証プログラム、過去の公開版の正誤表をまとめたリポジトリです。
+An English summary is at the end of this file.
+
+| 読みたいもの | ファイル |
+|---|---|
+| 本文 | [PDF](pdf/main.pdf) / [TeX](main.tex) |
+| 拡張稿 | [PDF](pdf/main_ext.pdf) / [TeX](main_ext.tex) |
+| 補足資料 | [PDF](pdf/supplementary.pdf) / [TeX](supplementary.tex) |
+| **正誤表**（過去の版の訂正 20 件） | [PDF](pdf/errata_zenodo.pdf) / [TeX](errata/errata_zenodo.tex) |
+| Lean 4 の形式化 | [lean_ppt/](lean_ppt/) |
+| 検証プログラム | [tools/numerics/](tools/numerics/)、[run_checks.sh](run_checks.sh) |
+
+> **過去の版を読んだ方へ**：このリポジトリの `4-qutrit_PPT_Note_2025.pdf` にも訂正があります（正誤表の B9 と B10）。
+
+## 何が書いてあるか
+
+| PDF | 内容 | TeX |
+|---|---|---|
+| `pdf/main.pdf` | **本文**。Young 対角状態はすべて biseparable であること、全二分割で PPT となる重みの多面体、一般の n, d への拡張 | `main.tex` |
+| `pdf/main_ext.pdf` | **拡張稿**。粒子の入れ替えの対称性を外すと、全二分割で PPT でありながら biseparable でない状態があること | `main_ext.tex` |
+| `pdf/supplementary.pdf` | **補足資料**。問題設定と用語の解説 | `supplementary.tex` |
+| `pdf/errata_zenodo.pdf` | **正誤表**。このレコードの過去の版と「Survey of PPT」の誤りと訂正 | `errata/errata_zenodo.tex` |
+
+はじめての方は、補足資料、本文の順に読むと入りやすいです。
+
+## 主張と確認方法
+
+| 主張 | 紙の証明 | Lean 4 | プログラム |
+|---|---|---|---|
+| 任意の Young 対角状態は biseparable | 本文 | あり `young_simplex_bisep` | `verify_finite_product_decomposition.py` |
+| PPT 多面体は六点の凸包 | 本文 | あり `pppt_convex_vertices` | `verify_pt_spectrum.py` |
+| 不等式と、部分転置の半正定値性の同値 | 本文 | なし | `verify_pt_spectrum.py` |
+| 完全分離可能なら Tr(Sρ) ≥ 2/3 | 本文 | なし（仮定として使用） | `verify_errata.py`（数値） |
+| 一般の n, d の結果 | 本文 | なし | `verify_column_criterion.py`, `verify_cutwise_ppt.py` |
+| 拡張稿の反例 | 拡張稿（有理数の計算を含む） | なし | `verify_sigma_compact_counterexample.py`, `sigma_E1_*.py` ほか |
+
+## フォルダ
+
+```
+pdf/              読むための PDF
+main.tex, main_ext.tex, supplementary.tex, errata/, sections/, preamble/   TeX ソース
+lean_ppt/         Lean 4 の形式化（Lean 4.9.1, Mathlib v4.9.1）
+tools/            検証プログラムと、反例の有理数データ（JSON）
+run_checks.sh     検証プログラムの一括実行
+src/, scripts/, tests/, verify_one_shot_ONEFILE_refactored.py, 4-qutrit_PPT_Note_2025.pdf
+                  2025 年 12 月の最初の公開版と、その検証コード（下記）
 ```
 
-## 📦 依存関係 (Dependencies)
+## 自分で確かめる
 
-実行には以下のパッケージが必要です。
+検証プログラム（Python 3.11 以上。4 コアで 5 分ほど）：
 
 ```bash
-pip install sympy
-python -m pip install -U pip
-python -m pip install pytest
+python3 -m pip install -r requirements.txt
 ```
-* **sympy**: 記号計算・有理数演算に使用
-* **pytest**: 
-## 🚀 使い方 (Usage)
-
-プロジェクトルートに移動し、`src` ディレクトリにパスを通した状態で実行してください。
-
-### 1. 検証の実行 (Verify All)
-すべてのカット (`12|34`, `1|234`, `13|24`) に対して記号演算による検証を行い、ログを保存します。
 
 ```bash
-PYTHONPATH=src python -m young_simplex.cli.verify_all --cuts 12|34 1|234 13|24 --log-level DEBUG
+bash run_checks.sh
 ```
-* **出力**: `logs/verify/verify_all_*.log`
-* **オプション**:
-  * `--fail-fast`: 最初の失敗で即時停止
-  * `--format json`: 結果をJSON形式で出力
 
-### 2. 改ざん検知・自己反証 (Self-Check)
-再構成チェックに「自己反証」モードを加え、改ざん時に必ず `diff != 0` になることを確認します。特に `13|24` では、構造的 2×2 ブロックの改ざん検知も含みます。
+PDF の作り直し（TeX Live の LuaLaTeX と日本語フォント）：
 
 ```bash
-PYTHONPATH=src python -m young_simplex.cli.verify_all --self-check
+latexmk -lualatex main.tex main_ext.tex supplementary.tex
 ```
-
-### 3. PPT不等式の突き合わせ
-ブロックから導かれる PPT 不等式を、プレプリント (`4-qutrit_PPT_Note_2025.pdf`) の式と突き合わせます。
 
 ```bash
-PYTHONPATH=src python -m young_simplex.cli.verify_all --ineqs
+cd errata && latexmk -lualatex errata_zenodo.tex
 ```
 
-## 🧪 テスト (Tests)
-
-SymPy ベースの回帰テストを実行します。
+Lean（初回は Mathlib のキャッシュをダウンロードします）：
 
 ```bash
-python -m pytest
-# または
-pytest -q
+cd lean_ppt && lake exe cache get && lake build
 ```
 
----
+`Ppt/AxiomAudit.lean` が、`sorry` や `propext`, `Classical.choice`, `Quot.sound` 以外の公理が使われていればビルドを失敗させます。
 
-📝 技術的な補足: 交差カット (13|24) の検証について交差バイパーティションである 13|24 の検証工程は、文中で報告されている解析的な PPT 不等式を再現することを主眼に置いて設計されています。2×2 ブロックの役割交差バイパーティション 13|24 の部分転置は、構造的な $2 \times 2$ ブロックへと分解されます。これらは等価な不変部分空間を表していますが、基底の置換や符号の取り方によって、見かけ上の表現が異なる場合があります。行列式のみによる検証本検証では、成分ごとの厳密な一致を求めるのではなく、スペクトルデータ（固有値情報）を通じた比較を行っています。固有値と行列式: 任意の $2 \times 2$ ブロック $B$ において、その固有値はトレース $tr(B)$ と行列式 $\det(B)$ によって決定されます。十分性: 対角成分の非負性は $1 \times 1$ ブロックによって別途保証されるため、PPT 条件の成否は行列式のみに依存することになります。結論: したがって、すべての構造的 $2 \times 2$ ブロックが同一の行列式を持つことを確認すれば、論文中の条件（例: $w_4 \cdot w_{31} \ge 0$）を再現する上で十分と言えます。あえて検証の対象としていない項目$2 \times 2$ ブロックの成分ごとの完全一致（基底に依存するため）。トレースの一致。計算の本検証パイプラインにおける計算は、すべて 記号的（symbolic） に行われています。浮動小数点演算や数値近似は一切使用していません。
+## 2025 年の検証コード
 
-## ⚠️ メモ
-* **ログ**: 実行時に生成されるログファイルはリポジトリに含まれていません。必要に応じて `logs/verify/` が自動生成されます。
-* **環境変数**: 外部モジュール読み込みのため、常に `PYTHONPATH=src` (または適切な環境変数設定) を確認してください。
+最初の公開版（`4-qutrit_PPT_Note_2025.pdf`）に付けたコードも残してあります。使い方は [README_v01.md](README_v01.md) にあります。
+
+```bash
+python3 -m pip install sympy pytest
+```
+
+```bash
+PYTHONPATH=src python3 -m pytest tests -q
+```
+
+このコードと README_v01.md は、交差分割 13|24 の条件を 2×2 ブロックの行列式で説明しています。結論（13|24 は新しい条件を生まない）は正しく、理由の説明は現行の本文で改めました。13|24 と 12|34 の部分転置は粒子 2 と 3 の入れ替えで移り合い、固有値が重複度まで一致します。詳しくは正誤表の B9 を見てください。
+
+## 先行研究
+
+同じ状態族は Rico, Grinko, Krebs, Zaw（arXiv:2511.13822, Phys. Rev. Lett. 137, 100203 (2026)）が扱っています。本文 1.2 節に差分を書きました。
+
+## 過去の版との関係
+
+この版は、過去の版の本文を置き換えます。訂正箇所は `pdf/errata_zenodo.pdf` にまとめました。
+
+## AI の利用
+
+文献調査、文書作成、プログラムと Lean コードの作成に AI（Claude）を用いました。内容の責任は著者が負います。
+
+## ライセンス
+
+文書（PDF と TeX）は CC BY 4.0、プログラム（`tools/`, `lean_ppt/`, `run_checks.sh`）は MIT License です。`LICENSE.md` を参照してください。
+
+## English summary
+
+This package contains the paper (in Japanese) with its TeX sources, a Lean 4 formalization, verification programs and errata for the earlier versions of this record.
+
+We study four-qutrit states that commute with all permutations of the particles and are invariant under U⊗U⊗U⊗U. Such a state is fixed by four Young weights.
+
+1. Every such state is biseparable. The proof writes the four extreme points as mixtures of product states and does not use the partial transpose. The operator-level statement is formalized in Lean 4 (`young_simplex_bisep`).
+2. The weights that are PPT across all seven bipartitions form a polytope with six rational vertices and five facets. The spectrum of the partial transpose is given with multiplicities. The equivalence between the inequalities and positivity of the partial transpose is proved in the paper and is not formalized.
+3. The extended manuscript (`main_ext`) drops the permutation symmetry and gives, with rational data, states that are PPT across all bipartitions and not biseparable.
+
+The same family of states was studied by Rico, Grinko, Krebs and Zaw (arXiv:2511.13822); Section 1.2 of the paper states the differences.
