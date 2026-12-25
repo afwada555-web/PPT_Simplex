@@ -1,0 +1,55 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean 4 formalization
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: lean_ppt
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check that every module is imported by Ppt.lean
+        run: |
+          for f in Ppt/*.lean; do
+            m="Ppt.$(basename "$f" .lean)"
+            grep -qx "import $m" Ppt.lean || { echo "$m is not imported by Ppt.lean"; exit 1; }
+          done
+      - name: Download the compiled Mathlib
+        run: lake exe cache get
+      # Ppt/AxiomAudit.lean makes the build fail on sorry, native_decide or extra axioms.
+      - name: Build all proofs
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+      - name: Show the axioms of the main theorems
+        run: |
+          grep -E "axiom audit|depends on axioms" build.log | tee -a "$GITHUB_STEP_SUMMARY"
+
+  programs:
+    name: Verification programs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python3 -m pip install -r requirements.txt pytest
+      - run: bash run_checks.sh
+      - name: Tests of the 2025 code
+        run: PYTHONPATH=src python3 -m pytest tests -q
