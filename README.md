@@ -38,7 +38,7 @@ An English summary is at the end of this file.
 | 主張 | 紙の証明 | Lean 4 | プログラム |
 |---|---|---|---|
 | 任意の Young 対角状態は biseparable | 本文 | あり `young_simplex_bisep` | `verify_finite_product_decomposition.py` |
-| PPT 多面体は六点の凸包 | 本文 | あり `pppt_convex_vertices` | `verify_pt_spectrum.py` |
+| PPT 多面体は六点の凸包 | 本文 | 凸包に含まれること（`pppt_convex_vertices`）と、六点が不等式を満たすこと | `verify_pt_spectrum.py` |
 | 不等式と、部分転置の半正定値性の同値 | 本文 | なし | `verify_pt_spectrum.py` |
 | 完全分離可能なら Tr(Sρ) ≥ 2/3 | 本文 | なし（仮定として使用） | `verify_errata.py`（数値） |
 | 一般の n, d の結果 | 本文 | なし | `verify_column_criterion.py`, `verify_cutwise_ppt.py` |

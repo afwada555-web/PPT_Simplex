@@ -36,9 +36,9 @@ Lean 4 で確認した主張と、本文の証明だけによる主張を分け�
 $P_\lambda$ の冪等性、対称性、トレース & あり & \texttt{YoungAlgebra.lean}\\
 $\Omega_\lambda\in\mathrm{BISEP}$（$81\times81$ 複素行列） & あり & \texttt{YoungBisepCert.lean}: \texttt{youngProjector\_bisep}\\
 任意の $w\in\Delta$ で $\rho(w)\in\mathrm{BISEP}$ & あり & \texttt{QI4QutritYoungBisep.lean}: \texttt{young\_simplex\_bisep}\\
-不等式の定める多面体が六点の凸包であること & あり & \texttt{Bisep.lean}: \texttt{pppt\_convex\_vertices}\\
+不等式を満たす有理数の重みが六点の凸包に入ることと、六点が不等式を満たすこと & あり & \texttt{Bisep.lean}: \texttt{pppt\_convex\_vertices}、\texttt{Vertices.lean}: \texttt{wVi\_in\_pppt}\\
 六点の重みがアトムの重みの凸結合であること & あり & \texttt{Bisep.lean}: \texttt{wVi\_bisep}\\
-$\Tr(S\rho(w_{\mathrm{V2}}))$ の値 & あり & \texttt{Witness.lean}\\
+一次式 $6w_4+2w_{31}-2w_{211}$ の $w_{\mathrm{V2}}$ での値が $\frac{66}{115}$ であること（これが $\Tr(S\rho(w))$ に等しいことは本文の証明による） & あり & \texttt{Witness.lean}\\
 \midrule
 部分転置の固有値と、不等式と PPT の同値 & なし & \Cref{thm:pt-spectrum,thm:main-PPT} の証明\\
 完全分離可能なら $\Tr(S\rho)\ge\frac23$ & なし（仮定） & \Cref{thm:swap-witness} の証明\\
@@ -50,7 +50,7 @@ Haar 測度による写像 $\mathcal Y$ の性質 & なし & \Cref{lem:bisep-twi
 \end{center}
 Lean の側で $\Omega_\lambda\in\mathrm{BISEP}$ を示すときは、Haar 測度を使わず、\Cref{prop:finite-product-decomposition} の有限分解を使う。\texttt{sorry} はなく、依存する公理は \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} の三つである。\texttt{AxiomAudit.lean} がビルドのたびにこれを検査する。
 
-表は、このパッケージの \texttt{lean\_ppt/} についてのものである。\Cref{thm:one-isotype} には、これとは別に、著者の別の開発（Lean 4.28.0、このパッケージには未収録）の中に作用素の水準の形式証明がある。その定理 \texttt{theoremA} は、$V$ を $U(d)$ の連続な既約ユニタリ表現とし、段差の個数を最高の重みで数える。依存する公理は上と同じ三つである。雑音の境界（\Cref{prop:joint-noise,prop:white-noise}）は、この確認の対象に入らない。
+表は、このパッケージの \texttt{lean\_ppt/} についてのものである。\Cref{thm:one-isotype} には、これとは別に、著者の別の開発（Lean 4.28.0、未公開）の中に作用素の水準の形式証明がある。読者はこれを確かめられないので、本稿の根拠は本文の証明である。その定理 \texttt{theoremA} は、$V$ を $U(d)$ の連続な既約ユニタリ表現とし、段差の個数を最高の重みで数える。依存する公理は上と同じ三つである。雑音の境界（\Cref{prop:joint-noise,prop:white-noise}）は、この確認の対象に入らない。
 
 \subsection{対角対称状態との違い}\label{subsec:dicke}
 

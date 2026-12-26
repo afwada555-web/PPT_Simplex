@@ -80,18 +80,19 @@ $(0,0,0,1)$ & いいえ & \textbf{いいえ} & はい\\
 \bottomrule
 \end{tabularx}
 \end{center}
-\ref{sec:ppt-biseparable} 節と、\ref{sec:pt-by-hand}--\ref{sec:swap-witness} 節は互いに独立で、どちらから読んでもよい。
+\ref{sec:ppt-biseparable} 節と、\ref{sec:pt-by-hand}・\ref{sec:ppt-vertices} 節は互いに独立で、どちらから読んでもよい。\ref{sec:swap-witness} 節は両方の結果を使う。
 
 \subsection{読み方}
-第 I 部に必要な知識は、行列の固有値、内積、テンソル積である。群の表現論は\Cref{sec:ppt-biseparable}の一か所で使い、その証明は\Cref{sec:schur-weyl-proof}に置く。
+第 I 部に必要な知識は、行列の固有値、内積、テンソル積である。群の表現論を使うのは\Cref{sec:state-space}だけである。使うのは指標の直交性と Schur--Weyl 双対性で、後者の証明は\Cref{sec:schur-weyl-proof}に置く。
 青い囲みは節の流れ、灰色の囲みは数値を入れた計算例、橙色の囲みはたとえである。先を急ぐときは青い囲みと定理だけを読めばよい。記号の一覧は\Cref{sec:notation}にある。
 
 第 II 部の各節は、初めに結論と小さい例を置き、そのあとに一般の証明を書いた。\Cref{sec:four-regions,sec:mixed-types,sec:multiplicity,sec:activation} は\Cref{sec:column-criterion,sec:cutwise-ppt}の結果を使う。ほかは単独で読める。対象は次の通りである。
 \begin{itemize}
 \item \Cref{sec:column-criterion}：四つの端点の分離のしかたを、図形の列の長さから読む（一般の $n,d$）。
 \item \Cref{sec:cutwise-ppt}：分け方を一つに固定したとき、PPT と分離可能が一致する範囲。
-\item \Cref{sec:four-regions,sec:mixed-types,sec:multiplicity}：四粒子で $d$ を動かしたときの領域と、中間の分離型。
+\item \Cref{sec:four-regions,sec:mixed-types}：四粒子で $d$ を動かしたときの領域と、中間の分離型。
+\item \Cref{sec:multiplicity}：残りの側に同じ図形が何度も現れるとき、PPT と分離可能が一致する条件。
 \item \Cref{sec:activation}：同じ状態を何個か並べたときに現れるエンタングルメント。
 \item \Cref{sec:six-boundary}：六つの qutrit では PPT の領域が多面体でない。
-\item \Cref{sec:beyond-young}：対称性を一部外した族。拡張稿（\texttt{main\_ext}）の案内。
+\item \Cref{sec:beyond-young}：族を広げたときに何が残るか。拡張稿（\texttt{main\_ext}）の案内。
 \end{itemize}

@@ -79,7 +79,7 @@ $f_1=f_4=g_4=0$ とおく。
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[scale=1.0]
-\coordinate (P4) at (0,0); \coordinate (P31) at (11,0); \coordinate (P22) at (6.6,6.4); \coordinate (P211) at (4.2,-4.6);
+\coordinate (P4) at (0,0); \coordinate (P31) at (11,0); \coordinate (P22) at (6.6,6.4); \coordinate (P211) at (3.4,-2.6);
 \draw[gray!70] (P4)--(P31)--(P22)--cycle; \draw[gray!70] (P4)--(P211)--(P31); \draw[gray!70,dashed] (P211)--(P22);
 \node[left] at (P4){$\Omega_{[4]}=w_{\mathrm{V6}}$}; \node[right] at (P31){$\Omega_{[3,1]}$};
 \node[above] at (P22){$\Omega_{[2,2]}$}; \node[below] at (P211){$\Omega_{[2,1,1]}$};
@@ -89,13 +89,13 @@ $f_1=f_4=g_4=0$ とおく。
 \coordinate (V4) at (barycentric cs:P4=3,P31=12,P22=8,P211=0);
 \coordinate (V5) at (barycentric cs:P4=1,P31=3,P22=0,P211=0);
 \coordinate (V6) at (P4);
-\fill[blue!12,opacity=.8] (V6)--(V4)--(V3)--(V5)--(V1)--(V2)--cycle;
+\fill[blue!12,opacity=.8] (V6)--(V4)--(V3)--(V5)--cycle;
 \draw[blue!70!black,thick] (V1)--(V3)--(V5)--cycle (V2)--(V4)--(V6)--cycle (V1)--(V2) (V3)--(V4) (V5)--(V6);
 \foreach \p in {V1,V2,V3,V4,V5,V6}{\fill[blue!70!black] (\p) circle(1.8pt);}
-\node[below right=-1pt] at (V1){\small V1}; \node[below left=-1pt] at (V2){\small V2}; \node[above right=-1pt] at (V3){\small V3};
+\node[right=1pt] at (V1){\small V1}; \node[above left=-1pt] at (V2){\small V2}; \node[above right=-1pt] at (V3){\small V3};
 \node[above left=-1pt] at (V4){\small V4}; \node[below right=-1pt] at (V5){\small V5};
 \end{tikzpicture}
-\caption{重みの四面体 $\Delta$（灰色）と $\mathrm{PPPT}$（青）を平面に射影した図。四面体の全体が biseparable で、青い部分だけが全二分割で PPT である。}\label{fig:polytope}
+\caption{重みの四面体 $\Delta$（灰色）と $\mathrm{PPPT}$（青）を平面に射影した図。四面体の全体が biseparable で、青い部分だけが全二分割で PPT である。V1 と V2 は四面体の内部にあり、V3 と V4 は面 $w_{211}=0$ の上、V5 は辺の上にある。}\label{fig:polytope}
 \end{figure}
 
-面は三角形が二つ（$f_2=0$, $g_4=0$）、四角形が三つ（$f_1=0$, $f_4=0$, $w_{211}=0$）である。頂点と辺のつながり方は三角柱と同じで、V1 と V2、V3 と V4、V5 と V6 が側面の辺で結ばれる。凸包による表示は Lean 4 でも確認した（\texttt{Bisep.lean} の \texttt{pppt\_convex\_vertices}）。各頂点の重みを積状態の重みの凸結合に書いた表は\Cref{app:certificates}にある。
+面は三角形が二つ（$f_2=0$, $g_4=0$）、四角形が三つ（$f_1=0$, $f_4=0$, $w_{211}=0$）である。頂点と辺のつながり方は三角柱と同じで、V1 と V2、V3 と V4、V5 と V6 が側面の辺で結ばれる。Lean 4 では、和が $1$ で負でない有理数の重みのうち、$13$ 本の不等式 $f_1,\dots,f_7,g_1,\dots,g_6\ge0$ をすべて満たすものが六点の凸包に入ること（\texttt{Bisep.lean} の \texttt{pppt\_convex\_vertices}）と、六点が不等式を満たすこと（\texttt{Vertices.lean}）を確認した。逆の包含は、不等式が一次式であることから従う。各頂点の重みを積状態の重みの凸結合に書いた表は\Cref{app:certificates}にある。

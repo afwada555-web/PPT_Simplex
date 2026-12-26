@@ -14,7 +14,7 @@
 この資料は、本文（\texttt{main}）を読む前の案内である。問題の設定、出発点である二粒子の場合、四粒子での三つの答えを、証明の要点とともに書く。すべての証明は本文にある。
 
 \noindent\textbf{AI の利用と責任.}\;
-研究と文書作成の過程で、理論の整理、文献調査、文章の作成、計算の確認に AI（Claude）を用いた。内容の責任は著者が負う。
+研究と文書作成の過程で、理論の整理、文献調査、文章の作成、計算の確認に AI（Claude）を用いた。2026 年 12 月 26 日の追加分では ChatGPT（Codex）も用いた。内容の責任は著者が負う。
 
 \setcounter{tocdepth}{2}\tableofcontents
 
@@ -228,12 +228,13 @@ Young 対角状態では $\Tr(S\rho(w))=6w_4+2w_{31}-2w_{211}=6(1-2p(w))$ であ
 
 \section{確かめてあることと、範囲}
 \begin{center}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xl}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 主張 & 確かめ方\\
 \midrule
 どの $\rho(w)$ も biseparable（$81\times81$ 行列についての主張） & 本文の証明と Lean 4\\
-六頂点の凸包、頂点での不等式と $\Tr(S\rho(V_2))=\frac{66}{115}$ & 本文の証明と Lean 4\\
+多面体が六頂点の凸包であること & 本文の証明。Lean 4 では、有理数の重みについて凸包に含まれることと、六頂点が不等式を満たすこと\\
+$\Tr(S\rho(V_2))=\frac{66}{115}$ & 本文の証明。Lean 4 では、一次式 $6w_4+2w_{31}-2w_{211}$ の値として確認\\
 不等式 $f_i,g_j\ge0$ と PPT の同値、完全分離可能なら $\Tr(S\rho)\ge\frac23$ & 本文の証明（Lean には含まれない）\\
 二粒子への退化の式 & 本文の証明と \path{verify_two_particle_reduction.py}\\
 \bottomrule

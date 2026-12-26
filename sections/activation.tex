@@ -75,7 +75,7 @@ $\mathrm{PPPT}$ & どのカットでも分離可能なままで、GME は現れ�
 \bottomrule
 \end{tabularx}
 \end{center}
-一個では見えなかった「カットごとに分離可能」と「biseparable」の違いが、個数を増やすと見えてくる。
+一個のときは、どの $\rho(w)$ も GME をもたない。個数を増やすと、どれか一つのカットで分離可能な状態と、どのカットでも分離可能でない状態が、GME の有無で分かれる。
 
 \subsection{境界に近づくと必要な個数は限りなく増える}
 必要な個数に一般の上限がないことは、星型ネットワークの状態で知られている \cite[Theorem 2]{PdV22}。ここでは、状態を少しずつ動かしたときに $N$ がどう変わるかを調べる。鍵になるのは次の命題である。$\mathrm{BISEP}$ の「内側にあること」が、個数を増やしても失われない条件を述べる。
@@ -147,7 +147,7 @@ $123|4$ & $\ket{0000}$, $\ket{A_{01}}\ket{00}$, $\ket{A_{012}}\ket0$ & $(1,0,0,0
 \emph{(2)} $O_k=\{w:\rho(w)^{\otimes k}\notin\mathrm{BISEP}^{(k)}\}$ とおく。$\mathrm{BISEP}^{(k)}$ は閉集合なので $O_k$ は開集合で、$k$ とともに広がる。$K$ の各点はどれかの $O_k$ に入る。$K$ は有界な閉集合だから、有限個の $O_k$ で、したがって一つの $O_k$ で覆える。
 \end{proof}
 
-したがって、活性化可能な領域全体に通用する個数の上限はない。上限は、境界から離れた閉集合ごとにだけある。$\Delta_{2|2}\cup\Delta_{1|3}$ の境界のうち、四つの重みが正の部分は、すべて $N$ が発散する場所である。一方の型のカットだけで分離可能な部分との境界でも同じことが起こるので、これは $\mathrm{PPPT}$ の境界に限らない。重みに $0$ を含む境界点での振る舞いと、$N$ が発散する速さは決めていない。
+したがって、活性化可能な領域全体に通用する個数の上限はない。活性化可能な領域に含まれる閉集合を一つ決めれば、その上では上限がある。$\Delta_{2|2}\cup\Delta_{1|3}$ の境界のうち、四つの重みが正の部分は、すべて $N$ が発散する場所である。一方の型のカットだけで分離可能な部分との境界でも同じことが起こるので、これは $\mathrm{PPPT}$ の境界に限らない。重みに $0$ を含む境界点での振る舞いと、$N$ が発散する速さは決めていない。
 
 \subsection{端点に必要な個数}
 \begin{theorem}\label{thm:vertex-copies}
@@ -167,7 +167,7 @@ $[1,1,1,1]$ & $1$ & 一個で GME をもつ & 下の証明\\
 \end{center}
 \end{theorem}
 \begin{proof}
-$\Omega_{[4]}$ は完全分離可能なので、何個並べても GME は現れない。$\Omega_{[1,1,1,1]}$ は、$d=4$ では四粒子の完全反対称な純粋状態で、どのカットでも積でないので、一個で GME をもつ。$d>4$ は次の\Cref{lem:copies-dimension}による。残る三つは、\Cref{thm:column-criterion} により一個では biseparable である。二個、三個の場合は、表に挙げた命題で示す。
+$\Omega_{[4]}$ は完全分離可能なので、何個並べても GME は現れない。$\Omega_{[1,1,1,1]}$ は、$d=4$ では四粒子の完全反対称な純粋状態で、どのカットでも積でないので、一個で GME をもつ。$d>4$ は次の\Cref{lem:copies-dimension}による。残る三つは、\Cref{thm:column-criterion} により一個では biseparable である。二個、三個の場合は、表に挙げた命題で示す。\Cref{prop:two-copy} は $d=3$ の場合である。\Cref{lem:copies-dimension} により、$d=3$ で biseparable でなければ $d=\ell(\lambda)$ でも biseparable でなく、したがって $d\ge\ell(\lambda)$ のすべてで biseparable でない。
 \end{proof}
 
 \begin{lemma}[準位の数によらないこと]\label{lem:copies-dimension}
@@ -178,7 +178,7 @@ $\ell=\ell(\lambda)$ とする。
 
 \emph{$d$ から $\ell$ へ。} 各粒子を初めの $\ell$ 準位に射影すると、$\Omega_\lambda^{(d)}$ は $\Omega_\lambda^{(\ell)}$ の正の定数倍になる。粒子ごとの射影は biseparable 性を保つ。
 
-\emph{$\ell$ から $d$ へ。} $(\Omega_\lambda^{(\ell)})^{\otimes k}=\sum_jp_j\ket{\psi_j}\!\bra{\psi_j}$ を、積ベクトルへの分解とする。$\lambda$ 成分は $U_\lambda\otimes V_\lambda$（$U_\lambda$ は回転、$V_\lambda$ は入れ替えの表現）で、$V_\lambda$ は準位の数によらない。$\psi_j$ を $d$ 準位の系のベクトルとみて、一個ごとに $U(d)$ で平均すると、$U_\lambda$ の側は最大混合状態になり、$V_\lambda^{\otimes k}$ の側は変わらない。後者を $j$ について足すと、$\ell$ 準位のときと同じく最大混合状態になる。よって全体の和は $(\Omega_\lambda^{(d)})^{\otimes k}$ である。平均は biseparable 性を保つ。
+\emph{$\ell$ から $d$ へ。} $(\Omega_\lambda^{(\ell)})^{\otimes k}=\sum_jp_j\ket{\psi_j}\!\bra{\psi_j}$ を、積ベクトルへの分解とする（$\psi_j$ は、$j$ ごとに決まる一つのカットで積である）。右辺の各項は半正定値なので、どの $\psi_j$ も左辺の像、すなわち $\lambda$ 成分を $k$ 個並べた空間に入る。$\lambda$ 成分は $U_\lambda\otimes V_\lambda$（$U_\lambda$ は回転、$V_\lambda$ は入れ替えの表現）で、$V_\lambda$ は準位の数によらない。$\psi_j$ を $d$ 準位の系のベクトルとみて、一個ごとに $U(d)$ で平均すると、$U_\lambda$ の側は最大混合状態になり、$V_\lambda^{\otimes k}$ の側は変わらない。後者を $j$ について足すと、$\ell$ 準位のときと同じく最大混合状態になる。よって全体の和は $(\Omega_\lambda^{(d)})^{\otimes k}$ である。平均は biseparable 性を保つ。
 \end{proof}
 
 \paragraph{$\Omega_{[3,1]}$ は二個では足りない}
