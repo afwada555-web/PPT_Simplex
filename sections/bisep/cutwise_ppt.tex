@@ -90,12 +90,12 @@ $-\frac{11}5=\frac15\cdot(-3)+\frac45\cdot(-2)$ なので、同じ割合で混�
 \end{worked}
 
 \paragraph{一般の記号}
-$l_i=\mu_i-i$（$1\le i\le d$）とおく。$l_1>l_2>\dots>l_d$ である。箱を一つ加えるか、一つ除く規則（Pieri の規則）により
+$l_i=\mu_i-i$（$1\le i\le d$）とおく。$l_1>l_2>\dots>l_d$ である。一つの成分を $1$ だけ増やすか減らす規則（Pieri の規則）により
 \[
   \mathbb C^d\otimes U_\mu=\bigoplus_iU_{\mu+\varepsilon_i},\qquad
   \overline{\mathbb C^d}\otimes U_\mu=\bigoplus_iU_{\mu-\varepsilon_i}
 \]
-となる。$\mu\pm\varepsilon_i$ は $i$ 行目の箱を一つ増減したもので、図形になる $i$ だけが現れ、同じ成分は二度現れない。左が状態、右がその部分転置の分解である。状態の $U_{\mu+\varepsilon_i}$ 成分の重みを $p_i$、部分転置の $U_{\mu-\varepsilon_i}$ 成分のトレースを $p'_i$ と書く。現れない $i$ では $p_i=0$, $p'_i=0$ とする。同じ成分が二度現れないので、各成分の上で作用素は数を掛けるだけになる。よって
+となる。$\mu\pm\varepsilon_i$ は第 $i$ 成分を $1$ だけ増減したもので、成分が大きい順（$\mu_1\ge\dots\ge\mu_d$ の形）に並ぶ $i$ だけが現れ、同じ成分は二度現れない。左の式が状態、右の式がその部分転置の分解である。$\mu_d=0$ のとき $\mu-\varepsilon_d$ は最後の成分が $-1$ になり、Young 図形ではないが、$U(d)$ の既約表現としては現れる。たとえば $d=2$, $\mu=[1]$ では $\overline{\mathbb C^2}\otimes\mathbb C^2$ が $U_{(1,-1)}$（$3$ 次元）と $U_{(0,0)}$（$1$ 次元）に分かれる。以下、状態の $U_{\mu+\varepsilon_i}$ 成分の重みを $p_i$、部分転置の $U_{\mu-\varepsilon_i}$ 成分のトレースを $p'_i$ と書く。現れない $i$ では $p_i=0$, $p'_i=0$ とする。同じ成分が二度現れないので、各成分の上で作用素は数を掛けるだけになる。よって
 \[
   \text{状態である}\iff\text{すべての }p_i\ge0,\qquad\text{PPT}\iff\text{さらにすべての }p'_i\ge0 .
 \]
@@ -110,7 +110,7 @@ $\varphi_\nu\in U_\mu$ を $\nu$ 成分の単位ベクトルとし、$m_j=\nu_j-
 \]
 \end{lemma}
 \begin{proof}
-\emph{第一の式。} 既約 Wigner 係数の二乗の公式として知られ、\cite[Theorem~1]{RicoEtAl25} と \cite{Reuvers26} がこの形で使っている。$e_d$ を動かさない回転と可換な写像を通して決まるので、$\nu$ 成分のどの単位ベクトルを選んでも値は同じである。
+\emph{第一の式。} 既約 Wigner 係数の二乗の公式として知られ、\cite{RicoEtAl25} の定理 1（arXiv 第 $1$ 版では Theorem 4）と \cite{Reuvers26} がこの形で使っている。$e_d$ を動かさない回転と可換な写像を通して決まるので、$\nu$ 成分のどの単位ベクトルを選んでも値は同じである。
 
 \emph{第二の式。} $\ket{e_d}\!\bra{e_d}$ を転置すると、共役な空間 $\overline{\mathbb C^d}$ の同じ形の射影になる。よって $p'_i$ は $\bar e_d\otimes\varphi_\nu$ の重みである。全体の複素共役をとると、図形が $\mu^*_i=-\mu_{d+1-i}$, $\nu^*_j=-\nu_{d-j}$ に替わり、第一の式が使える。対応する量は $l^*_i=-l_{d+1-i}-(d+1)$, $m^*_j=-m_{d-j}-(d+2)$ なので
 \[
@@ -329,8 +329,8 @@ $q$ & $\frac12$ & $-2$ & $\frac52$\\
 
 \emph{手順 4：分離可能とすると矛盾する。} このブロックが積ベクトル $a\otimes b$ の混合で書けたとする。部分転置は $\bar a\otimes b$ の混合なので、どの $\bar a\otimes b$ も $J=\frac32$ の成分が $0$ である。
 \begin{enumerate}
-\item $\bar a,b$ を、二つの変数 $s,t$ の二次式 $\phi$ と三次式 $\chi$ とみる。$J=\frac32$ の成分は、定数倍を除いて $\phi_s\chi_t-\phi_t\chi_s$（添字は偏微分）である。これが $0$ になる。
-\item 変数の一次変換で、$\phi$ は $s^2$ か $st$ にできる。$\phi=s^2$ なら $2s\chi_t=0$ で、$\chi$ は $s^3$ の定数倍である。$\phi=st$ なら $t\chi_t=s\chi_s$ で、$\chi$ の各項 $s^{3-i}t^i$ に $i=3-i$ を求めるので、$\chi=0$ となり不適である。
+\item $\bar a,b$ を、二つの変数 $u,v$ の二次式 $\phi$ と三次式 $\chi$ とみる。$J=\frac32$ の成分は、定数倍を除いて $\phi_u\chi_v-\phi_v\chi_u$（添字は偏微分）である。これが $0$ になる。
+\item 変数の一次変換で、$\phi$ は $u^2$ か $uv$ にできる。$\phi=u^2$ なら $2u\chi_v=0$ で、$\chi$ は $u^3$ の定数倍である。$\phi=uv$ なら $v\chi_v=u\chi_u$ で、$\chi$ の各項 $u^{3-i}v^i$ に $i=3-i$ を求めるので、$\chi=0$ となり不適である。
 \item よって $\phi,\chi$ は同じ一次式の二乗と三乗である。$\bar a$ を $a$ に戻すと、この一次式は、それと直交する方向に移る。したがって $a\otimes b$ は、回転すれば $e_2^{\otimes2}\otimes e_1^{\otimes3}$ になる。
 \item このベクトルの重みはいつも $(\frac1{10},\frac25,\frac12)$ である。混合しても同じ値なので、$(\frac13,\frac29,\frac49)$ にはならない。これは矛盾である。
 \end{enumerate}
@@ -351,13 +351,13 @@ $d=2<5$ なので、\Cref{cor:simplex-d-less-n} によりこの $\rho(w)$ は bi
 \subsection{先行研究との関係と検証}
 \begin{remark}[既知の部分と本節の内容]\label{rem:cutwise-prior}
 \begin{itemize}
-  \item \Cref{thm:one-vs-rest} の $d=2$ の場合は Schliemann \cite{Schliemann03}、$n=3$ の置換不変な場合は Eggeling--Werner \cite{EggelingWerner01} が示している。積状態の重みの公式（\Cref{lem:interlacing-weights} の第一式）は \cite{RicoEtAl25} の定理 1 にあり、分離可能状態の側はこの公式で決まる。本節で加えるのは、PPT から分離可能性を導く向きである。
+  \item \Cref{thm:one-vs-rest} の $d=2$ の場合は Schliemann \cite{Schliemann03}、$n=3$ の置換不変な場合は Eggeling--Werner \cite{EggelingWerner01} が示している。積状態の重みの公式（\Cref{lem:interlacing-weights} の第一式）は \cite{RicoEtAl25} の定理 1（arXiv 第 $1$ 版では Theorem 4）にあり、分離可能状態の側はこの公式で決まる。本節で加えるのは、PPT から分離可能性を導く向きである。
   \item Reuvers \cite{Reuvers26} は、Young 図形に箱を一つ加えるか除く共変チャネルについて、同じ重みの公式と Lagrange 補間を使い、出力の majorization を示した。PPT と分離可能性は扱っていない。
   \item 対称な状態の PPT と分離可能性の一致を、共変な正値写像の分解可能性に帰着させる一般論が Park ら \cite{ParkEtAl23} にある。
   \item $n=4$, $d=4$ で全カット PPT となる多面体の $7$ 頂点と、各頂点が完全分離可能か否かの数値的な判定は、\cite{RicoEtAl25} の Table III（雑誌版では補足資料の Table I）にある。\Cref{prop:four-all-cuts} は、それらがカットごとには分離可能であることを補う。
   \item \Cref{prop:five-qubits} の仕組みは Breuer \cite{Breuer05} による。可換な不変代数の部分転置が可換でなくなる例があることは、Eggeling \cite[3.1.3 節の脚注]{Eggeling03} が述べている。
 \end{itemize}
-調べた範囲で、\Cref{thm:one-vs-rest} の一般の $n,d$ での主張、\Cref{prop:four-all-cuts}、\Cref{cor:pppt-cutwise}、\Cref{rem:six-qutrits} の観察と同じものは見つかっていない。\cite{RicoEtAl25} の雑誌版の補足資料 \S III は、$n=4$, $d=4$ の全カット PPT の多面体を数値的に求めている。そこにも、カットごとの分離可能性の記載は見当たらない。調査は網羅的でない。
+調べた範囲で、\Cref{thm:one-vs-rest} の一般の $n,d$ での主張、\Cref{prop:four-all-cuts}、\Cref{cor:pppt-cutwise}、\Cref{rem:six-qutrits} の観察と同じものは見つかっていない。\Cref{prop:four-all-cuts} と一部重なる結果として、McBee \cite{McBee26} の定理 3 が、一本の線分の上で、PPT と、固定した各二分割での分離可能性との一致を示している（\Cref{sec:four-regions}）。\cite{RicoEtAl25} の雑誌版の補足資料 \S III は、$n=4$, $d=4$ の全カット PPT の多面体を数値的に求めている。そこにも、カットごとの分離可能性の記載は見当たらない。調査は網羅的でない。
 \end{remark}
 
 \begin{remark}[検証]\label{rem:cutwise-numerics}

@@ -49,7 +49,7 @@ $\rho(w_{\mathrm{V2}})$ は biseparable で、七つの二分割のすべてで 
 \end{proof}
 \Cref{sec:cutwise-ppt} で示すように、$\rho(w_{\mathrm{V2}})$ は七つの二分割のそれぞれで分離可能でもある。どの二分割で見ても絡み合いが見えないのに、四粒子をばらばらにした積の混合では書けない。
 
-Lean 4 が確認するのは、値 $\frac{66}{115}$ と不等式 $\frac{66}{115}<\frac23$ である。\Cref{thm:swap-witness} の下限は、上の証明による（Lean では仮定に置いている）。
+Lean 4 が確認するのは、一次式 $6w_4+2w_{31}-2w_{211}$ の $w_{\mathrm{V2}}$ での値が $\frac{66}{115}$ であることと、不等式 $\frac{66}{115}<\frac23$ である。この一次式が $\Tr(S\rho(w))$ に等しいことは、上の計算による。\Cref{thm:swap-witness} の下限は、上の証明による（Lean では仮定に置いている）。
 
 \subsection{二粒子に縮める：Werner 状態と isotropic 状態}\label{subsec:reduce-to-werner}
 四粒子のうち粒子 $3,4$ を見ないことにする（部分トレース $\Tr_{34}$ をとる）と、二粒子の状態が残る。それは\Cref{subsec:n2-degeneration} の Werner 状態になる。
@@ -117,7 +117,7 @@ $\rho(w)$ が $1|234$ で PPT なら、二粒子の状態も PPT なので $p(w)
 \midrule
 すべての $\rho(w)$ は biseparable & 端点四つを積状態の平均で作り、混ぜる & Lean 4、\path{verify_finite_product_decomposition.py}\\
 固有値の表 & 線のつなぎ替えと数え上げ & トレースの検算、\path{verify_pt_spectrum.py}\\
-六つの頂点 & 五本の不等式から三本を選ぶ $10$ 通り & Lean 4、同上\\
+六つの頂点 & 五本の不等式から三本を選ぶ $10$ 通り & Lean 4（六点の凸包に含まれること）、同上\\
 $w_{\mathrm{V2}}$ は完全分離可能でない & 三次元に四本のベクトル & \path{verify_errata.py}\\
 \bottomrule
 \end{tabularx}

@@ -20,7 +20,7 @@ $G$ は $U(\mathcal H)$ の部分群である：積の閉性は
   U(\pi')^\dagger\Bigl(\bigotimes_k u_k\Bigr)U(\pi') = \bigotimes_k u_{\pi'(k)}
   \in U(3)^{\times 4}
 \]
-から従い、$G\cong U(3)^{\times 4}\rtimes S_4$。なお \Cref{def:young-twirl} の $\mathcal Y$ が平均する集合 $\{U(\pi)\,U^{\otimes 4}\}$ は、$u_1=\cdots=u_4$ と制限した $G$ の部分群である。
+から従う。$G$ は半直積 $U(3)^{\times4}\rtimes S_4$ の像である。$(u_1,\dots,u_4)\mapsto u_1\otimes\cdots\otimes u_4$ は、積が $1$ のスカラーの組を $I$ に移すので単射でない。なお \Cref{def:young-twirl} の $\mathcal Y$ が平均する集合 $\{U(\pi)\,U^{\otimes 4}\}$ は、$u_1=\cdots=u_4$ と制限した $G$ の部分群である。
 \end{definition}
 
 \begin{lemma}[積ユニタリは各 $\mathrm{SEP}_s$ を保存する]\label{lem:product-unitary-sep}
@@ -102,7 +102,7 @@ $g=U(\pi)\,u$（$u=\bigotimes_k u_k$）に対し
   = \mathrm{Ad}_{u^\pi}\bigl(\mathrm{Ad}_{U(\pi)}\rho(w)\bigr)
   = \mathrm{Ad}_{u^\pi}(\rho(w)),
 \]
-これで \eqref{eq:orbit-reduce} の両包含を得る。固定性は \Cref{prop:perm-invariance} と、\Cref{prop:plambda-commute-g4}（$[P_\lambda,U^{\otimes4}]=0$）から従う $\mathrm{Ad}_{U^{\otimes4}}\rho(w)=\rho(w)$ による。
+これで \eqref{eq:orbit-reduce} の両包含を得る。固定性は、$\rho(w)$ が入れ替えでも同じ回転 $U^{\otimes4}$ でも変わらないこと（\Cref{prop:perm-invariance}）による。
 \end{proof}
 
 \begin{theorem}[軌道凸包の biseparability]\label{thm:orbit-bisep}
@@ -142,7 +142,7 @@ $\rho(\Delta)\subsetneq B_G$。証人として
   \qquad X := \mathrm{Ad}_g\bigl(\Omega_{[4]}\bigr)
   \label{eq:orbit-strict-witness}
 \end{equation}
-が取れる：$X\in B_G\setminus\rho(\Delta)$。さらに $X\notin\mathcal S_{S_4}$（$S_4$-不変でない）。
+が取れる：$X\in B_G\setminus\rho(\Delta)$。さらに、$S_4$ 不変な状態、すなわちすべての $\pi$ で $U(\pi)\rho U(\pi)^\dagger=\rho$ となる状態の集合を $\mathcal S_{S_4}$ と書くと、$X\notin\mathcal S_{S_4}$。
 \end{proposition}
 
 \begin{proof}
@@ -221,7 +221,7 @@ $P_{[4]}\ket{1100}=\tfrac{1}{6}\bigl(\ket{1100}+\ket{1010}+\ket{1001}+\ket{0110}
 (ii) $\rho_*=\rho(w_*)\in\rho(\Delta)$ と (i) より
 $\rho_*=\mathrm{Ad}_g(\rho_*)\in\mathrm{Ad}_g(\rho(\Delta))$。
 
-(iii) 包含 $\subset$：\Cref{lem:twirl-young-diagonal} と \Cref{lem:twirl-weight-preserve} より任意の $\tau\in\mathcal D(\mathcal H)$ で
+(iii) 包含 $\subset$：\Cref{lem:twirl-weight-preserve}（$\mathcal Y$ の出力は Young 対角状態で、重みは変わらない）より任意の $\tau\in\mathcal D(\mathcal H)$ で
 $\mathcal Y(\tau)=\rho\bigl((\Tr(P_\lambda\tau))_\lambda\bigr)\in\rho(\Delta)$、$\mathcal Y$ は線形ゆえ凸包と可換で $\mathcal Y(B_G)\subset\rho(\Delta)$。包含 $\supset$：$\rho(w)$ は Young-diagonal ゆえ $\mathcal Y(\rho(w))=\rho(w)$、$\rho(\Delta)\subset B_G$ より $\rho(\Delta)=\mathcal Y(\rho(\Delta))\subset\mathcal Y(B_G)$。交わり：Young-diagonal 状態の全体は $\rho(\Delta)$（\Cref{def:young-diagonal}）で、$\rho(\Delta)\subset B_G$ ゆえ $B_G\cap\rho(\Delta)=\rho(\Delta)$。
 \end{proof}
 

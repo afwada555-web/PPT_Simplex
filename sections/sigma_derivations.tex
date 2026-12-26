@@ -35,6 +35,7 @@ LMI であり、$7$ カットについて共通部分を取ると
 \Cref{prop:compact-lmi} の領域を得る。
 
 \paragraph{twirl アトム}
+$\mathcal K$ を、いずれかのカットで積であるような単位ベクトル $v$ についての $A_v=\tau(vv^\dagger)$ 全体の集合とする。
 各カット $X|\bar X$ の separable 状態は
 $vv^\dagger=(xx^\dagger)\otimes(yy^\dagger)$ の凸結合で書ける。
 よって
@@ -108,21 +109,21 @@ g^{-1}
 \end{aligned}
 \]
 
-$z_\lambda$ は互いに直交する中心冪等元であり、
-$z_\lambda e_\lambda=e_\lambda z_\lambda=e_\lambda$ である。
+$e_{31}=\frac18R_{123}C_{14}$, $e_{22}=\frac1{12}R_{12}R_{34}C_{13}C_{24}$, $e_{211}=\frac18R_{12}C_{134}$ とする（$R_S$, $C_S$ は集合 $S$ についての対称化子と反対称化子の和）。$P_\lambda$ は互いに直交する中心冪等元であり、
+$P_\lambda e_\lambda=e_\lambda P_\lambda=e_\lambda$ である。
 中心元は $g$ と可換するため
 \[
- z_\lambda(ge_\lambda g^{-1})
- =(ge_\lambda g^{-1})z_\lambda=ge_\lambda g^{-1}.
+ P_\lambda(ge_\lambda g^{-1})
+ =(ge_\lambda g^{-1})P_\lambda=ge_\lambda g^{-1}.
 \]
 この等式から
 \[
- (z_{31}-ge_{31}g^{-1})^2=z_{31}-ge_{31}g^{-1}
+ (P_{[3,1]}-ge_{31}g^{-1})^2=P_{[3,1]}-ge_{31}g^{-1}
 \]
 が従う。他の三項も冪等で、異なる Young ブロックに属する二項の積は $0$ である。
 よって \eqref{eq:compact-Pi} の和は $\Pi^2=\Pi$ を満たす。
 
-$z_\lambda$ の rank は $d_\lambda m_\lambda$、原始冪等元の rank は
+$P_\lambda$ の rank は $d_\lambda m_\lambda$、$e_\lambda$ の rank は
 $d_\lambda$ なので、四項の rank は順に
 \[
  15,\qquad 15\cdot3-15=30,\qquad 6,\qquad 3.
@@ -170,7 +171,7 @@ $d_i=1$（$i\notin S$）と置く。content $n,m$ に
  M_a(\psi)=D'_r(\psi)D_{a,S}D_c(\psi)^{-1}
 \tag{D4}\label{eq:detail-content-factor}
 \]
-と分解できる。$C_{a,S},D_{a,S}$ は $\psi$ に依存しない整数行列である。
+と分解できる。$C_{a,S},D_{a,S}$ は $\psi$ に依存しない有理行列である（分母を払えば整数行列になる）。
 
 左右の対角行列は可逆なので
 \[
@@ -189,7 +190,7 @@ $d_i=1$（$i\notin S$）と置く。content $n,m$ に
  \mathcal S_*=
  \bigl\{\{0\},\{1\},\{2\},\{0,1\},\{0,2\},\{1,2\},\{0,1,2\}\bigr\}
 \]
-と書くと、各 $a\in\{0,1,2,3\}$ と $S\in\mathcal S_*$ について
+と書くと、各粒子 $a\in\{1,2,3,4\}$ と $S\in\mathcal S_*$ について
 \[
  \rank C_{a,S}
  =\rank\begin{bmatrix}C_{a,S}\\D_{a,S}\end{bmatrix}
@@ -200,7 +201,7 @@ $d_i=1$（$i\notin S$）と置く。content $n,m$ に
 
 \subsubsection*{$2|2$ カット}
 
-一方の因子を $3\times3$ 行列 $A$、他方を列ベクトル化すると
+粒子 $1$ を含む側の因子を $3\times3$ 行列 $A$ と見て、他方を列ベクトル化すると
 $N_A,M_A$ は $81\times9$ 行列となる。$\Pi,P_{[2,1,1]}$ は
 $h^{\otimes4}$ と可換するため、$A\mapsto hAh^{\mathsf T}$ は
 $N_A,M_A$ の左右に可逆行列を掛けるだけである。よって
@@ -346,7 +347,7 @@ $p\ne p^{-1}$ に対して
  S_p=\frac{U_p+U_{p^{-1}}}{2},\qquad
  A_p=\frac{i(U_p-U_{p^{-1}})}{2}
 \]
-と置く。\eqref{eq:compact-mu} の順序を全て書くと
+と置く。置換の添字は\Cref{sec:compact-e2} と同じ書き方で、粒子 $k$ を番号 $k-1$ とし、$0,1,2,3$ の像を並べる。\eqref{eq:compact-mu} の順序を全て書くと
 \[
 \begin{aligned}
  (B_0,\ldots,B_7)
