@@ -1,29 +1,35 @@
 \documentclass[11pt]{ltjsarticle}
 \input{preamble/preamble}
 \title{四つの qutrit の Young 対角状態：\\全状態の biseparability と PPT 領域の多面体表示}
-\author{和田一紘}\date{2026 年 12 月 25 日}
+\author{和田一紘}\date{2026 年 12 月 26 日}
 \begin{document}\maketitle
 
 % 本文の正本。拡張稿は main_ext.tex、公開済み PDF の正誤表は errata/errata_zenodo.tex。
-\input{sections/setup/abstract_and_summary}
-\setcounter{tocdepth}{2}\tableofcontents
+\input{sections/part1/intro}
+\setcounter{tocdepth}{1}\tableofcontents
 
-\input{sections/setup/notation_conventions}
-\input{sections/setup/state_space}
-\input{sections/setup/n2_base_case}
+\part{四つの qutrit：三つの問いに答える}
+\input{sections/part1/two_particles}
+\input{sections/part1/four_numbers}
+\input{sections/part1/biseparable}
+\input{sections/part1/pt_by_hand}
+\input{sections/part1/vertices}
+\input{sections/part1/swap}
 
-\input{sections/ppt/main_lemmas}
-\input{sections/ppt_vertices}
-
-\input{sections/bisep/unified_proof}
-\input{sections/sep_bound/index}
-
+\part{粒子の数と準位の数を変える}
 \input{sections/bisep/column_criterion}
 \input{sections/bisep/cutwise_ppt}
+\input{sections/four_regions}
+\input{sections/mixed_types}
+\input{sections/multiplicity}
+\input{sections/activation}
+\input{sections/six_boundary}
 \input{sections/beyond}
+\input{sections/part1/related_work}
 \input{sections/discussion}
 
 \appendix
+\input{sections/setup/notation_conventions}
 \input{sections/appendix/n2_details}
 \input{sections/appendix/ppt_derivation}
 \input{sections/appendix/certificates}

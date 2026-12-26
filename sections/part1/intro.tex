@@ -1,0 +1,97 @@
+\begin{abstract}
+三つの準位をもつ粒子（qutrit）が四個ある系で、粒子を入れ替えても、四個を同じように回転しても変わらない状態を調べる。このような状態は、和が $1$ の四つの非負の数 $w=(w_4,w_{31},w_{22},w_{211})$ だけで決まる。$81\times81$ の密度行列の問題が、四つの数の問題になる。次の三つの問いに答える。
+
+(1) 状態は、粒子を二組に分けた積状態の混合で書けるか（biseparable か）。\textbf{どの $w$ でも書ける}（\Cref{cor:young-simplex-bisep}）。
+
+(2) 部分転置の固有値がすべて非負になる（PPT）のは、どの $w$ か。七つの分け方のすべてで PPT となる $w$ の集合は、\textbf{五本の一次不等式で囲まれ、有理数の頂点を六つもつ多面体}である（\Cref{prop:ppt-vertices}）。
+
+(3) すべての分け方で PPT なら、四粒子をばらばらにした積状態の混合で書けるか（完全分離可能か）。\textbf{書けないものがある}。多面体の頂点の一つ $w_{\mathrm{V2}}=(7,48,24,36)/115$ がその例である（\Cref{thm:swap-witness}）。
+
+第 I 部でこの三つを証明する。固有値の計算は、$24$ 個の置換を五種類に分けて数えるだけで済み、途中の式をすべて書いた。(1) は $81\times81$ 行列についての主張として Lean 4 でも形式化した。
+
+第 II 部では、粒子数 $n$ と準位の数 $d$ を一般にしたときに何が残り、何が変わるかを調べる。同じ状態を何個か並べると四粒子全体のエンタングルメントが現れる場合があること、そのために必要な個数、六つの qutrit では PPT の領域が多面体でなくなることも示す。同じ状態族は Rico らの先行研究 \cite{RicoEtAl25} が扱っており、差分を\Cref{subsec:prior-rico}に記す。
+\end{abstract}
+
+\section{はじめに}\label{sec:intro}
+
+\subsection{何を調べるか}
+四人が qutrit を一つずつ持っているとする。四個の粒子の状態は $81\times81$ の行列（$3^4=81$）で表される。この状態が、四人の間でどのように絡み合っているかを知りたい。
+
+一般の状態についてこの判定は難しい。そこで、二つの対称性をもつ状態に限る。
+\begin{itemize}
+\item \textbf{粒子の入れ替え}：四個の粒子をどう並べ替えても変わらない。
+\item \textbf{共通の回転}：四個すべてに同じユニタリ行列 $U$ をかけても変わらない。
+\end{itemize}
+この二つを満たす状態を \textbf{Young 対角状態}と呼ぶ。\Cref{sec:state-space} で見るように、Young 対角状態は決まった四つの状態 $\Omega_{[4]},\Omega_{[3,1]},\Omega_{[2,2]},\Omega_{[2,1,1]}$ の混合であり、混ぜる割合だけで決まる：
+\[
+  \rho(w)=w_4\,\Omega_{[4]}+w_{31}\,\Omega_{[3,1]}+w_{22}\,\Omega_{[2,2]}+w_{211}\,\Omega_{[2,1,1]},
+  \qquad w_\lambda\ge0,\quad w_4+w_{31}+w_{22}+w_{211}=1 .
+\]
+\begin{analogy}
+四色の絵の具を混ぜることに当たる。できた色は四つの割合で決まる。以下の問いはどれも「どの割合のときに、その性質をもつか」という問いになる。
+\end{analogy}
+
+\paragraph{出発点は Werner 状態と isotropic 状態}
+粒子が二個のとき、この族は Werner 状態 \cite{Werner89} になり、その部分転置は isotropic 状態の形になる。二粒子では「PPT である」と「分離可能である」が一致し、答えは一つの不等式 $p\le\frac12$ で尽きる（\Cref{subsec:n2-degeneration}）。四粒子の状態から粒子を二個捨てても Werner 状態に戻る（\Cref{prop:reduce-to-werner}）。本稿は、この二粒子の話を四粒子に広げたとき、一致していた性質がどう分かれるかを調べる。
+
+\subsection{三つの問いと答え}\label{subsec:three-questions}
+「絡み合っていない」には強さの違う三つの意味がある。強いものから順に並べる。
+\begin{center}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xl}
+\toprule
+性質 & 意味 & この族で成り立つ範囲\\
+\midrule
+完全分離可能 & 四粒子がすべてばらばらの積状態の混合で書ける & 一部の $w$\\
+全二分割で PPT & 七通りの二分割のどれで部分転置しても、固有値が負にならない & 六頂点の多面体 $\mathrm{PPPT}$\\
+biseparable & 二組に分けた積状態の混合で書ける。分け方は混合の項ごとに違ってよい & すべての $w$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+包含の関係は
+\[
+  \{\text{完全分離可能}\}\ \subsetneq\ \mathrm{PPPT}\ \subsetneq\ \{\text{biseparable}\}=\text{すべての }w
+\]
+である。間にある状態の例を一つずつ挙げる。
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$w=(w_4,w_{31},w_{22},w_{211})$ & 完全分離可能 & 全二分割で PPT & biseparable\\
+\midrule
+$(1,0,0,0)$ & はい & はい & はい\\
+$(7,48,24,36)/115$ & \textbf{いいえ} & はい & はい\\
+$(0,0,0,1)$ & いいえ & \textbf{いいえ} & はい\\
+\bottomrule
+\end{tabular}
+\end{center}
+したがって、この族では「PPT ならば biseparable」は成り立つが、逆は成り立たない。
+
+\subsection{第 I 部の道筋}
+\begin{center}
+\begin{tabularx}{\linewidth}{c>{\raggedright\arraybackslash}Xll}
+\toprule
+節 & すること & 使う道具 & 得るもの\\
+\midrule
+\ref{subsec:n2-degeneration} & 二粒子（Werner 状態と isotropic 状態）で全部の計算を一度やってみる & $9\times9$ 行列 & 手順の見本\\
+\ref{sec:state-space} & 状態を四つの数で表す & $24$ 個の置換の表 & 重みの公式\\
+\ref{sec:ppt-biseparable} & 四つの端点を積状態から作る & 平均をとる操作 & 答え (1)\\
+\ref{sec:pt-by-hand} & 部分転置の固有値を数え上げで求める & 線の図 & 固有値の表\\
+\ref{sec:ppt-vertices} & 不等式を整理し、頂点を求める & 連立一次方程式 & 答え (2)\\
+\ref{sec:swap-witness} & 完全分離可能な状態の限界を求める & 四本のベクトルの内積 & 答え (3)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\ref{sec:ppt-biseparable} 節と、\ref{sec:pt-by-hand}--\ref{sec:swap-witness} 節は互いに独立で、どちらから読んでもよい。
+
+\subsection{読み方}
+第 I 部に必要な知識は、行列の固有値、内積、テンソル積である。群の表現論は\Cref{sec:ppt-biseparable}の一か所で使い、その証明は\Cref{sec:schur-weyl-proof}に置く。
+青い囲みは節の流れ、灰色の囲みは数値を入れた計算例、橙色の囲みはたとえである。先を急ぐときは青い囲みと定理だけを読めばよい。記号の一覧は\Cref{sec:notation}にある。
+
+第 II 部の各節は、初めに結論と小さい例を置き、そのあとに一般の証明を書いた。\Cref{sec:four-regions,sec:mixed-types,sec:multiplicity,sec:activation} は\Cref{sec:column-criterion,sec:cutwise-ppt}の結果を使う。ほかは単独で読める。対象は次の通りである。
+\begin{itemize}
+\item \Cref{sec:column-criterion}：四つの端点の分離のしかたを、図形の列の長さから読む（一般の $n,d$）。
+\item \Cref{sec:cutwise-ppt}：分け方を一つに固定したとき、PPT と分離可能が一致する範囲。
+\item \Cref{sec:four-regions,sec:mixed-types,sec:multiplicity}：四粒子で $d$ を動かしたときの領域と、中間の分離型。
+\item \Cref{sec:activation}：同じ状態を何個か並べたときに現れるエンタングルメント。
+\item \Cref{sec:six-boundary}：六つの qutrit では PPT の領域が多面体でない。
+\item \Cref{sec:beyond-young}：対称性を一部外した族。拡張稿（\texttt{main\_ext}）の案内。
+\end{itemize}

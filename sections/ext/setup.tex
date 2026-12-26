@@ -1,0 +1,59 @@
+\section{準備：同じ回転で変わらない状態}\label{sec:compact-setup}
+\begin{roadmap}
+四粒子の空間を四つの型に分ける。型ごとに「個数」があり、個数が $2$ 以上の型では、どの向きの組み合わせを使うかを小さな行列で指定する。$81\times81$ の状態が、$1\times1$, $3\times3$, $2\times2$, $3\times3$ の四つの行列になる。
+\end{roadmap}
+
+\subsection{言葉の約束}
+$\mathcal H=(\mathbb C^3)^{\otimes4}$ とし、基底を $\ket{i_1i_2i_3i_4}$（$i_k\in\{0,1,2\}$）と書く。状態とは、固有値がすべて非負（$\rho\succeq0$）でトレースが $1$ のエルミート行列である。固有値がすべて正のとき $\rho\succ0$ と書き、正定値という。$\operatorname{ran}\rho$ は $\rho v$ の形のベクトル全体（像）、$\ker\rho$ は $\rho v=0$ となる $v$ の全体である。
+
+二分割 $X|X^c$ に対し、$X$ 側の行番号と列番号を取り替えた行列を部分転置 $\rho^{T_X}$ という。二分割は $1|234$, $2|134$, $3|124$, $4|123$, $12|34$, $13|24$, $14|23$ の七つである。ベクトル $v$ がある二分割で $v=x\otimes y$ と書けるとき、$v$ を\textbf{積ベクトル}という。
+
+置換 $\pi$ が粒子を並べ替える作用素を $U_\pi$ と書く。粒子 $k$ の番号を $\pi(k)$ の場所に移す。
+
+\subsection{型と個数}
+同じ回転 $U^{\otimes4}$ と、粒子の入れ替え $U_\pi$ で空間を分けると
+\[
+  \mathcal H=\bigoplus_\lambda W_\lambda\otimes M_\lambda,\qquad
+  \begin{array}{c|cccc}
+  \lambda&[4]&[3,1]&[2,2]&[2,1,1]\\\hline
+  d_\lambda=\dim W_\lambda&15&15&6&3\\
+  m_\lambda=\dim M_\lambda&1&3&2&3
+  \end{array}
+\]
+となる \cite{GoodmanWallach,FultonHarris}。回転は $W_\lambda$ だけを、入れ替えは $M_\lambda$ だけを動かす。$W_\lambda$ と同じ動き方をする部分空間が $m_\lambda$ 個並んでいると読める。検算：$15\cdot1+15\cdot3+6\cdot2+3\cdot3=81$。型 $\lambda$ の部分への直交射影を $P_\lambda$ と書く。
+
+\begin{worked}[例：三粒子で、型は同じだが中身が違う二つのベクトル]
+三つの qutrit で
+\[
+  a=\frac{(\ket{01}-\ket{10})\ket0}{\sqrt2},\qquad b=\frac{\ket0(\ket{01}-\ket{10})}{\sqrt2}
+\]
+を考える。どちらも型 $[2,1]$ のベクトルである。しかし $a$ は粒子 $1,2$ が反対称、$b$ は粒子 $2,3$ が反対称で、$a$ は $12|3$ で積、$b$ は $1|23$ で積になっている。型 $[2,1]$ の個数は $2$ なので、このような違いを区別する行列が要る。粒子の入れ替えで変わらない状態では、すべての向きが同じ割合で混ざり、違いは消える。
+\end{worked}
+
+\begin{definition}[$\sigma$-状態]\label{def:compact-sigma}
+すべての $U\in U(3)$ で $U^{\otimes4}\mu(U^\dagger)^{\otimes4}=\mu$ となる状態は
+\[
+ \mu(\sigma)=\bigoplus_\lambda I_{W_\lambda}\otimes\sigma_\lambda,\qquad
+ \sigma_\lambda\succeq0,\qquad \sum_\lambda d_\lambda\Tr\sigma_\lambda=1
+\]
+と書ける。$\sigma_\lambda$ は $m_\lambda\times m_\lambda$ のエルミート行列である。型 $\lambda$ の割合
+\[
+ w_\lambda(\mu)=\Tr(P_\lambda\mu)=d_\lambda\Tr\sigma_\lambda
+\]
+を \textbf{Young 重み}と呼ぶ。
+\end{definition}
+重みは $\sigma_\lambda$ の対角和だけを見る。本文の Young 対角状態は、$\sigma_\lambda$ が単位行列の定数倍 $\sigma_\lambda=\frac{w_\lambda}{d_\lambda m_\lambda}I$ の場合、すなわち $\Omega_\lambda=\frac{P_\lambda}{d_\lambda m_\lambda}$ の混合 $\sum_\lambda w_\lambda\Omega_\lambda$ である。$\sigma_\lambda$ を決める実数は $m_\lambda^2$ 個なので、全部で $1+9+4+9=23$ 個、トレースの条件を引いて $22$ 個になる。
+
+\begin{proposition}[PPT の条件]\label{prop:compact-lmi}
+$\mu(\sigma)^{T_X}$ の各成分は、$\sigma_\lambda$ の成分の一次式である。全二分割で PPT となる $\sigma$ の集合は
+\[
+ \mathrm{PPPT}^{\mathrm{full}}_\sigma
+ =\Bigl\{\sigma:\ \sigma_\lambda\succeq0,\ \sum_\lambda d_\lambda\Tr\sigma_\lambda=1,\
+ \mu(\sigma)^{T_X}\succeq0\ (X=1,2,3,4,12,13,14)\Bigr\}
+\]
+である。
+\end{proposition}
+\begin{proof}
+$\sigma\mapsto\mu(\sigma)$ と部分転置はどちらも成分の一次式である。残りは定義を書き並べたものである。
+\end{proof}
+本文の族では、右辺の条件が $13$ 本の一次不等式に分かれた。ここでは固有値が $\sigma$ の一次式にならず、小さい行列の正値性の条件として残る。

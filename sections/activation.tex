@@ -1,0 +1,283 @@
+\section{同じ状態を何個か並べる}\label{sec:activation}
+\begin{roadmap}
+第 I 部の答え (1) により、四つの qutrit の $\rho(w)$ はどれも biseparable で、四粒子全体のエンタングルメント（genuine multipartite entanglement、GME）をもたない。では、同じ状態を $k$ 個並べたらどうか。
+\begin{enumerate}
+\item 並べると GME が現れるのは、$1|3$ でも $2|2$ でも分離可能でない $w$ である。体積で約 $71\%$ を占める（\Cref{thm:activation-region}）。
+\item その領域の境界に近づくほど、必要な個数は限りなく大きくなる（\Cref{thm:copies-diverge}）。
+\item 端点に必要な個数は、$\Omega_{[2,2]},\Omega_{[2,1,1]}$ で $2$、$\Omega_{[3,1]}$ で $3$ である（\Cref{thm:vertex-copies}）。
+\end{enumerate}
+\end{roadmap}
+
+\subsection{問題の設定}
+$k$ 個の $\rho$ を用意し、$i$ 番目の人が、$k$ 個それぞれの $i$ 番目の粒子をまとめて持つ。一人が持つ空間は $(\mathbb C^d)^{\otimes k}$ で、全体の状態は $\rho^{\otimes k}$ である。人は四人のままなので、二分割も、一個のときと同じ七通りである。
+\begin{analogy}
+どの切り方で作られたか分からない二枚組の割り符を考える。一組だけなら「$12|34$ で切ったものと $13|24$ で切ったものの混ぜ合わせ」と説明できる。何組も並べると、一組目は $12|34$、二組目は $13|24$ で切られたものが交ざり、全体を一つの切り方で説明できる部分が減っていく。
+\end{analogy}
+
+\begin{worked}[並べると説明が足りなくなる理由]
+一個の状態が $\rho=\frac13(\sigma_{12|34}+\sigma_{13|24}+\sigma_{14|23})$ と書けたとする（$\sigma_M$ はカット $M$ で分離可能）。二個並べると
+\[
+  \rho\otimes\rho=\tfrac19\sum_{M,M'}\sigma_M\otimes\sigma_{M'}
+\]
+となる。$M=M'$ の三項は、カット $M$ で分離可能なままである。残る六項、例えば $\sigma_{12|34}\otimes\sigma_{13|24}$ は、どのカットでも分離可能とは限らない。この分解のままでは $\rho\otimes\rho$ が biseparable だと言えない。別の分解でうまくいくこともあるので、GME の証明には別の議論が要る。
+\end{worked}
+
+記号を決める。$\mathrm{SEP}_M^{(k)}$ を、$k$ 個並べた系でカット $M|M^c$ について分離可能な状態の集合、$\mathrm{BISEP}^{(k)}$ をそれらの混合の全体とする。ある $k$ で $\rho^{\otimes k}\notin\mathrm{BISEP}^{(k)}$ となる状態を \textbf{GME 活性化可能}といい、そのような最小の $k$ を $N(\rho)$ と書く。活性化可能でなければ $N(\rho)=\infty$ とする。$N(w)=N(\rho(w))$ とおく。余分な個数を捨てる操作（部分トレース）は biseparable 性を保つので、$k\ge N(\rho)$ なら $\rho^{\otimes k}$ は GME をもつ。
+
+\subsection{どの状態で GME が現れるか}
+Palazuelos--de Vicente \cite[Theorem 1]{PdV22} の定理を使う：$\rho$ が GME 活性化可能であることは、$\rho$ がどの一つのカットでも分離可能でないことと同値である。
+
+\begin{theorem}\label{thm:activation-region}
+$n=4$, $d\ge2$ とする。$\rho(w)$ が GME 活性化可能であることは、$1|234$ でも $12|34$ でも分離可能でないことと同値である。$d=3$ では、\Cref{tab:pt-spectrum} の記号で
+\[
+ \min\{f_1,f_2,f_4,f_5\}<0\quad\text{かつ}\quad\min\{g_1,g_3,g_4\}<0
+\]
+と同値である。この領域の体積は、$\Delta$ の体積の $\frac{13657789}{19255600}\approx0.709$ 倍である。端点 $\Omega_{[3,1]},\Omega_{[2,2]},\Omega_{[2,1,1]}$ を含み、$\Omega_{[4]}$ を含まない。
+\end{theorem}
+\begin{proof}
+$\rho(w)$ は入れ替えで不変なので、$1|3$ 型のカットは四つ同時に、$2|2$ 型のカットは三つ同時に分離可能になる。上の定理から前半を得る。
+
+$d=3$ では、\Cref{cor:pppt-cutwise} により、カットごとに分離可能性と PPT が一致する。\Cref{tab:pt-spectrum} の式のうち、挙げていないものは $\Delta$ の上でいつも非負である。体積は、三つの多面体の体積から足し引きして求める。
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+領域 & $\Delta$ に対する体積の比\\
+\midrule
+$2|2$ で PPT & $\frac{279}{1300}\approx0.215$\\
+$1|3$ で PPT & $\frac{4023}{23920}\approx0.168$\\
+両方で PPT（$\mathrm{PPPT}$） & $\frac{34101}{370300}\approx0.092$\\
+どちらでも PPT でない & $1-\frac{279}{1300}-\frac{4023}{23920}+\frac{34101}{370300}=\frac{13657789}{19255600}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+端点では次の値が負である。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+端点 & $2|2$ の式 & $1|3$ の式\\
+\midrule
+$\Omega_{[3,1]}$ & $f_2=-2$ & $g_1=-1$\\
+$\Omega_{[2,2]}$ & $f_1=-15$ & $g_4=-9$\\
+$\Omega_{[2,1,1]}$ & $f_4=-2$ & $g_4=-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+これで $\Delta$ は三つに分かれる。
+\begin{center}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X}
+\toprule
+$w$ の範囲 & $k$ 個並べたとき\\
+\midrule
+$\mathrm{PPPT}$ & どのカットでも分離可能なままで、GME は現れない\\
+一方の型のカットだけで分離可能 & そのカットで分離可能なままで、GME は現れない\\
+どちらの型でも分離可能でない（約 $71\%$） & $k$ を増やすと GME が現れる\\
+\bottomrule
+\end{tabularx}
+\end{center}
+一個では見えなかった「カットごとに分離可能」と「biseparable」の違いが、個数を増やすと見えてくる。
+
+\subsection{境界に近づくと必要な個数は限りなく増える}
+必要な個数に一般の上限がないことは、星型ネットワークの状態で知られている \cite[Theorem 2]{PdV22}。ここでは、状態を少しずつ動かしたときに $N$ がどう変わるかを調べる。鍵になるのは次の命題である。$\mathrm{BISEP}$ の「内側にあること」が、個数を増やしても失われない条件を述べる。
+
+\begin{proposition}[内点の遺伝]\label{prop:interior-power}
+$n$ 個の有限次元の系と、カットの空でない集合 $\mathcal M$ をとり、$\mathrm{SEP}_M^{(k)}$（$M\in\mathcal M$）の混合の全体を $C^{(k)}$ とする。状態 $\rho_0$ が次の二つを満たすとする。
+\begin{enumerate}
+\item[(i)] すべての $M\in\mathcal M$ で、カット $M$ について分離可能である。
+\item[(ii)] $C^{(1)}$ の内点である。すなわち、トレース $1$ のエルミート行列の範囲でどの方向に少し動かしても、$C^{(1)}$ から出ない。
+\end{enumerate}
+このとき、すべての $k\ge1$ で $\rho_0^{\otimes k}$ は $C^{(k)}$ の内点である。
+\end{proposition}
+\begin{analogy}
+船に荷を積む。どの積み方でも釣り合う荷だけを積むなら（条件 (i)）、何個積んでも船は傾かず、復元力（条件 (ii) の余裕）が残る。
+\end{analogy}
+\begin{proof}
+$k$ についての帰納法で示す。$k=1$ は仮定 (ii) である。$k-1$ で成り立つとし、$\rho_0^{\otimes k}$ が $C^{(k)}$ の内点でないと仮定して矛盾を導く。
+
+\emph{手順 1：壁を立てる。} 凸集合の内点でない点には、それを通る壁（支持超平面）がある。すなわち、$0$ でないエルミート行列 $W$ で
+\[
+  \Tr(W\sigma)\ge0\ (\sigma\in C^{(k)}),\qquad\Tr(W\rho_0^{\otimes k})=0
+\]
+となるものがある。
+
+\emph{手順 2：最後の一個を $\rho_0$ にする。} $\Tr(W_0Y)=\Tr(W(Y\otimes\rho_0))$ で、$k-1$ 個の上の行列 $W_0$ を決める。$\sigma\in\mathrm{SEP}_M^{(k-1)}$ なら、(i) により $\sigma\otimes\rho_0\in\mathrm{SEP}_M^{(k)}$ なので $\Tr(W_0\sigma)\ge0$ である。また $\Tr(W_0\rho_0^{\otimes(k-1)})=0$ である。帰納法の仮定から $\rho_0^{\otimes(k-1)}$ は $C^{(k-1)}$ の内点で、内点で最小値 $0$ をとる一次式は恒等的に $0$ だから、$W_0=0$ となる。
+
+\emph{手順 3：初めの $k-1$ 個を積状態にする。} $\sigma$ を、$k-1$ 個の上で $n$ 人の間の積状態とする。$\sigma$ はどのカットでも積なので、$\tau\in\mathrm{SEP}_M^{(1)}$ なら $\sigma\otimes\tau\in\mathrm{SEP}_M^{(k)}$ である。よって一次式 $\varphi_\sigma(\tau)=\Tr(W(\sigma\otimes\tau))$ は $C^{(1)}$ の上で非負である。手順 2 から $\varphi_\sigma(\rho_0)=\Tr(W_0\sigma)=0$。$\rho_0$ は $C^{(1)}$ の内点なので、$\varphi_\sigma=0$ となる。
+
+\emph{手順 4：矛盾。} 積状態 $\sigma$ の一次結合はすべてのエルミート行列を張る。したがって $W=0$ となり、$W\ne0$ に反する。
+\end{proof}
+
+$\Delta_{2|2},\Delta_{1|3}$ を、$\rho(w)$ がそれぞれ $12|34$、$1|234$ で分離可能となる $w$ の集合とする。活性化可能な領域は、$\Delta$ からこの二つを除いたものである。
+
+\begin{theorem}\label{thm:copies-diverge}
+$d=3$ とする。
+\begin{enumerate}
+\item $w_0\in\Delta_{2|2}\cup\Delta_{1|3}$ の四つの重みがすべて正なら、各 $k$ に対し $w_0$ の近傍 $\mathcal U_k$ があり、$w\in\mathcal U_k$ なら $\rho(w)^{\otimes k}$ は biseparable である。とくに、活性化可能な $w$ が $w_0$ に近づくとき $N(w)\to\infty$ となる。
+\item $K\subset\Delta$ が閉集合で、すべての点が活性化可能なら、$N$ は $K$ の上で有界である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{(1) の方針。} $w_0\in\Delta_{2|2}$ なら三つの $2|2$ 型のカット、$w_0\in\Delta_{1|3}$ なら四つの $1|3$ 型のカットを $\mathcal M$ とする。$\rho(w_0)$ は入れ替えで不変なので、\Cref{prop:interior-power} の (i) が成り立つ。(ii) を示せば、すべての $k$ で $\rho(w_0)^{\otimes k}$ は内点であり、$w$ を少し動かしても $\rho(w)^{\otimes k}$ は $C^{(k)}$ から出ない。
+
+\emph{手順 1：重みの上で確かめれば足りる。} $C^{(1)}$ の状態の重みの集合を $\mathcal R\subset\Delta$ とする。$w_0$ が $\mathcal R$ の内点なら、$\rho(w_0)$ は $C^{(1)}$ の内点であることを示す。内点でないとすると、$0$ でない $W$ で、$C^{(1)}$ の上で $\Tr(W\sigma)\ge0$、$\Tr(W\rho(w_0))=0$ となるものがある。入れ替えと回転で $W$ を平均すると $\overline W=\sum_\lambda\omega_\lambda P_\lambda$ となる。$C^{(1)}$ はこれらの操作で変わらないので、$\overline W$ も $C^{(1)}$ の上で非負、すなわち $\mathcal R$ の上で $\sum_\lambda\omega_\lambda w_\lambda\ge0$ である。内点 $w_0$ で $0$ なので $\overline W=0$。すると、どの $\sigma\in C^{(1)}$ でも、非負の数 $\Tr(Wg\sigma g^\dagger)$ を操作 $g$ について平均したものが $0$ となり、$\Tr(W\sigma)=0$ である。$C^{(1)}$ はエルミート行列の空間を張るので $W=0$ となり、矛盾する。
+
+\emph{手順 2：$\mathcal R$ の点を挙げる。} $\ket{A_{ij}}=(\ket{ij}-\ket{ji})/\sqrt2$ とし、$\ket{A_{012}}$ を三粒子の完全反対称なベクトルとする。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+カット & 積ベクトル & 重み $(w_4,w_{31},w_{22},w_{211})$\\
+\midrule
+$12|34$ & $\ket{0000}$, $\ket{A_{01}}\ket{00}$, $\ket{A_{01}}\ket{A_{01}}$ & $(1,0,0,0)$, $(0,1,0,0)$, $(0,0,1,0)$\\
+ & $\ket{A_{01}}\ket{22}$, $\ket{A_{01}}\ket{A_{02}}$ & $(0,\frac12,0,\frac12)$, $(0,0,\frac12,\frac12)$\\
+\midrule
+$123|4$ & $\ket{0000}$, $\ket{A_{01}}\ket{00}$, $\ket{A_{012}}\ket0$ & $(1,0,0,0)$, $(0,1,0,0)$, $(0,0,0,1)$\\
+ & $\ket{A_{01}}\ket{01}$ & $(0,\frac12,\frac12,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+上の五点の凸包は $w_{211}\le w_{31}+w_{22}$ の範囲、下の四点の凸包は $w_{22}\le w_{31}$ の範囲である。
+
+\emph{手順 3：$w_0$ は内点である。}
+\begin{itemize}
+\item $w_0\in\Delta_{2|2}$ では $f_5=w_{31}-w_{211}\ge0$ なので、$w_{22}>0$ と合わせて $w_{211}<w_{31}+w_{22}$。
+\item $w_0\in\Delta_{1|3}$ では $g_4=6w_{31}-9w_{22}-2w_{211}\ge0$ なので、$w_{211}>0$ と合わせて $w_{22}<\frac23w_{31}<w_{31}$。
+\end{itemize}
+四つの重みは正だから、どちらの場合も $w_0$ は手順 2 の範囲の内点である。最後の主張は、$\mathcal U_k$ の点で $N(w)>k$ となることから従う。
+
+\emph{(2)} $O_k=\{w:\rho(w)^{\otimes k}\notin\mathrm{BISEP}^{(k)}\}$ とおく。$\mathrm{BISEP}^{(k)}$ は閉集合なので $O_k$ は開集合で、$k$ とともに広がる。$K$ の各点はどれかの $O_k$ に入る。$K$ は有界な閉集合だから、有限個の $O_k$ で、したがって一つの $O_k$ で覆える。
+\end{proof}
+
+したがって、活性化可能な領域全体に通用する個数の上限はない。上限は、境界から離れた閉集合ごとにだけある。$\Delta_{2|2}\cup\Delta_{1|3}$ の境界のうち、四つの重みが正の部分は、すべて $N$ が発散する場所である。一方の型のカットだけで分離可能な部分との境界でも同じことが起こるので、これは $\mathrm{PPPT}$ の境界に限らない。重みに $0$ を含む境界点での振る舞いと、$N$ が発散する速さは決めていない。
+
+\subsection{端点に必要な個数}
+\begin{theorem}\label{thm:vertex-copies}
+$n=4$ とする。$\Omega_\lambda$ に必要な個数は、$d\ge\ell(\lambda)$ によらず次の通りである。
+\begin{center}
+\begin{tabular}{lcll}
+\toprule
+$\lambda$ & $N(\Omega_\lambda)$ & 理由 & 示す場所\\
+\midrule
+$[4]$ & $\infty$ & 完全分離可能 & 第 I 部\\
+$[3,1]$ & $3$ & 二個では足りず、三個で足りる & \Cref{prop:two-copy-31,prop:three-copy-31}\\
+$[2,2]$ & $2$ & 一個では足りず、二個で足りる & \Cref{prop:two-copy}\\
+$[2,1,1]$ & $2$ & 同上 & \Cref{prop:two-copy}\\
+$[1,1,1,1]$ & $1$ & 一個で GME をもつ & 下の証明\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+$\Omega_{[4]}$ は完全分離可能なので、何個並べても GME は現れない。$\Omega_{[1,1,1,1]}$ は、$d=4$ では四粒子の完全反対称な純粋状態で、どのカットでも積でないので、一個で GME をもつ。$d>4$ は次の\Cref{lem:copies-dimension}による。残る三つは、\Cref{thm:column-criterion} により一個では biseparable である。二個、三個の場合は、表に挙げた命題で示す。
+\end{proof}
+
+\begin{lemma}[準位の数によらないこと]\label{lem:copies-dimension}
+$\lambda\vdash n$, $\ell(\lambda)\le d$ とし、準位の数が $d$ のときの端点を $\Omega_\lambda^{(d)}$ と書く。$(\Omega_\lambda^{(d)})^{\otimes k}$ が biseparable であることは、$(\Omega_\lambda^{(\ell(\lambda))})^{\otimes k}$ が biseparable であることと同値である。
+\end{lemma}
+\begin{proof}
+$\ell=\ell(\lambda)$ とする。
+
+\emph{$d$ から $\ell$ へ。} 各粒子を初めの $\ell$ 準位に射影すると、$\Omega_\lambda^{(d)}$ は $\Omega_\lambda^{(\ell)}$ の正の定数倍になる。粒子ごとの射影は biseparable 性を保つ。
+
+\emph{$\ell$ から $d$ へ。} $(\Omega_\lambda^{(\ell)})^{\otimes k}=\sum_jp_j\ket{\psi_j}\!\bra{\psi_j}$ を、積ベクトルへの分解とする。$\lambda$ 成分は $U_\lambda\otimes V_\lambda$（$U_\lambda$ は回転、$V_\lambda$ は入れ替えの表現）で、$V_\lambda$ は準位の数によらない。$\psi_j$ を $d$ 準位の系のベクトルとみて、一個ごとに $U(d)$ で平均すると、$U_\lambda$ の側は最大混合状態になり、$V_\lambda^{\otimes k}$ の側は変わらない。後者を $j$ について足すと、$\ell$ 準位のときと同じく最大混合状態になる。よって全体の和は $(\Omega_\lambda^{(d)})^{\otimes k}$ である。平均は biseparable 性を保つ。
+\end{proof}
+
+\paragraph{$\Omega_{[3,1]}$ は二個では足りない}
+積ベクトルの混合を書き下して示す。
+\begin{proposition}\label{prop:two-copy-31}
+$\Omega_{[3,1]}^{\otimes2}$ は biseparable である。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：使うベクトル。} \Cref{lem:copies-dimension} により $d=2$ でよい。$\ket{1_i}$ を、$i$ 番目だけが $1$ で残りが $0$ のベクトルとする。$\sum_ic_i\ket{1_i}$ は、$\sum_ic_i=0$ なら $[3,1]$ 成分に属する。次の四つを使う。
+\[
+ p=\tfrac{\ket{0100}-\ket{0010}}{\sqrt2},\quad q=\tfrac{\ket{0100}+\ket{0010}-2\ket{0001}}{\sqrt6},\quad
+ e=\ket{A_{01}}\ket{00},\quad f=\ket{00}\ket{A_{01}} .
+\]
+$p,q$ では、粒子 $1$ はいつも $\ket0$ にある。だから $p,q$ だけで作った二個の状態は、$1|234$ で積になる。
+
+\emph{手順 2：何を合わせればよいか。} 一個ごとに回転で平均すると、状態は「最大混合状態 $\otimes$（$V_{[3,1]}\otimes V_{[3,1]}$ の上の状態）」になる。後者は $9$ 次元で、四人の同時の入れ替えでみると、次元 $1,2,3,3$ の成分 $[4],[2,2],[3,1],[2,1,1]$ に一度ずつ分かれる。入れ替えで平均すれば、四つの成分の重みだけが残る。目標の $\Omega_{[3,1]}^{\otimes2}$ は最大混合状態なので、重みは次元の比 $\frac19(1,2,3,3)$ である。
+
+\emph{手順 3：混ぜる。}
+\begin{center}
+\begin{tabular}{llcccccc}
+\toprule
+ベクトル & 積となるカット & 割合 & $[4]$ & $[2,2]$ & $[3,1]$ & $[2,1,1]$\\
+\midrule
+$e\otimes f$ & $12|34$ & $1/6$ & $0$ & $1/2$ & $0$ & $1/2$\\
+$(p\otimes q-q\otimes p)/\sqrt2$ & $1|234$ & $1/4$ & $0$ & $0$ & $0$ & $1$\\
+$(p\otimes p+q\otimes q)/\sqrt2$ & $1|234$ & $1/6$ & $2/3$ & $0$ & $1/3$ & $0$\\
+$(p\otimes p-q\otimes q)/\sqrt2$ & $1|234$ & $5/12$ & $0$ & $1/3$ & $2/3$ & $0$\\
+\midrule
+\multicolumn{3}{l}{割合による平均} & $1/9$ & $2/9$ & $1/3$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+例えば $[4]$ の列は $\frac16\cdot\frac23=\frac19$、$[2,2]$ の列は $\frac16\cdot\frac12+\frac5{12}\cdot\frac13=\frac29$ である。最後の行は目標の重みに等しい。よって $\Omega_{[3,1]}^{\otimes2}$ は、積ベクトルを平均して混ぜたものになる。
+\end{proof}
+
+\paragraph{GME を示す方法}
+GME があることを示すには、biseparable な状態の上では負にならない量で、調べたい状態では負になるもの（witness）を見つける。
+\begin{proposition}\label{prop:two-copy}
+$d=3$ で、$\Omega_{[2,2]}^{\otimes2}$ と $\Omega_{[2,1,1]}^{\otimes2}$ は GME をもつ。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：witness の条件。} 入れ替えで不変なエルミート行列 $W$ が、$M=\{1\}$ と $M=\{1,2\}$ の両方で
+\[
+  W=P_M+Q_M^{T_M},\qquad P_M\succeq0,\ Q_M\succeq0
+\]
+と書けるとする（$T_M$ は $M$ の側の部分転置）。カット $M$ で分離可能な $\sigma$ は PPT なので
+\[
+  \Tr(W\sigma)=\Tr(P_M\sigma)+\Tr(Q_M\sigma^{T_M})\ge0
+\]
+となる。$W$ は入れ替えで不変だから、七つのカットのすべてで、したがって $\mathrm{BISEP}^{(2)}$ の上で非負である。この方法は \cite{JungnitschMoroderGuhne11} による。
+
+\emph{手順 2：値が負になる $W$。} 付属のデータ \path{activation_two_copy_witness.json} の有理数の $W,P_M$ は
+\[
+ \Tr(W_{[2,2]}\,\Omega_{[2,2]}^{\otimes2})=-\tfrac{6873}{2500},\qquad
+ \Tr(W_{[2,1,1]}\,\Omega_{[2,1,1]}^{\otimes2})=-\tfrac{57619}{15000}
+\]
+を満たす。
+
+\emph{手順 3：正値性の確認。} $P_M,Q_M$ は $U(3)\times U(3)$ で不変なので、最高ウェイトベクトルの空間に制限した小さい行列が半正定値であることを確かめればよい。行列は有理数で $16$ 次以下である。有理数の $LDL^{\mathsf T}$ 分解（平方完成を順に行う計算）で、正定値であることを確かめた。
+\end{proof}
+
+\begin{proposition}\label{prop:three-copy-31}
+$\Omega_{[3,1]}^{\otimes3}$ は GME をもつ。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：小さい行列に直す。} \Cref{lem:copies-dimension} により $d=2$ でよい。$V_{[3,1]}$ は三次元で、立方体の四つの頂点 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ を入れ替える行列 $R(\pi)$ で表せる。$E_{ij}=\frac18\sum_\pi R(\pi)_{ij}U_\pi$ とおくと、これは $V_{[3,1]}$ の上の $(i,j)$ 成分だけの行列に当たる。
+
+\emph{手順 2：biseparable と仮定する。} $\Omega_{[3,1]}^{\otimes3}=\sum_M\sigma_M$（$\sigma_M$ はカット $M$ で分離可能）と書けたとする。各 $\sigma_M$ は $[3,1]$ 成分の三つの積の中にある。一個ごとに $U(2)$ で平均すると、$27$ 次（$3^3=27$）の半正定値行列 $X_M$ によって
+\[
+  \sigma_M=\sum_{a,b}(X_M)_{ab}\,E_{a_1b_1}\otimes E_{a_2b_2}\otimes E_{a_3b_3}
+\]
+と書ける。左辺が最大混合状態に当たるので、$\sum_MX_M$ は単位行列の正の定数倍である。
+
+\emph{手順 3：PPT の条件を $X_M$ の一次不等式にする。} $M=\{1\},\{1,2\}$ について、$E_{ij}^{T_M}$ を最高ウェイトベクトルの空間に制限した小さい行列を $T^\alpha_{ij}$ とする（$\alpha$ は三種類で、次数は $2,3,1$）。$\sigma_M^{T_M}\succeq0$ なので、どの半正定値行列 $Q_{\alpha\beta\gamma}$ についても
+\[
+  \Tr(X_M\,\Theta_M(Q)):=\sum_{\alpha,\beta,\gamma}\sum_{a,b}(X_M)_{ab}\,\langle Q_{\alpha\beta\gamma},\,T^\alpha_{a_1b_1}\otimes T^\beta_{a_2b_2}\otimes T^\gamma_{a_3b_3}\rangle\ge0
+\]
+となる。
+
+\emph{手順 4：矛盾を与える行列。} 付属のデータ \path{activation_three_copy_witness.json} は、入れ替えで不変な $27$ 次の整数の対称行列 $\mathsf W$ と、整数の対称行列 $Q$ で
+\[
+  Q_{\alpha\beta\gamma}\succ0,\qquad \mathsf W-\Theta_M(Q)\succ0\ \ (M=\{1\},\{1,2\}),\qquad\Tr\mathsf W<0
+\]
+を満たすものである。正定値性は有理数の $LDL^{\mathsf T}$ 分解で確かめた。すると
+\[
+  \Tr(\mathsf WX_M)=\Tr\bigl((\mathsf W-\Theta_M(Q))X_M\bigr)+\Tr(\Theta_M(Q)X_M)\ge0
+\]
+が二つの $M$ で、入れ替えの対称性により七つのカットのすべてで成り立つ。$M$ について足すと、左辺は $\Tr\mathsf W$ の正の定数倍なので $\Tr\mathsf W\ge0$ となり、$\Tr\mathsf W<0$ に矛盾する。
+\end{proof}
+
+\begin{remark}[数値的な観察]\label{rem:activation-numerics}
+$\Omega_{[3,1]}^{\otimes3}$ から PPT 混合として取り出せる割合の最大値は、半正定値計画で約 $0.798$ である。$\Delta$ から一様に選んだ $250$ 点のうち、活性化可能なものは $185$ 点で、そのうち $95$ 点では二個で GME が検出された。これらは浮動小数の計算で、検出されない点が二個で biseparable だとは結論できない。
+\end{remark}
+
+\begin{remark}[既知の部分]\label{rem:activation-prior}
+\begin{itemize}
+\item 活性化可能性の一般の判定と、必要な個数に一般の上限がないことは \cite{PdV22} にある。後者の証明は、最大混合状態を混ぜた星型ネットワークの状態の分解による。同論文は、与えられた状態に必要な最小の個数を見積もる方法を今後の課題としている。
+\item 三個を要する状態の例は、三量子ビットの等方的 GHZ 状態で \cite{YamasakiEtAl22} が与えた。
+\item 二個の状態を対称性と PPT 混合で調べる方法は \cite{WeinbrennerEtAl24} にあり、$U^{\otimes3}$ 不変な三量子ビットの二つの族も扱う。
+\end{itemize}
+本節が加えるのは、この四粒子の族での領域の記述、\Cref{prop:interior-power} による境界での発散、端点に必要な個数である。調べた範囲では、Young 対角状態の活性化を扱う文献と、\Cref{prop:interior-power} の形の主張は見当たらない。
+\end{remark}

@@ -1,0 +1,82 @@
+\begin{abstract}
+三つの準位をもつ粒子（qutrit）四個に、同じ回転をかけても変わらない状態を調べる。本文（\texttt{main}）で扱った Young 対角状態は、このほかに粒子の入れ替えでも変わらず、どれも biseparable であった。すなわち、粒子を二組に分けた積状態の混合で書けた。四粒子の空間は、入れ替えたときのふるまいによって $[4],[3,1],[2,2],[2,1,1]$ の四つの型に分かれる。状態が各型にもつ割合を Young 重みという。本稿では、入れ替えの対称性を外す。すると、\textbf{七つの二分割のすべてで PPT でありながら、biseparable でない状態}が現れる。
+
+そのような状態 $\mu_*$ を有理数で一つ与え、証明する。証明は、$54$ 次元の部分空間 $V$ を一つ選び、次の二つを示すことからなる。
+\begin{itemize}
+\item[(E1)] $V$ に入る積ベクトルは、$[2,1,1]$ 型の成分をもたない（\Cref{prop:compact-E1}）。
+\item[(E2)] $\mu_*$ は $V$ の中だけにある状態で、$[2,1,1]$ 型の成分をもち、七つの部分転置がすべて正定値である（\Cref{prop:compact-E2}）。
+\end{itemize}
+$\mu_*$ が積状態の混合なら、(E1) により $[2,1,1]$ 型の成分は $0$ になるはずで、(E2) に反する。空間 $V$ は三本の整数ベクトルで決まり、(E1) は手計算で証明する。(E2) の部分転置の正値性は、$81\times81$ 行列を $4\times4$ 以下のブロックに分け、有理数の計算で確かめる。
+
+さらに、$\mu_*$ のまわりに、同じ四つの Young 重みをもち同じ性質をもつ状態の三次元の族をとる（\Cref{thm:sigma-fixed-young-family}）。最後に、同じ重みをもつ $19$ 次元の空間の中に、完全分離可能な状態だけからなる球と、全二分割で PPT かつ biseparable でない状態だけからなる球を与える（\Cref{thm:sigma-balls}）。四つの重みの測定では、この二つを区別できない。三つの qutrit でも同じ現象が起こり、重みを固定した一つの線分では、biseparable から GME に変わる点が $p=\frac56$ と決まる（\Cref{prop:three-qutrits}）。
+\end{abstract}
+
+\section{はじめに}\label{sec:ext-intro}
+
+\subsection{何が問題か}
+四粒子の状態の絡み合い方を、次の三つの言葉で表す。
+\begin{itemize}
+\item \textbf{二分割で PPT}：四粒子を二組に分け、片方の組の行番号と列番号を取り替えた行列（部分転置）の固有値が、どれも負でない。
+\item \textbf{biseparable}：二組に分けた積状態を混ぜて作れる。分け方は混合の項ごとに違ってよい。
+\item \textbf{GME}（genuinely multipartite entangled）：biseparable でない。どう分けた積状態を混ぜても作れないので、四粒子すべてが関わる絡み合いがある。
+\end{itemize}
+ある二分割で分離可能なら、その二分割で PPT である。では、七つの二分割のすべてで PPT なら biseparable だろうか。一般には違うことが知られている（\Cref{subsec:ext-prior}）。本稿は、同じ回転を四粒子にかけても変わらない状態の族の中に、反例を具体的に与える。
+
+\subsection{Werner 状態から見た位置}\label{subsec:ext-werner}
+出発点は二粒子の Werner 状態である。二つの qutrit に同じ回転をかけても変わらない状態は、対称な状態と反対称な状態の混合
+\[ \rho(p)=(1-p)\,\frac{I+U_{(1\,2)}}{12}+p\,\frac{I-U_{(1\,2)}}6\qquad(U_{(1\,2)}\text{ は二粒子の入れ替え}) \]
+に限られ、部分転置は isotropic 状態の形になる。この族では「PPT」と「分離可能」が一致し、答えは $p\le\frac12$ である（本文の「二粒子での練習」の節）。
+
+粒子を増やすと、「同じ回転で変わらない」だけでは状態が決まらなくなる。同じ型の状態が何通りも現れるからである。
+次の表の右の二列は、状態を決める実数の個数である。
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+粒子数 & 現れる型 & 各型の個数 & 回転だけで不変 & 入れ替えでも不変\\
+\midrule
+$2$ & $[2],[1,1]$ & $1,1$ & $1$（Werner 状態） & $1$（同じ）\\
+$3$ & $[3],[2,1],[1,1,1]$ & $1,2,1$ & $1^2+2^2+1^2-1=5$ & $2$\\
+$4$ & $[4],[3,1],[2,2],[2,1,1]$ & $1,3,2,3$ & $1^2+3^2+2^2+3^2-1=22$ & $3$（Young 対角状態）\\
+\bottomrule
+\end{tabular}
+\end{center}
+二粒子では二つの族が同じものなので、Werner 状態の理論には「入れ替えの対称性を外す」という段階がない。四粒子では、本文が調べた $3$ 次元の族と、本稿が調べる $22$ 次元の族が分かれる。本文の族はすべて biseparable で、本稿の族には全二分割 PPT の GME 状態が入る。
+
+\subsection{証明の筋道}\label{subsec:ext-strategy}
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,inner sep=5pt}]
+\node[box] (a) at (0,0) {$\mu_*$ が biseparable\\だと仮定する};
+\node[box] (b) at (5.2,0) {混ぜる積ベクトル $v_j$ は\\どれも $V$ に入る\\{\footnotesize（\Cref{lem:compact-range}）}};
+\node[box] (c) at (10.6,0) {どの $v_j$ も\\$[2,1,1]$ 成分が $0$\\{\footnotesize（(E1)、\Cref{sec:compact-e1}）}};
+\node[box] (d) at (10.6,-2.2) {$\mu_*$ の $[2,1,1]$ の重みは $0$};
+\node[box] (e) at (4.6,-2.2) {計算すると $\frac{1435191}{5712582400}>0$\\{\footnotesize（(E2)、\Cref{sec:compact-e2}）}};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\draw[<->,thick] (d)--node[above]{矛盾}(e);
+\end{tikzpicture}
+\end{center}
+\begin{analogy}
+ある工場（空間 $V$）では、積ベクトルという部品には決して青色（$[2,1,1]$ 成分）がつかない。そこから出てきた製品 $\mu_*$ に、わずかだが青色が見つかった。よって $\mu_*$ は積の部品だけを混ぜて作ったものではない。
+\end{analogy}
+
+どこを手で証明し、どこを計算機で確かめるかを先に書いておく。
+\begin{center}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xl}
+\toprule
+段階 & 方法 & 場所\\
+\midrule
+混合の項は $V$ に入る & 手の証明（三行） & \Cref{sec:compact-range}\\
+$V$ の定義と次元 $54$ & 手の証明 & \Cref{sec:ext-V}\\
+(E1) & 手の証明。行列の階数による別の確認が付録にある & \Cref{sec:compact-e1}\\
+$\mu_*\succeq0$ と $w_{211}$ の値 & 五つの有理数の計算。プログラムで照合 & \Cref{subsec:ext-mu-blocks}\\
+七つの部分転置が正定値 & $4\times4$ 以下の有理数行列の符号。プログラムで照合 & \Cref{subsec:ext-pt-blocks}\\
+三次元の族 & 手の証明 & \Cref{sec:ext-family}\\
+$19$ 次元の球の半径 & 評価は手の証明、係数の上界はプログラム & \Cref{sec:sigma-balls}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+計算はすべて有理数と整数で行い、小数の近似値を証明に使わない。Lean による形式化は本稿の内容を含まない。
+
+\subsection{先行研究との関係}\label{subsec:ext-prior}
+すべての二分割で PPT かつ GME である状態の存在は既知である。Piani--Mora \cite{ExtPianiMora07} は純粋状態の組からそのような状態を作る方法を与えた。Denker--Imai--G\"uhne \cite{ExtDenkerImaiGuhne25} は、三粒子の $U^{\otimes3}$ 不変な状態で $d\ge3$ の例を射影子の差の形の witness で検出し、この族での GME の判定を一つの半正定値計画に帰着した。四粒子の $U^{\otimes4}$ 不変な状態では、Huber--Klep--Magron--Vol\v{c}i\v{c} \cite{ExtHuberKlepMagronVolcic22} が、全二分割で PPT だが完全分離可能でない四量子ビットの例を与えた。この例が示すのは完全分離可能でないことであり、GME とは別の主張である。
+
+したがって、GME かつ全二分割 PPT の状態があること自体は本稿の主張ではない。本稿が加えるのは、四つの qutrit の $U^{\otimes4}$ 不変な族での、有理数による例とその証明、四つの Young 重みを固定した三次元の族、同じ重みをもつ完全分離可能な球との対比である。調べた範囲では、この三つを述べた文献は見当たらない。

@@ -1,13 +1,29 @@
-\section{Werner/isotropic 基底ケースの詳細}\label{app:n2-details}
-$d=3$ では
+\section{Werner 状態と isotropic 状態：一般の \texorpdfstring{$d$}{d}}\label{app:n2-details}
+\Cref{subsec:n2-degeneration} の計算を、準位の数が $d$ の二粒子で書く。$\Tr I=d^2$, $\Tr F=d$ なので、対称な部分と反対称な部分の次元は $\frac{d(d+1)}2$, $\frac{d(d-1)}2$ である。
 \[
- \rho_W(p)=\frac{1+p}{12}I+\frac{1-3p}{12}F,
- \qquad \rho_W(p)^{T_1}=\rho_{\mathrm{iso}}\!\left(\frac{1-2p}{3}\right).
+  \rho(p)=\frac{2(1-p)}{d(d+1)}\cdot\frac{I+F}2+\frac{2p}{d(d-1)}\cdot\frac{I-F}2 .
 \]
-\begin{center}\begin{tabular}{lll}\toprule
- & Werner & isotropic \\\midrule
-不変群 & $U\otimes U$ & $U\otimes\bar U$\\
-固有値 & $\frac{1+p}{12}$（8重）, $\frac{1-2p}{3}$（1重） & $\frac{1+3F}{12}$（6重）, $\frac{1-3F}{6}$（3重）\\
-PPT/分離境界 & $p\le\frac12$ & $F\le\frac13$\\\bottomrule
-\end{tabular}\end{center}
-ここでは二分割が一つしかなく、Werner/isotropic 族では PPT と分離可能性が一致する。
+$F^{T_1}=\ket s\!\bra s$, $\ket s=\sum_{a=0}^{d-1}\ket{aa}$, $\langle s|s\rangle=d$ から、部分転置の固有値は
+\[
+  \underbrace{\frac{1-p}{d(d+1)}+\frac p{d(d-1)}}_{\text{重複度 }d^2-1},\qquad
+  \underbrace{\frac{1-2p}d}_{\text{重複度 }1}
+\]
+である。二つ目は $\bra s\rho(p)^{T_1}\ket s/d=\Tr(F\rho(p))/d$ から読める。前者は正なので、PPT の条件は $d$ によらず $p\le\frac12$ である。
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Werner 状態 $\rho(p)$ & isotropic 状態 $\rho_{\mathrm{iso}}(r)=rP_++\frac{1-r}{d^2-1}(I-P_+)$\\
+\midrule
+変わらない操作 & $U\otimes U$ & $\overline U\otimes U$\\
+互いの関係 & $r=\frac{1-2p}d$ & $p=\frac{1-dr}2$\\
+部分転置の固有値 & 上の二つ & $\frac{1+dr}{d(d+1)}$, $\ \frac{1-dr}{d(d-1)}$\\
+その重複度 & $d^2-1$, $\ 1$ & $\frac{d(d+1)}2$, $\ \frac{d(d-1)}2$\\
+PPT $\iff$ 分離可能 & $p\le\frac12$ & $r\le\frac1d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$d=3$ では Werner 側が $\frac{1+p}{12}$（$8$ 重）と $\frac{1-2p}3$（$1$ 重）、isotropic 側が $\frac{1+3r}{12}$（$6$ 重）と $\frac{1-3r}6$（$3$ 重）になり、本文の値と一致する。
+
+$P_+$ と $I$ の混合 $\alpha P_++(1-\alpha)\frac I{d^2}$ で書く文献もある。$r=\alpha+\frac{1-\alpha}{d^2}$ なので、$r\le\frac1d$ は $\alpha\le\frac1{d+1}$ と同じ条件である。
+
+$n=2$ には二分割が $1|2$ の一つしかない。このため biseparable と完全分離可能は、どの状態でも同じ意味になる。Werner 状態と isotropic 状態では、さらに PPT とも一致する。四粒子で三つが分かれることは、本文の三つの答えが示す。

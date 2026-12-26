@@ -1,0 +1,177 @@
+\section{(E1) の証明：\texorpdfstring{$V$}{V} の積ベクトルは \texorpdfstring{$[2,1,1]$}{[2,1,1]} 成分をもたない}\label{sec:compact-e1}
+\begin{proposition}[積ベクトル条件 (E1)]\label{prop:compact-E1}
+$v\in V$ が、七つの二分割のどれかで積ベクトルなら、$P_{[2,1,1]}v=0$ である。
+\end{proposition}
+\begin{roadmap}
+$F_a(v)=f_an$ と書き、$n\ne0$ と仮定して矛盾を導く。$1|3$ の二分割では、$v$ を回転させて一粒子を $\ket0$ にそろえると、問題は三つの数の計算になり、「平面上の四点のうち、どの三点も一直線上にない」ことに帰着する。$2|2$ の二分割では、$v$ を二つの $3\times3$ 行列 $A,B$ とみなし、$F$ と $D$ を $A,B$ で書いて、二通りの計算結果が食い違うことを示す。
+\end{roadmap}
+
+\subsection{\texorpdfstring{$1|3$}{1|3} の二分割}\label{subsec:ext-e1-13}
+\begin{proposition}\label{prop:ext-one-three}
+$v\in V$ が $a|pqr$ で積ベクトルなら $n=0$ である。
+\end{proposition}
+\begin{proof}
+$(a,p,q,r)$ が偶置換になるように名前をつける。$v=\psi\otimes\varphi$（$\psi$ は粒子 $a$、$\varphi$ は粒子 $p,q,r$）とし、$n\ne0$ と仮定する。
+
+\emph{手順 1：$\psi$ を $\ket0$ にそろえる。} 定義から $F_a(v)=t\,\psi$ である。ここで $t=\sum\varepsilon_{jkl}\varphi_{jkl}$ は数である。$F_a(v)=f_an$ で $f_a\ne0$ だから、$n\neq0$ なら $t\ne0$ で、$n$ は $\psi$ に比例する。$V$ も積の形も回転で変わらないので、$\psi=\ket0$ としてよい。このとき $n$ は $\ket0$ に比例する。$n=\nu\ket0$, $\nu\ne0$ とおく。
+
+\emph{手順 2：必要な部分だけを残す。} $F_a(v)$ の第 $0$ 成分には、$0$ を二個、$1$ と $2$ を一個ずつ含む語だけが現れ、文字 $1$ と $2$ を取り替えると符号が変わる。そこで、$v$ からこの種類の語を取り出し、文字 $1,2$ の取り替えについて反対称な部分をとったものを $v'$ とする。どちらの操作も、対角な回転と、$\ket1,\ket2$ を取り替える回転から作れるので、$V$ のベクトルを $V$ のベクトルに移す。$\psi=\ket0$ はこの操作で変わらないので、$v'$ も粒子 $a$ が $\ket0$ の積ベクトルであり、$F_b(v')$ の第 $0$ 成分は $F_b(v)$ のそれに等しく $f_b\nu$ である。
+
+\emph{手順 3：$v'$ を三つの数で書く。} $v'$ では粒子 $a$ が $0$ で、残りの三粒子に $0,1,2$ が一つずつ並び、$1$ と $2$ について反対称である。どの粒子が $0$ かで三通りある：
+\[
+\begin{array}{c|cccc}
+ & a&p&q&r\\\hline
+ y_p&0&0&1&2\\
+ y_q&0&2&0&1\\
+ y_r&0&1&2&0
+\end{array}
+\qquad\text{（それぞれ、$1$ と $2$ を取り替えたものを引く）}
+\]
+$v'=\alpha y_p+\beta y_q+\gamma y_r$ とおく。$F$ の第 $0$ 成分を定義から計算すると、$y_p$ では粒子 $a$ に $2$、粒子 $p$ に $-2$ が立ち、残りは $0$ である。$y_q,y_r$ も同じである。よって $(a,p,q,r)$ の順に
+\[
+  (F^{(0)}_a,F^{(0)}_p,F^{(0)}_q,F^{(0)}_r)=2\,(\alpha+\beta+\gamma,\,-\alpha,\,-\beta,\,-\gamma)=\nu\,(f_a,f_p,f_q,f_r),
+\]
+すなわち $\alpha=-\frac\nu2f_p$, $\beta=-\frac\nu2f_q$, $\gamma=-\frac\nu2f_r$ である。
+
+\emph{手順 4：条件 (c) を使う。} 語の中の文字 $2$ を $0$ に書き換え、$2$ を含まない語は $0$ にする操作を $L$ とする。$L$ は、$\ket0$ と $\ket2$ を混ぜる回転を角度で微分したものの一次結合なので、$V$ のベクトルを $V$ のベクトルに移す。$L$ を施すと $0$ が三つ、$1$ が一つの語になる。$y_p$ は、粒子 $q$ に $1$ がある語から粒子 $r$ に $1$ がある語を引いたものになる。足し合わせると、$x(Lv')$ の成分は $(a,p,q,r)$ の順に
+\[
+  (0,\ \gamma-\beta,\ \alpha-\gamma,\ \beta-\alpha)=\frac\nu2\,(0,\ f_q-f_r,\ f_r-f_p,\ f_p-f_q)
+\]
+である。$Lv'\in V$ だから、条件 (c)（$U=I$）により
+\begin{equation}\label{eq:ext-collinear}
+  \frac\nu2\bigl[\ell_p(f_q-f_r)+\ell_q(f_r-f_p)+\ell_r(f_p-f_q)\bigr]=0 .
+\end{equation}
+
+\emph{手順 5：括弧の中は $0$ でない。} 数を入れる。
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+二分割 & $(p,q,r)$ & 括弧の値\\
+\midrule
+$1|234$ & $(2,3,4)$ & $-18\cdot(-12)+21\cdot19-32\cdot(-7)=839$\\
+$2|134$ & $(1,4,3)$ & $29\cdot12-32\cdot(-23)+21\cdot11=1315$\\
+$3|124$ & $(1,2,4)$ & $29\cdot(-19)-18\cdot(-11)-32\cdot30=-1313$\\
+$4|123$ & $(1,3,2)$ & $29\cdot7+21\cdot(-30)-18\cdot23=-841$\\
+\bottomrule
+\end{tabular}
+\end{center}
+したがって $\nu=0$ となり、$\nu\ne0$ に反する。
+\end{proof}
+
+\paragraph{図で見る}
+\eqref{eq:ext-collinear} の括弧は、平面上の三点 $(\ell_p,f_p),(\ell_q,f_q),(\ell_r,f_r)$ が作る三角形の面積の $2$ 倍（符号つき）である。(E1) の $1|3$ の部分は、\textbf{四点 $(\ell_a,f_a)$ のうち、どの三点も一直線上にない}ことと、$f_a\neq0$ とから従う。
+\begin{center}
+\begin{tikzpicture}[x=0.075cm,y=0.075cm,font=\small]
+\draw[->,gray] (-40,0)--(38,0) node[right]{$\ell$};
+\draw[->,gray] (0,-20)--(0,22) node[above]{$f$};
+\coordinate (A) at (29,16);\coordinate (B) at (-18,-14);\coordinate (C) at (21,-7);\coordinate (D) at (-32,5);
+\foreach \p/\q in {A/B,A/C,A/D,B/C,B/D,C/D} \draw[blue!45] (\p)--(\q);
+\foreach \p in {A,B,C,D} \fill (\p) circle[radius=1.6pt];
+\node[right] at (A) {粒子 $1$：$(29,16)$};
+\node[below left] at (B) {粒子 $2$：$(-18,-14)$};
+\node[right] at (C) {粒子 $3$：$(21,-7)$};
+\node[left] at (D) {粒子 $4$：$(-32,5)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{\texorpdfstring{$2|2$}{2|2} の二分割}\label{subsec:ext-e1-22}
+$(a,b,c,d)$ を偶置換とし、$v$ が $ab|cd$ で積だとする。粒子 $a,b$ の部分の係数を $3\times3$ 行列 $A$、粒子 $c,d$ の部分の係数を $3\times3$ 行列 $B$ に並べると、$v[x_a,x_b,x_c,x_d]=A_{x_ax_b}B_{x_cx_d}$ となる。
+
+行列を対称な部分と反対称な部分に分ける：
+\[
+  S=\tfrac12(A+A^{\mathsf T}),\quad S'=\tfrac12(B+B^{\mathsf T}),\qquad
+  k_i=\sum_{j,l}\varepsilon_{ijl}A_{jl},\quad k'_i=\sum_{j,l}\varepsilon_{ijl}B_{jl} .
+\]
+$k,k'\in\mathbb C^3$ は反対称な部分を表すベクトルで、$(A-A^{\mathsf T})z=z\times k$ が成り立つ。以下、$x\cdot y=\sum_ix_iy_i$（複素共役はとらない）、$\times$ は外積とする。
+
+\begin{lemma}[$A,B$ による表示]\label{lem:ext-AB}
+\begin{align*}
+ &F_a=Ak',\quad F_b=-A^{\mathsf T}k',\quad F_c=Bk,\quad F_d=-B^{\mathsf T}k,\\
+ &D_{ab|cd}=H,\qquad D_{ac|bd}=C+\tfrac12H,\qquad D_{ad|bc}=C-\tfrac12H .
+\end{align*}
+ここで $H=\frac12(kk'^{\mathsf T}+k'k^{\mathsf T})$ であり、$C$ は
+\begin{equation}\label{eq:ext-C}
+\begin{aligned}
+ (z_1\times z_2)\cdot C(z_3\times z_4)={}&(z_1\cdot Sz_3)(z_2\cdot S'z_4)-(z_1\cdot Sz_4)(z_2\cdot S'z_3)\\
+ &-(z_2\cdot Sz_3)(z_1\cdot S'z_4)+(z_2\cdot Sz_4)(z_1\cdot S'z_3)
+\end{aligned}
+\end{equation}
+で決まる対称行列である。
+\end{lemma}
+\begin{proof}
+$F_a$ は、粒子 $a$ を残して $b,c,d$ を $\varepsilon$ と比べたものだから $\sum_{j,k,l}\varepsilon_{jkl}A_{ij}B_{kl}=\sum_jA_{ij}k'_j$ である。$F_b$ では並び $(b,a,c,d)$ が奇置換なので符号が付き、$A$ の行と列が入れ替わる。$F_c,F_d$ も同じである。$D_{ab|cd}$ は $A,B$ をそれぞれ $\varepsilon$ と比べたものなので $k,k'$ の対称化した積になる。$D_{ac|bd}$ と $D_{ad|bc}$ では $\varepsilon$ が $A$ と $B$ にまたがる。$A,B$ を対称な部分と反対称な部分に分けて展開すると、対称どうしの項は $C_{su}=\sum\varepsilon_{sik}\varepsilon_{ujl}S_{ij}S'_{kl}$、反対称どうしの項は $\pm\frac12H$ になり、混ざった項は対称化で消える。\eqref{eq:ext-C} は、この $C$ に $(z_1\times z_2)_s$, $(z_3\times z_4)_u$ をかけ、公式 $\sum_s(z_1\times z_2)_s\,\varepsilon_{sik}=(z_1)_i(z_2)_k-(z_1)_k(z_2)_i$ を使えば得られる。
+\end{proof}
+
+\begin{proposition}\label{prop:ext-two-two}
+$v\in V$ が $ab|cd$ で積ベクトルなら $n=0$ である。
+\end{proposition}
+\begin{proof}
+$n\ne0$ と仮定する。ベクトルの成分は複素数だが、この証明の $\cdot$ は複素共役をとらない積なので、$u\cdot(u\times z)=0$ と $m\cdot(u\times z)=\det(m,u,z)$ は実数のときと同じように成り立つ。
+
+\emph{手順 1：$k,k'$ は $n$ に直交する。} $F_a+F_b=(A-A^{\mathsf T})k'=k'\times k$ である。一方、左辺は $(f_a+f_b)n$ なので
+\[
+  k'\times k=h\,n,\qquad h=f_a+f_b\ne0 .
+\]
+外積はもとの二本に直交するから $n\cdot k=n\cdot k'=0$ である。
+
+\emph{手順 2：$S,S'$ の一部が決まる。} $F_a-F_b=(A+A^{\mathsf T})k'=2Sk'$ と、同じ計算の $F_c-F_d=2S'k$ から
+\[
+  Sk'=\tfrac12(f_a-f_b)\,n,\qquad S'k=\tfrac12(f_c-f_d)\,n .
+\]
+手順 1 と合わせると $k\cdot Sk'=k'\cdot Sk'=0$, $k\cdot S'k=k'\cdot S'k=0$ である。
+
+\emph{手順 3：条件 (b) を $C$ と $H$ の関係に直す。} (b) により $D_{ab|cd},D_{ac|bd},D_{ad|bc}$ は同じ行列 $M$ の $\delta_1,\delta_2,\delta_3$ 倍である。\Cref{lem:ext-AB} から $H=\delta_1M$, $2C=(\delta_2+\delta_3)M$ なので
+\[
+  2C=\varrho H,\qquad \varrho=\frac{\delta_2+\delta_3}{\delta_1} .
+\]
+
+\emph{手順 4：この等式に二組のベクトルを入れる。} $n\ne0$ なので、$m\cdot n=1$ となる $m$ がある（$n$ の $0$ でない成分 $n_i$ を選び、$m=\ket i/n_i$ とすればよい）。$x=k'\times m$, $y=k\times m$ とおく。$x\cdot k'=y\cdot k=0$, $x\cdot k=-m\cdot(k'\times k)=-h$, $y\cdot k'=m\cdot(k'\times k)=h$ である。
+
+$x$ と $x$ を入れると、$x\cdot Hx=(x\cdot k)(x\cdot k')=0$ である。\eqref{eq:ext-C} で $z_1=z_3=k'$, $z_2=z_4=m$ とし、手順 2 を使うと
+\begin{equation}\label{eq:ext-xx}
+  0=x\cdot Cx=-(f_a-f_b)\,(m\cdot S'k')+(m\cdot Sm)(k'\cdot S'k') .
+\end{equation}
+$x$ と $y$ を入れると、$x\cdot Hy=\frac12(x\cdot k)(k'\cdot y)=-\frac{h^2}2$ である。\eqref{eq:ext-C} で $z_1=k'$, $z_2=m$, $z_3=k$, $z_4=m$ とすると、四つの項は順に
+\begin{align*}
+ (k'\cdot Sk)(m\cdot S'm)&=0, & -(k'\cdot Sm)(m\cdot S'k)&=-\tfrac12(f_a-f_b)\cdot\tfrac12(f_c-f_d),\\
+ -(m\cdot Sk)(k'\cdot S'm)&=-(m\cdot Sk)(m\cdot S'k'), & (m\cdot Sm)(k'\cdot S'k)&=0
+\end{align*}
+である（手順 2 と、$S,S'$ が対称であることを使った）。よって
+\[
+  x\cdot Cy=-\tfrac14(f_a-f_b)(f_c-f_d)-(m\cdot Sk)(m\cdot S'k')
+\]
+となる。$2x\cdot Cy=\varrho\,x\cdot Hy$ から
+\begin{equation}\label{eq:ext-kappa}
+  (m\cdot Sk)\,(m\cdot S'k')=\kappa,\qquad \kappa=\tfrac14\bigl[\varrho h^2-(f_a-f_b)(f_c-f_d)\bigr] .
+\end{equation}
+
+\emph{手順 5：$\kappa\ne0$ である。} 数を入れる。
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+二分割 $ab|cd$ & $(f_a,f_b,f_c,f_d)$ & $(\delta_1,\delta_2,\delta_3)$ & $h$ & $\varrho h^2$ & $(f_a-f_b)(f_c-f_d)$ & $4\kappa$\\
+\midrule
+$12|34$ & $(16,-14,-7,5)$ & $(2,-5,-7)$ & $2$ & $-24$ & $-360$ & $336$\\
+$13|42$ & $(16,-7,5,-14)$ & $(5,7,2)$ & $9$ & $\frac{729}5$ & $437$ & $-\frac{1456}5$\\
+$14|23$ & $(16,5,-14,-7)$ & $(-7,-2,5)$ & $21$ & $-189$ & $-77$ & $-112$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\delta$ の並べ替えでは、$D_{13|42}=-D_{13|24}$ のように、組の中の順序による符号に注意する。
+
+\emph{手順 6：矛盾。} $m$ を $m+\alpha k+\beta k'$ に替えても $m\cdot n=1$ は保たれるので、\eqref{eq:ext-kappa} はすべての複素数 $\alpha,\beta$ で成り立つ。手順 2 の $k'\cdot Sk=0$ と $k\cdot S'k'=0$ により、二つの因子は
+\[ m\cdot Sk+\alpha\,(k\cdot Sk),\qquad m\cdot S'k'+\beta\,(k'\cdot S'k') \]
+になる。前者は $\alpha$ だけ、後者は $\beta$ だけの一次式である。積が $0$ でない定数なので、どちらの因子も $0$ にならない。複素数の範囲で決して $0$ にならない一次式は定数だけだから、後者の $\beta$ の係数を見て $k'\cdot S'k'=0$ となる。これを \eqref{eq:ext-xx} に入れると $(f_a-f_b)(m\cdot S'k')=0$ である。$f_a-f_b$ は表の順に $30,23,11$ で $0$ でないから $m\cdot S'k'=0$ となる。すると \eqref{eq:ext-kappa} の左辺は $0$ で、$\kappa\ne0$ に反する。
+\end{proof}
+
+\begin{proof}[\Cref{prop:compact-E1} の証明]
+七つの二分割は\Cref{prop:ext-one-three} の四つと\Cref{prop:ext-two-two} の三つである。どの場合も $n=0$, すなわち $F_1(v)=\dots=F_4(v)=0$ なので、\Cref{lem:ext-readings} の 1 により $P_{[2,1,1]}v=0$ である。
+\end{proof}
+
+\paragraph{使った数のまとめ}
+証明で使った $V$ の数値は、「$0$ でない」という次の条件だけである。
+\begin{itemize}
+\item $1|3$：$f_a\ne0$ と、四つの三角形の面積の $2$ 倍（符号つき）$839,1315,-1313,-841$。
+\item $2|2$：$\delta_1\ne0$ と、$f_a+f_b$ の $2,9,21$、$f_a-f_b$ の $30,23,11$、$4\kappa$ の $336,-\frac{1456}5,-112$。
+\end{itemize}
+したがって、$\sum_af_a=0$, $\delta_{12|34}=\delta_{13|24}-\delta_{14|23}$, $\sum_a\ell_a=0$ を保って $f,\delta,\ell$ をわずかに動かしても、(E1) は保たれる。\Cref{subsec:detail-E1} には、同じ主張を行列の階数の計算で確かめる別の方法を記す。二つの方法は互いに独立である。

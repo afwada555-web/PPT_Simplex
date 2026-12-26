@@ -133,7 +133,10 @@ $p'_1=\frac{Q(1)}{20}=\frac{3w_4}5-\frac{w_{31}}{15}$、$p'_2=0$、$p'_3=\frac{Q
 \end{proof}
 
 \begin{proof}[\Cref{thm:main-PPT} の証明]
-表の一次式に $w_{211}=1-w_4-w_{31}-w_{22}$ を代入すると、\eqref{eq:PPT-1234-gen} と \eqref{eq:PPT-1-234-gen} の $f_i$, $g_j$ になる。表の分母は正なので、$\rho(w)^{T_{12}}\succeq0$ は $f_1,\dots,f_7\ge0$ と、$\rho(w)^{T_1}\succeq0$ は $g_1,\dots,g_6\ge0$ と同値である。残る五つの二分割は\Cref{cor:bipartition-reduction} により、この二つのどちらかと同じ条件を与える。
+表の一次式に $w_{211}=1-w_4-w_{31}-w_{22}$ を代入すると、次の $f_i$, $g_j$ になる（Lean ではこの形を使う）。
+\input{sections/generated/ppt_inequality_definitions_1234}
+\input{sections/generated/ppt_inequality_definitions_1_234}
+表の分母は正なので、$\rho(w)^{T_{12}}\succeq0$ は $f_1,\dots,f_7\ge0$ と、$\rho(w)^{T_1}\succeq0$ は $g_1,\dots,g_6\ge0$ と同値である。残る五つの二分割は\Cref{cor:bipartition-reduction} により、この二つのどちらかと同じ条件を与える。
 \end{proof}
 
 \begin{remark}[交差カット $13|24$]\label{rem:cross-cut}

@@ -1,0 +1,63 @@
+\section{道具：混ぜた積ベクトルは像の中にある}\label{sec:compact-range}
+\begin{roadmap}
+状態を純粋状態の混合で書くと、混ぜたベクトルはどれも、その状態の像に入る。そこで、像の中にある積ベクトルを調べれば、混合で作れるものに制約がつく。初めに二つの量子ビットで試し、次に回転で平均した状態に使える形にする。
+\end{roadmap}
+
+\begin{worked}[ウォームアップ：二つの量子ビット]
+$V_0$ を $\ket{00}$ と $\ket{01}+\ket{10}$ で張られる空間とする。$V_0$ のベクトル $\alpha\ket{00}+\beta(\ket{01}+\ket{10})$ の係数を行列に並べると
+\[
+  \begin{pmatrix}\alpha&\beta\\\beta&0\end{pmatrix}.
+\]
+積ベクトルになるのは、この行列の行列式 $-\beta^2$ が $0$ のとき、すなわち $\beta=0$ のときに限る。よって\textbf{$V_0$ に入る積ベクトルは $\ket{00}$ の定数倍だけ}である。
+
+次に、像が $V_0$ に入る状態 $\mu$ をとる。$\mu$ が分離可能なら、混ぜた積ベクトルはどれも $V_0$ に入り（下の\Cref{lem:compact-range} と同じ理由）、$\mu=\ket{00}\!\bra{00}$ しかない。したがって、像が $V_0$ に入り $\ket{01}+\ket{10}$ の成分をもつ状態は、その成分がどれほど小さくても分離可能でない。
+
+四つの qutrit では、$V_0$ の役を $54$ 次元の空間 $V$ が、$\ket{01}+\ket{10}$ の役を $[2,1,1]$ 型の成分がつとめる。
+\end{worked}
+
+\subsection{回転で平均する}
+行列 $A$ を、あらゆる回転 $U$ について平均した行列を
+\[
+ \tau(A)=\int_{U(3)}U^{\otimes4}A\,(U^\dagger)^{\otimes4}\,dU
+\]
+と書く（twirl）。次の三つの性質を使う。
+\begin{enumerate}
+\item $A$ が同じ回転で変わらなければ $\tau(A)=A$ である。
+\item $\Tr(B\,\tau(A))=\Tr(\tau(B)\,A)$ である。平均を相手に移せるのは、$U$ と $U^\dagger$ が同じ割合で現れるからである。
+\item $A$ が biseparable な状態なら $\tau(A)$ も biseparable である。$U^{\otimes4}$ は積ベクトルを、同じ二分割の積ベクトルに移す。平均は積分だが、biseparable な状態の全体は有限次元の空間の中の有界で閉じた凸集合なので、その中の状態の平均もこの集合に入る。
+\end{enumerate}
+
+\begin{lemma}[不変な biseparable 状態の形]\label{lem:compact-hull}
+同じ回転で変わらない biseparable 状態の全体 $\mathrm{BISEP}_\sigma$ は、長さ $1$ の積ベクトル $v$（二分割は何でもよい）から作った $A_v=\tau(vv^\dagger)$ の凸結合の全体に等しい。
+\end{lemma}
+\begin{proof}
+$\mu$ が biseparable なら $\mu=\sum_jt_jv_jv_j^\dagger$（$v_j$ は積ベクトル）と書ける。$\mu$ が不変なら、両辺を平均して $\mu=\tau(\mu)=\sum_jt_jA_{v_j}$ となる。逆に $A_v$ は性質 3 により biseparable である。
+\end{proof}
+
+\begin{lemma}[混ぜたベクトルは像に入る]\label{lem:compact-range}
+不変な状態が $\mu=\sum_jt_jA_{v_j}$（$t_j>0$）と書けるなら、どの $v_j$ も $\operatorname{ran}\mu$ に入る。
+\end{lemma}
+\begin{proof}
+$Q$ を $\ker\mu$ への直交射影とする。$\mu$ が不変なので $Q$ も不変で、$\tau(Q)=Q$ である。$Q\mu=0$ だから
+\[
+ 0=\Tr(Q\mu)=\sum_jt_j\Tr(Q\,\tau(v_jv_j^\dagger))=\sum_jt_j\Tr(\tau(Q)\,v_jv_j^\dagger)=\sum_jt_j\|Qv_j\|^2 .
+\]
+右辺は非負の数の和なので、すべての項が $0$ である。$Qv_j=0$ は $v_j\in(\ker\mu)^\perp=\operatorname{ran}\mu$ を意味する。
+\end{proof}
+
+\begin{corollary}[{$[2,1,1]$ 成分による判定}]\label{cor:compact-obstruction}
+$V\subset\mathcal H$ を、同じ回転で変わらない部分空間とし、
+\[
+ v\in V\ \text{が積ベクトル}\ \Longrightarrow\ P_{[2,1,1]}v=0
+ \tag{E1}\label{eq:compact-E1}
+\]
+が成り立つとする。$\operatorname{ran}\mu\subseteq V$ かつ $w_{211}(\mu)>0$ なら、$\mu$ は biseparable でない。
+\end{corollary}
+\begin{proof}
+biseparable なら $\mu=\sum_jt_jA_{v_j}$ と書け、\Cref{lem:compact-range} により $v_j\in V$ である。$P_{[2,1,1]}$ は不変なので
+\[
+ w_{211}(\mu)=\sum_jt_j\Tr(P_{[2,1,1]}A_{v_j})=\sum_jt_j\|P_{[2,1,1]}v_j\|^2=0
+\]
+となり、仮定に反する。
+\end{proof}
+残る仕事は二つである。(E1) を満たす $V$ を見つけること（\Cref{sec:ext-V,sec:compact-e1}）と、$V$ の中に、全二分割で PPT かつ $w_{211}>0$ の状態を作ること（\Cref{sec:compact-e2}）である。

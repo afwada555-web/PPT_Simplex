@@ -1,0 +1,171 @@
+\section{答え (1)：どの状態も biseparable である}\label{sec:ppt-biseparable}
+\begin{roadmap}
+\begin{enumerate}
+\item 積状態を、入れ替えと回転で平均しても、biseparable であることと Young 重みは変わらない。平均した結果は Young 対角状態になる。
+\item だから、重みが一つの成分に集中した積ベクトルがあれば、平均すると端点 $\Omega_\lambda$ になる。\Cref{lem:product-weights} が三つの端点についてそのベクトルを与える。残る $\Omega_{[2,1,1]}$ は別に作る。
+\item 四つの端点が biseparable なら、混ぜた $\rho(w)$ もそうである。
+\end{enumerate}
+部分転置は使わない。
+\end{roadmap}
+
+\subsection{平均をとる操作}
+\begin{definition}[Young 中心化写像]\label{def:young-twirl}\label{def:haar-measure}
+状態 $\tau$ を、$24$ 通りの入れ替えと、すべての共通の回転で平均した状態を
+\[
+  \mathcal Y(\tau)=\int_{U(3)}\frac1{24}\sum_{\pi\in S_4}U_\pi\,U^{\otimes4}\,\tau\,(U^{\otimes4})^\dagger\,U_\pi^\dagger\;dU
+\]
+と書く。$dU$ は、どのユニタリをかけてもずれない、全体の量が $1$ の一様な測度（Haar 測度）である。
+\end{definition}
+\begin{analogy}
+回転台に載せた彫刻の写真を、すべての角度から撮って重ね合わせることに当たる。角度による違いは消え、回転で変わらない情報だけが残る。ここで残るのが四つの重みである。
+\end{analogy}
+
+\begin{lemma}[平均で変わらないもの]\label{lem:bisep-twirl}\label{lem:twirl-weight-preserve}\label{lem:twirl-young-diagonal}
+任意の状態 $\tau$ について次が成り立つ。
+\begin{enumerate}
+\item $\tau$ が biseparable なら $\mathcal Y(\tau)$ も biseparable である。
+\item $\mathcal Y(\tau)$ の Young 重みは $\tau$ の Young 重みに等しい。
+\item $\mathcal Y(\tau)$ は Young 対角状態である。
+\end{enumerate}
+したがって $\mathcal Y(\tau)=\rho(\Phi(\tau))$ である。
+\end{lemma}
+\begin{proof}
+(1) $\ket\psi_X\otimes\ket\varphi_{X^c}$ に $U^{\otimes4}$ をかけると、$X$ 側と $X^c$ 側に別々にユニタリがかかるだけで、同じ二分割の積のままである。$U_\pi$ をかけると粒子の番号が変わり、二分割 $\pi(X)|\pi(X^c)$ の積になる。よって平均の中の各項は biseparable である。$\mathrm{BISEP}$ は、有限次元の閉じた有界な集合（各二分割の純粋な積状態の全体）を七つ合わせたものの凸包なので、閉じた凸集合である。閉じた凸集合の元を平均した結果は、その集合に属する。
+
+(2) $P_\lambda$ は $U_\pi$ とも $U^{\otimes4}$ とも可換である（\Cref{prop:perm-invariance} の証明）。$V=U_\pi U^{\otimes4}$ とおくと、$\Tr(AB)=\Tr(BA)$ から
+\[
+  \Tr(P_\lambda V\tau V^\dagger)=\Tr(V^\dagger P_\lambda V\tau)=\Tr(P_\lambda\tau) .
+\]
+平均しても値は変わらない。
+
+(3) $\mathcal Y(\tau)$ は、すべての $U_\pi$ とすべての $U^{\otimes4}$ による共役で変わらない。\Cref{prop:perm-invariance} により Young 対角状態である。
+
+(2) と (3) から、$\mathcal Y(\tau)$ は重み $\Phi(\tau)$ の Young 対角状態であり、それは $\rho(\Phi(\tau))$ である。
+\end{proof}
+
+\subsection{四つの端点を作る}
+\Cref{lem:product-weights} の三つのベクトルを平均すると、重みが $(1,0,0,0)$, $(0,1,0,0)$, $(0,0,1,0)$ の Young 対角状態、すなわち端点になる：
+\begin{equation}\label{eq:three-endpoints}
+  \Omega_{[4]}=\mathcal Y\bigl(\ket{0000}\bigr),\qquad
+  \Omega_{[3,1]}=\mathcal Y\bigl(\ket A_{12}\ket S_{34}\bigr),\qquad
+  \Omega_{[2,2]}=\mathcal Y\bigl(\ket A_{12}\ket A_{34}\bigr) .
+\end{equation}
+ここで $\mathcal Y(\ket\psi)$ は $\mathcal Y(\ket\psi\!\bra\psi)$ の略である。三つとも積ベクトルの平均なので biseparable である。
+
+四つ目の端点には、三粒子をすべて反対称にしたベクトルを使う。
+\[
+  \ket\varepsilon=\tfrac1{\sqrt6}\bigl(\ket{012}+\ket{120}+\ket{201}-\ket{021}-\ket{210}-\ket{102}\bigr) .
+\]
+\begin{lemma}[$\Omega_{[2,1,1]}$ の作り方]\label{lem:omega211-bisep}
+粒子 $k$ を最大混合状態 $I/3$ に、残りの三粒子 $\widehat k$ を $\ket\varepsilon$ におく。$k$ を等しい割合で混ぜると
+\[
+  \Omega_{[2,1,1]}=\frac14\sum_{k=1}^4\frac{I_k}3\otimes\ket\varepsilon\!\bra\varepsilon_{\widehat k}
+\]
+となる。各項は $k|\widehat k$ で積なので、$\Omega_{[2,1,1]}$ は biseparable である。
+\end{lemma}
+\begin{proof}
+\emph{手順 1：右辺を置換の和で書く。} 三粒子の完全反対称なベクトルは $\ket\varepsilon$ の定数倍しかない。だから反対称な部分への射影は $\ket\varepsilon\!\bra\varepsilon=\frac16\sum_\sigma\operatorname{sgn}(\sigma)U_\sigma$ である（$\sigma$ は三粒子の置換 $6$ 個、$\operatorname{sgn}$ は偶置換で $+1$、奇置換で $-1$）。よって
+\[
+  \text{右辺}=\frac14\cdot\frac13\cdot\frac16\sum_{k=1}^4\ \sum_{\sigma:\,\sigma(k)=k}\operatorname{sgn}(\sigma)U_\sigma .
+\]
+
+\emph{手順 2：同じ置換をまとめる。} 置換 $\pi$ は、$\pi$ が動かさない粒子 $k$ の個数 $\operatorname{fix}(\pi)$ だけ現れる。よって右辺は $\frac1{72}\sum_\pi\operatorname{fix}(\pi)\operatorname{sgn}(\pi)U_\pi$ である。
+
+\emph{手順 3：指標の表と比べる。}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $e$ & $2$ & $3$ & $22$ & $4$\\
+\midrule
+$\operatorname{fix}(\pi)$ & $4$ & $2$ & $1$ & $0$ & $0$\\
+$\operatorname{sgn}(\pi)$ & $1$ & $-1$ & $1$ & $1$ & $-1$\\
+積 & $4$ & $-2$ & $1$ & $0$ & $0$\\
+\midrule
+$\chi^{[2,1,1]}$ & $3$ & $-1$ & $0$ & $-1$ & $1$\\
+$\chi^{[1,1,1,1]}$ & $1$ & $-1$ & $1$ & $1$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三行目は、下の二行の和に等しい。
+
+\emph{手順 4：射影に戻す。} \eqref{eq:projector-formula} から $\sum_\pi\chi^{[2,1,1]}(\pi)U_\pi=\frac{24}3P_{[2,1,1]}$ であり、$\sum_\pi\chi^{[1,1,1,1]}(\pi)U_\pi=24P_{[1,1,1,1]}=0$ である。よって右辺は $\frac1{72}\cdot8P_{[2,1,1]}=\frac19P_{[2,1,1]}=\Omega_{[2,1,1]}$ となる。
+\end{proof}
+
+\begin{theorem}[すべての Young 対角状態は biseparable]\label{cor:young-simplex-bisep}\label{thm:pppt-bisep}
+すべての $w\in\Delta$ に対して $\rho(w)\in\mathrm{BISEP}$ である。
+\end{theorem}
+\begin{proof}
+四つの端点は \eqref{eq:three-endpoints} と\Cref{lem:omega211-bisep}により biseparable である。$\rho(w)=\sum_\lambda w_\lambda\Omega_\lambda$ は端点の凸結合で、$\mathrm{BISEP}$ は凸結合について閉じている。
+\end{proof}
+
+端点ごとに使った積状態をまとめる。
+\begin{center}
+\begin{tabular}{lccl}
+\toprule
+端点 & 次元 & 使う積状態 & 二分割の型\\
+\midrule
+$\Omega_{[4]}$ & $15$ & $\ket{0000}$ & すべて（完全分離可能）\\
+$\Omega_{[3,1]}$ & $45$ & 反対称な対と対称な対 $\ket A\ket S$ & $2|2$\\
+$\Omega_{[2,2]}$ & $12$ & 反対称な対二つ $\ket A\ket A$ & $2|2$\\
+$\Omega_{[2,1,1]}$ & $9$ & 一粒子と、反対称な三つ組 $\frac I3\otimes\ket\varepsilon\!\bra\varepsilon$ & $1|3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\Omega_{[2,1,1]}$ だけが $1|3$ 型を使っている。$2|2$ 型の積状態だけでは作れないことを、\Cref{sec:column-criterion} で示す。
+
+\subsection{有限個の積状態による分解}\label{subsec:finite-decomposition}
+上の証明は、無限個の回転についての平均を使った。Lean で形式化するときは、平均を有限和に置き換えた次の分解を使った。先へ進むには必要ないので、飛ばしてよい。
+
+置き換えの考え方は次の通りである。$\rho$ の成分のうち、平均で消えるべきものは「行の番号と列の番号で、$0,1,2$ の個数が違う成分」である。これを消すには、対角行列だけの平均で足りる。$\zeta=e^{2\pi i/5}$ とし、$a\in\{0,\dots,4\}^3$ に対して $D(a)=\mathrm{diag}(\zeta^{a_0},\zeta^{a_1},\zeta^{a_2})$、
+\[
+  \mathcal T(X)=\frac1{125}\sum_{a}D(a)^{\otimes4}\,X\,D(a)^{\dagger\otimes4}
+\]
+とおく。以下、$\mathbf s=e_0+e_1+e_2$、$w\wedge v=w\otimes v-v\otimes w$、$[\psi]=|\psi\rangle\!\langle\psi|$ と書き、$f_X\otimes g_Y$ は $f$ を粒子の組 $X$、$g$ を $Y$ においたベクトルを表す。
+
+\begin{proposition}[Young 射影の有限積分解]\label{prop:finite-product-decomposition}
+次が成り立つ。
+\begin{align*}
+ P_{[4]}&=\frac1{432}\,\mathcal T\Bigl(108\sum_a[e_a^{\otimes4}]
+   +27\sum_{a<b}[(e_a+e_b)^{\otimes4}]+12\,[\mathbf s^{\otimes4}]
+   +\sum_a[(\mathbf s+e_a)^{\otimes4}]\Bigr),\\
+ P_{[3,1]}&=\frac1{32}\sum_{(X,Y)}\ \sum_{(c,w,v)}c\;
+   \mathcal T\bigl([(w\wedge v)_X\otimes(w\otimes w)_Y]\bigr),\\
+ P_{[2,2]}&=\frac1{12}\sum_{\{X,Y\}}\sum_a
+   \mathcal T\bigl([(\mathbf s\wedge e_a)_X\otimes(\mathbf s\wedge e_a)_Y]\bigr),\\
+ P_{[2,1,1]}&=\frac18\sum_{k=1}^4\sum_a
+   \bigl[(e_a)_k\otimes(\sqrt6\,\varepsilon)_{\widehat k}\bigr].
+\end{align*}
+$(X,Y)$ は $2|2$ 分割の順序付きの組 $6$ 個、$\{X,Y\}$ は順序なしの組 $3$ 個を動く。$(c,w,v)$ は次の $12$ 個を動く。
+\begin{itemize}
+\item $(1,\mathbf s,e_a)$ と $(3,e_a,\mathbf s)$（$a=0,1,2$、計 $6$ 個）
+\item $\{a,b,c'\}=\{0,1,2\}$, $a<b$ に対する $(1,e_a+e_b,e_{c'})$ と $(2,e_a+e_b,e_a)$（計 $6$ 個）
+\end{itemize}
+したがって各 $\Omega_\lambda$ は、有限個の biseparable な純粋状態の凸結合である。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：$\mathcal T$ が残す成分。} 番号の列 $i\in\{0,1,2\}^4$ に現れる $k$ の個数を $n_k(i)$ とすると、
+\[
+ \mathcal T(X)_{ij}=X_{ij}\prod_{k=0}^2\Bigl(\tfrac15\sum_{a_k=0}^4\zeta^{a_k(n_k(i)-n_k(j))}\Bigr).
+\]
+$\zeta$ は $1$ の原始 $5$ 乗根なので、括弧の中は指数の差が $5$ の倍数のとき $1$、それ以外で $0$ である。$|n_k(i)-n_k(j)|\le4$ だから、残るのは $n(i)=n(j)$ の成分だけである。$P_\lambda$ は置換の和で、置換は番号の個数を変えないから、$P_\lambda$ もこの成分しかもたない。よって $n(i)=n(j)$ の成分だけを比べればよい。
+
+\emph{手順 2：biseparable であること。} $D(a)^{\otimes4}$ は粒子ごとのユニタリなので、積ベクトルを同じ二分割の積ベクトルに写す。係数は正で、両辺のトレースは等しい。
+
+\emph{手順 3：比べる成分を減らす。} 両辺は、粒子の入れ替えと、番号 $0,1,2$ の付け替えで変わらない。（$(2,e_a+e_b,e_a)$ の項は $a$ と $b$ を取り替えても変わらない。$(e_a+e_b)\wedge e_a=-(e_a+e_b)\wedge e_b$ だからである。）$n(i)=n(j)$ を満たす $639$ 組の $(i,j)$ は、この対称性で $11$ 組の代表に帰着する。
+
+\emph{手順 4：$[4]$ の確認。} $P_{[4]}$ の成分は、個数の型だけで決まり、多項係数の逆数 $1,\frac14,\frac16,\frac1{12}$ である。右辺の $432$ 倍を型ごとに計算する。
+\begin{center}
+\begin{tabular}{llr@{${}={}$}lc}
+\toprule
+個数の型 & 例 & \multicolumn{2}{c}{右辺の $432$ 倍} & 左辺の $432$ 倍\\
+\midrule
+$(4)$ & $0000$ & $108+2\cdot27+12+(2^8+1+1)$ & $432$ & $432$\\
+$(3,1)$ & $0001$ & $27+12+(2^6+2^2+1)$ & $108$ & $108$\\
+$(2,2)$ & $0011$ & $27+12+(2^4+2^4+1)$ & $72$ & $72$\\
+$(2,1,1)$ & $0012$ & $12+(2^4+2^2+2^2)$ & $36$ & $36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{手順 5：残り。} $[2,1,1]$ は\Cref{lem:omega211-bisep}の $9$ 倍である。$[3,1]$ と $[2,2]$ の整数等式は計算機で確認した。\texttt{tools/numerics/} の \path{verify_finite_product_decomposition.py} が $81\times81$ の全成分を整数で比べ、Lean 4 の \texttt{YoungBisepCert.lean} が \texttt{cert\_y31}, \texttt{cert\_y22} として確認する。
+\end{proof}

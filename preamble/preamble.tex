@@ -88,3 +88,14 @@
 \newcommand{\leanref}[1]{}
 \newcommand{\leanfile}[1]{}
 \newcommand{\leandef}[1]{}
+
+% 読者向けの囲み：節の流れ、計算例、たとえ
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\newtcolorbox{roadmap}[1][この節の流れ]{breakable,colback=blue!3,colframe=blue!45!black,
+  boxrule=0.5pt,arc=1pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,title={#1}}
+\newtcolorbox{worked}[1][計算例]{breakable,colback=black!3,colframe=black!45,
+  boxrule=0.5pt,arc=1pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,title={#1}}
+\newtcolorbox{analogy}[1][たとえ]{breakable,colback=orange!4,colframe=orange!55!black,
+  boxrule=0.5pt,arc=1pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,title={#1}}

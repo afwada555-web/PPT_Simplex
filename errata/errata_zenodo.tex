@@ -1,5 +1,5 @@
 % 公開済み PDF（Zenodo）の正誤表。数値と反例は tools/numerics/verify_errata.py で検証する。
-\documentclass[10.5pt]{ltjsarticle}
+\documentclass[10pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=22mm]{geometry}
 \usepackage{booktabs,longtable,array}
@@ -20,7 +20,7 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
 \title{公開 PDF の正誤表\\\large 4-qutrit Young 対角状態の系列と「Survey of PPT」の系列}
 \author{和田一紘}
-\date{2026 年 12 月 25 日}
+\date{2026 年 12 月 26 日}
 \begin{document}
 \maketitle
 
@@ -34,6 +34,19 @@ Zenodo で公開した 15 版の主な主張、数値、引用を照合し、見
 次の結果はこの正誤表の影響を受けない：13 本の不等式 $f_1,\dots,f_7,g_1,\dots,g_6$、6 頂点 $V_1,\dots,V_6$、七つの二分割の PPT 条件が $12|34$ と $1|234$ の二つに帰着すること、$\rho(\PPPT)\subset\BISEP$、$V_2\in\BISEP\setminus\FSEP$。
 
 重みは $w=(w_4,w_{31},w_{22},w_{211})$ の順に書く。
+
+\subsection*{読み方}
+自分が読んだ版を下の表で探し、挙がっている番号の項目だけを見ればよい。各項目は「箇所」「誤（印刷された文）」「正（差し替える文）」「理由」の順に書いた。よく出てくる言葉の意味は次の通りである。
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+言葉 & 意味\\\midrule
+カット（二分割） & 四粒子を二組に分けること。$12|34$ など七通り\\
+部分転置 & 片方の組の行番号と列番号を取り替えること\\
+PPT／NPT & 部分転置の固有値がすべて非負／負のものがある\\
+完全分離可能（$\FSEP$） & 四粒子がばらばらの積状態の混合で書ける\\
+biseparable（$\BISEP$） & 二組に分けた積状態の混合で書ける。分け方は項ごとに違ってよい\\
+GME & biseparable でない\\
+\bottomrule\end{tabular}\end{center}
 
 \begin{center}\small
 \begin{tabular}{llll}\toprule
@@ -134,8 +147,15 @@ biseparable でない（GME） & ない & 正しい\\
 \subsection*{B1. ver3.0・ver4.0：$h_{\mathrm{SEP}}(c)=\frac1{19}$ の証明}
 \place{ver3.0：14 節、補題 9--11（23--24 頁）。ver4.0：14.2--14.3 節、補題 10--12、系 7（24--25 頁）。}
 \printed{積状態を平均すると Gram 行列は $G(r,s)$ の形になり、qutrit なので $\det G(r,s)=0$。}
-\fixed{平均した Gram 行列は、qutrit のベクトル 4 本の Gram 行列とは限らない。$\frac1{19}$ の根拠には、平均しない Gram 行列を使う ver6.0 以降の証明を使う。}
-\why{$(\psi_1,\psi_2,\psi_3,\psi_4)=(e_0,e_0,e_1,e_2)$ を粒子 2 を固定する $S_3$ で平均すると $(r,s)=(\frac13,0)$ で、$\det G=\frac23\ne0$、階数は 4 になる。類和の期待値は $G$ の成分の 2 次以上の式なので、平均した $G$ から計算した値とも一致しない。\textbf{値 $\frac1{19}$ は、積状態での数値最大化（$0.0526315789$）と一致する。} $V_2$ での値は $\frac{47}{437}>\frac1{19}$ である。}
+\fixed{平均した Gram 行列は、qutrit のベクトル 4 本の Gram 行列とは限らない。$\frac1{19}$ の根拠には、次の恒等式と完全分離の面を使える。}
+\why{$(\psi_1,\psi_2,\psi_3,\psi_4)=(e_0,e_0,e_1,e_2)$ を粒子 2 を固定する $S_3$ で平均すると $(r,s)=(\frac13,0)$ で、$\det G=\frac23\ne0$、階数は 4 になる。類和の期待値は $G$ の成分の 2 次以上の式なので、平均した $G$ から計算した値とも一致しない。$w=(a,b,c,h)$、$\ell=a/19-b+c+h$ と書くと
+\[
+ 1-19\ell=10(2b-3c-h)+4(3c-2h).
+\]
+本文の「四粒子で準位の数を変える：完全分離の領域と PPT の領域」の節に示す Barrett--Hall--Loewy の定理
+（\href{https://doi.org/10.1112/S0024611599011909}{Proc. London Math. Soc. 79 (1999), 107--130}）
+の帰結により、完全分離状態では両括弧が非負である。
+同じ単位ベクトル四本で等号になり、$\ell$ の上限は $\frac1{19}$ である。$V_2$ での値は $\frac{47}{437}>\frac1{19}$ である。}
 
 \subsection*{B2. 問題意識・kettei\_en・ver7.0：Lean が証明した範囲}
 \place{問題意識 2.3 節（6 頁）。kettei\_en の概要（1 頁）、定理 7.3--7.4（5 頁）、16 節（17 頁）。ver7.0 の 10 節（20--21 頁）。}
@@ -200,9 +220,20 @@ biseparable でない（GME） & ない & 正しい\\
 
 \section{C：位置づけと状況の更新}
 \begin{description}
-\item[C1. 新規性の表現] ver3.0--ver7.0 の「線形不等式として書き下した点が新規性である」と、kettei\_en の表（3 頁）の no explicit inequality was known は、次に改める。「同じ状態族は Rico, Grinko, Krebs, Zaw（arXiv:2511.13822, Phys. Rev. Lett. \textbf{137}, 100203 (2026)）が扱い、$d=4$ の fully-PPT 多面体の頂点と不等式を数値で与えている。本稿の内容は $d=3$ の場合の証明付きの有理表示である。」
-\item[C2. 予想 4（Brauer polytope 予想、1 頁）] 「一般の $(n,d)$ でも $\rho(\Delta_{n,d})$ の PPT 条件は線形不等式で書ける」は、$n\le5$ または $d=2$ では A1 の命題 (c) から成り立つ。$n=6$, $d=3$ の $3|3$ カットでは $m^b_{\alpha\beta}=2$ となるブロックが残り、数値計算では境界が曲がる。この場合に予想が偽であることの証明はまだない。同じ理由で、Survey の「Young 対角切断なら各ブロックがスカラーになり線形不等式に落ちる」（v01 13 頁、v02 10 頁）も $n=6$, $d=3$ では根拠がない。
-\item[C3. main\_21 の P7（54 頁）と Lean の記述] 「PPT が biseparability を保証する稀な現象」という説明は外す。Young 対角状態は PPT によらずすべて biseparable である。$\sigma$-拡張での PPT かつ GME な状態の存在は、当時は未解決と書いたが、その後、有理数の証明書付きの例を得た（同梱の \texttt{main\_ext}）。Lean の「作用素レベルは未形式化」は B2 のとおり更新する。
+\item[C1. 新規性の表現] ver3.0--ver7.0 の「線形不等式として書き下した点が新規性である」と、kettei\_en の表（3 頁）の no explicit inequality was known は、次に改める。「同じ状態族は Rico, Grinko, Krebs, Zaw（arXiv:2511.13822, Phys. Rev. Lett. \textbf{137}, 100203 (2026)）が扱い、$d=4$ の fully-PPT 多面体の頂点と不等式を数値で与えている。本稿は $d=3$ での証明付きの有理表示を含み、四体の全次元の公式を与える。完全分離領域の七つの検査行列は既知である。」
+\item[C2. 予想 4（Brauer polytope 予想、1 頁）] 「一般の $(n,d)$ でも $\rho(\Delta_{n,d})$ の PPT 条件は線形不等式で書ける」は、$n\le5$ または $d=2$ では A1 の命題 (c) から成り立つ。一方で \textbf{一般の予想は偽である}。
+$n=6,d=3$、図形の順を $[6],[51],[42],[411],[33],[321],[222]$ とし、
+$v=(2,15,27,20,10,64,7)$ とおく。
+$|s|\le1/100,\ 1/2\le t\le3/2$ に対し
+\[
+ 20\sum_i v_i\Omega_i+400s\Omega_{[411]}+tI
+ \text{ が全 PPT }\iff t\ge\sqrt{1+2s+6s^2}-s .
+\]
+この境界は $(0,1)$ 近傍で正の曲率を持つ。他の分割の余裕を含む整数証明を
+同梱の本文「六つの qutrit：PPT の領域は多面体ではない」の節に示した。
+Survey の「Young 対角切断なら各ブロックがスカラーになり線形不等式に落ちる」
+（v01 13 頁、v02 10 頁）も同じ例で反証される。ここは従来の状況説明から反例の確定への更新である。
+\item[C3. main\_21 の P7（54 頁）と Lean の記述] 「PPT が biseparability を保証する稀な現象」という説明は外す。Young 対角状態は PPT によらずすべて biseparable である。$\sigma$-拡張での PPT かつ GME な状態の存在は、当時は未解決と書いたが、その後、有理数の証明書付きの例を得た（同梱の \texttt{main\_ext}）。さらに同一の四重みを固定した $19$ 次元の空間で、完全分離状態の球と、全 PPT かつ GME の正定値状態の球を得た。Lean の「作用素レベルは未形式化」は B2 のとおり更新する。
 \item[C4. Survey の v02 と v03] 二つのレコードの PDF は同一である（SHA-256 が一致）。v03 で差し替える予定だったファイルがあれば、確認が必要である。
 \end{description}
 
@@ -236,5 +267,8 @@ For this class PPT across all bipartitions implies biseparability, so no state i
 \textbf{Reference [3].} M. Horodecki, P. Horodecki, and R. Horodecki, Mixed-state entanglement and distillation: is there a ``bound'' entanglement in nature?, Phys. Rev. Lett. \textbf{80}, 5239--5242 (1998).
 
 \section{検証}
-数値と反例は 同梱の \texttt{verify\_errata.py} で確認できる（numpy のみ、10 秒程度）。この照合は誤りの網羅を保証しない。特に Survey v01 の 6.1 節の $2\times2$ 行列と、Brauer polytope 予想の版の係数表は再計算していない。
+従来の数値と反例は同梱の \texttt{verify\_errata.py} で確認できる（numpy のみ、10 秒程度）。B1 の追加検査は
+\path{verify_young_fs.py} と \path{verify_young_dimension.py}、C2 は
+\path{verify_six_ppt.py} と \path{verify_six_crosscheck.py} による。追加検査には SymPy を用い、Lean の対象には含めていない。
+この照合は誤りの網羅を保証しない。特に Survey v01 の 6.1 節の $2\times2$ 行列と、Brauer polytope 予想の版の係数表は再計算していない。
 \end{document}

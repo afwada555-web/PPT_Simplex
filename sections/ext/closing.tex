@@ -1,0 +1,43 @@
+\section{まとめと残る問い}\label{sec:ext-closing}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xccc}
+\toprule
+族 & 次元 & 全二分割で PPT $\Rightarrow$ biseparable & 根拠\\
+\midrule
+二粒子：Werner 状態 & $1$ & 成り立つ（PPT $\iff$ 分離可能） & 本文\\
+三粒子：回転だけで不変 & $5$ & \textbf{成り立たない} & \cite{ExtDenkerImaiGuhne25}, \Cref{prop:three-qutrits}\\
+四粒子：回転と入れ替えで不変 & $3$ & 成り立つ（すべて biseparable） & 本文\\
+四粒子：回転だけで不変 & $22$ & \textbf{成り立たない} & \Cref{thm:sigma-pppt-not-bisep}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+二粒子の Werner 状態では一致していた性質が、粒子を増やし、入れ替えの対称性を外すと分かれる。分かれ目は、同じ型が何個も現れること、すなわち $\sigma_\lambda$ が行列になることにある。$V$ は、その行列の「向き」を選んで作った。
+
+次のことは本稿では決めていない。
+\begin{enumerate}
+\item 三つの qutrit の例（\Cref{prop:three-qutrits}）と四つの qutrit の例に共通する作り方。前者は二つの向き $J_\pm$ の割合、後者は空間 $V$ から作っており、一方から他方を導く方法は分かっていない。
+\item 線分 $(1-s)\bar\mu+s\mu_*$ で GME が始まる $s_0$ の値と、二つの球の最大の半径。
+\item $\mu_*$ に白色雑音 $I/81$ を混ぜて GME が消える割合。\Cref{cor:sigma-noise} は $10^{-9}$ までを保証するだけである。
+\item $w_{211}$ をどこまで大きくできるか。$\mu_*$ では約 $0.00025$ である。
+\end{enumerate}
+
+\appendix
+\section{確かめ方の一覧}\label{app:ext-verification}
+証明のうち、有理数の計算にゆだねた部分と、対応するプログラムを示す。どれも整数・分数か、$\sqrt3$ を含む記号計算で確かめ、近似値で判定しない。プログラムは \path{tools/numerics/} にある。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xl}
+\toprule
+確かめること & プログラム\\
+\midrule
+三本の整数ベクトルによる $V$ が $\operatorname{ran}\Pi$ に等しいこと、三段階の表、(E1) の証明に現れる等式と数値 & \path{verify_e1_by_hand.py}\\
+(E1) の別の確認：$1|3$（行列の階数） & \path{sigma_E1_torus.py}\\
+(E1) の別の確認：$2|2$（合同の代表） & \path{sigma_E1_2cut_B1_reduce.py}\\
+$\mu_*$ の係数、重み、正値性、七つの部分転置（$162$ 次の行列で直接） & \path{verify_sigma_compact_counterexample.py}\\
+七つの部分転置（小さいブロックで） & \path{sigma_compact_pt_blocks.py}\\
+三次元の族の箱と八頂点 & \path{sigma_fixed_young_family.py}\\
+二つの球、$W$、雑音 & \path{verify_quadratic_gme.py}\\
+三つの qutrit の線分と境目 $\frac56$ & \path{verify_three_qutrits.py}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+次の付録では、これらの計算を基底の上で組み立てる手順を記す。(E1) の節は、本文の証明とは別の方法による確認である。そこでは粒子を $0,1,2,3$ の番号で呼ぶ。
