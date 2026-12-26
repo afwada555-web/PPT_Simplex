@@ -1,0 +1,190 @@
+\section{四粒子の状態を四つの数で表す}\label{sec:state-space}
+\begin{roadmap}
+$24$ 個の置換を、形によって五種類に分ける。各種類で和をとるだけで、四つの射影 $P_\lambda$、状態 $\rho(w)$ の展開、重みの公式がすべて書ける。以後の計算で使うのは\Cref{tab:characters,tab:class-coeff}の二つの表である。
+\end{roadmap}
+
+\subsection{置換を五種類に分ける}
+$\{1,2,3,4\}$ の置換は $24$ 個あり、全体を $S_4$ と書く。置換 $\pi$ は、位置 $i$ の粒子を位置 $\pi(i)$ に運ぶ作用素 $U_\pi$ を定める。例えば $\pi=(1\,2)$ は最初の二つを入れ替え、$U_{(1\,2)}\ket{abcd}=\ket{bacd}$ となる。$\pi=(1\,2\,3)$ は $1\to2\to3\to1$ と運び、$U_{(1\,2\,3)}\ket{abcd}=\ket{cabd}$ となる。
+
+置換は輪（巡回）の長さで五種類に分かれる。$U_\pi$ のトレースは $3^{\text{輪の個数}}$ である。$U_\pi$ で変わらない基底ベクトルは、同じ輪に入る粒子の番号がすべて等しいものなので、輪ごとに番号を一つ（$3$ 通り）選ぶからである。
+\begin{center}
+\begin{tabular}{cclcc}
+\toprule
+記号 & 輪の長さ & 例 & 個数 & $\Tr U_\pi$\\
+\midrule
+$e$ & $1,1,1,1$ & 何もしない & $1$ & $81$\\
+$2$ & $2,1,1$ & $(1\,2)$ & $6$ & $27$\\
+$3$ & $3,1$ & $(1\,2\,3)$ & $8$ & $9$\\
+$22$ & $2,2$ & $(1\,2)(3\,4)$ & $3$ & $9$\\
+$4$ & $4$ & $(1\,2\,3\,4)$ & $6$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{四つの射影}
+二粒子では対称 $\frac{I+F}2$ と反対称 $\frac{I-F}2$ の二つの射影があった。四粒子では、対称と反対称の組み合わせ方が図形で表され、図形ごとに射影が一つある。
+
+\begin{definition}[Young 図形と射影]\label{def:young-projector}
+$4$ を、大きい順に並べた正の整数の和に分けたものを $\lambda\vdash4$ と書き、行の長さが $\lambda_1,\lambda_2,\dots$ の箱の図形とみなす。$\ell(\lambda)$ は行の数である。\Cref{tab:characters} の数 $\chi^\lambda(\pi)$（指標）と $f^\lambda=\chi^\lambda(e)$ を使って
+\begin{equation}\label{eq:projector-formula}
+  P_\lambda=\frac{f^\lambda}{24}\sum_{\pi\in S_4}\chi^\lambda(\pi)\,U_\pi
+\end{equation}
+と定める。
+\end{definition}
+
+\begin{table}[htbp]
+\centering
+\caption{$S_4$ の指標 $\chi^\lambda$。二粒子の場合の係数 $(+1,+1)$ と $(+1,-1)$ に当たる。}\label{tab:characters}
+\begin{tabular}{lrrrrrcc}
+\toprule
+$\lambda$ & $e$ & $2$ & $3$ & $22$ & $4$ & $f^\lambda$ & $\Tr P_\lambda$\\
+（個数） & $1$ & $6$ & $8$ & $3$ & $6$ & & \\
+\midrule
+$[4]$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $15$\\
+$[3,1]$ & $3$ & $1$ & $0$ & $-1$ & $-1$ & $3$ & $45$\\
+$[2,2]$ & $2$ & $0$ & $-1$ & $2$ & $0$ & $2$ & $12$\\
+$[2,1,1]$ & $3$ & $-1$ & $0$ & $-1$ & $1$ & $3$ & $9$\\
+$[1,1,1,1]$ & $1$ & $-1$ & $1$ & $1$ & $-1$ & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$P_\lambda$ は互いに直交する射影で、和は $I$ である（有限群の指標の直交性 \cite{FultonHarris} による。Lean でも $81\times81$ 行列の等式として確認した）。図形は次のことを表す。行に並んだ粒子は対称に、列に並んだ粒子は反対称に結びつく。$[4]$ は四粒子とも対称、$[1,1,1,1]$ は四粒子とも反対称である。
+
+\begin{worked}[計算例：射影の次元]
+\eqref{eq:projector-formula} のトレースは、種類ごとに「個数 $\times\Tr U_\pi$」を先に計算しておくとすぐ出る。順に $81,\ 6\cdot27=162,\ 8\cdot9=72,\ 3\cdot9=27,\ 6\cdot3=18$ である。
+\begin{align*}
+ \Tr P_{[4]}&=\tfrac1{24}(81+162+72+27+18)=15,\\
+ \Tr P_{[3,1]}&=\tfrac3{24}(3\cdot81+162-27-18)=45,\\
+ \Tr P_{[2,2]}&=\tfrac2{24}(2\cdot81-72+2\cdot27)=12,\\
+ \Tr P_{[2,1,1]}&=\tfrac3{24}(3\cdot81-162-27+18)=9,\\
+ \Tr P_{[1,1,1,1]}&=\tfrac1{24}(81-162+72+27-18)=0 .
+\end{align*}
+和は $15+45+12+9=81$ で、空間全体の次元に等しい。最後の行は $P_{[1,1,1,1]}=0$ を意味する。三次元の空間に互いに独立な四本のベクトルはないので、四粒子を同時に反対称にすることはできない。
+\end{worked}
+
+残る四つの図形の集合を $\Lambda=\{[4],[3,1],[2,2],[2,1,1]\}$ と書く。
+
+\begin{definition}[Young 対角状態と Young 重み]\label{def:young-diagonal}\label{def:young-simplex}
+$\lambda\in\Lambda$ に対し $\Omega_\lambda=P_\lambda/\Tr P_\lambda$ とおく。重み $w=(w_4,w_{31},w_{22},w_{211})$ の集合を
+\[
+  \Delta=\{w\in\mathbb R^4:\ w_\lambda\ge0,\ w_4+w_{31}+w_{22}+w_{211}=1\}
+\]
+とし、$\rho(w)=\sum_{\lambda}w_\lambda\Omega_\lambda$ を \textbf{Young 対角状態}と呼ぶ。
+\end{definition}
+$\Delta$ は、四つの端点 $(1,0,0,0),\dots,(0,0,0,1)$ をもつ四面体である。端点は $\Omega_{[4]},\Omega_{[3,1]},\Omega_{[2,2]},\Omega_{[2,1,1]}$ に当たる。
+
+\begin{proposition}[Young 対角状態の特徴付け]\label{prop:perm-invariance}\label{prop:plambda-commute-g4}
+状態 $\rho$ が Young 対角状態であることは、すべての $\pi\in S_4$ とすべてのユニタリ行列 $U\in U(3)$ について
+\[
+  U_\pi\,\rho\,U_\pi^\dagger=\rho,\qquad U^{\otimes4}\rho\,(U^{\otimes4})^\dagger=\rho
+\]
+が成り立つことと同値である。
+\end{proposition}
+\begin{proof}
+（$\Rightarrow$）$P_\lambda$ が二つの等式を満たせばよい。$U_\sigma U_\pi U_\sigma^\dagger=U_{\sigma\pi\sigma^{-1}}$ であり、$\sigma\pi\sigma^{-1}$ は $\pi$ と同じ種類の置換である。\eqref{eq:projector-formula} の係数は種類だけで決まるので、和の順序が変わるだけで $P_\lambda$ は変わらない。また、四個に同じ $U$ をかけてから並べ替えても、並べ替えてから同じ $U$ をかけても結果は同じなので、$U_\pi$ と $U^{\otimes4}$ は可換である。
+
+（$\Leftarrow$）Schur--Weyl 双対性（\Cref{thm:schur-weyl-rigorous}）により、すべての $U^{\otimes4}$ と可換な作用素は $U_\pi$ の線形結合 $\sum_\pi c_\pi U_\pi$ である。さらに $U_\sigma$ による共役で変わらないので、$\sigma$ について平均をとると、係数を種類ごとの平均に置き換えた式に等しい。よって $\rho$ は、五種類の和 $\sum_{\pi\in\text{種類}}U_\pi$ の線形結合である。五つの $P_\lambda$ は五種類の和の線形結合で、\Cref{tab:characters} の $5\times5$ の表は逆行列をもつ（行が互いに直交する）から、逆に種類の和も $P_\lambda$ の線形結合になる。ゆえに $\rho=\sum_\lambda a_\lambda P_\lambda$ と書け、$\rho\succeq0$ から $a_\lambda\ge0$、$\Tr\rho=1$ から $\sum_\lambda a_\lambda\Tr P_\lambda=1$ である。
+\end{proof}
+
+\subsection{重みを計算する公式}
+\begin{definition}[状態の Young 重み]\label{def:young-map}
+任意の状態 $\tau$ に対し、$w_\lambda(\tau)=\Tr(P_\lambda\tau)$ を $\tau$ の Young 重みと呼び、四つをまとめて $\Phi(\tau)\in\Delta$ と書く。
+\end{definition}
+$\tau=\rho(w)$ のときは $\Phi(\rho(w))=w$ である。$\tau=\ket\psi\!\bra\psi$ のときは、\eqref{eq:projector-formula} から
+\begin{equation}\label{eq:weight-by-class}
+  w_\lambda(\psi)=\frac{f^\lambda}{24}\bigl(\chi^\lambda_eE_e+\chi^\lambda_2E_2+\chi^\lambda_3E_3+\chi^\lambda_{22}E_{22}+\chi^\lambda_4E_4\bigr),
+  \qquad E_c=\sum_{\pi\in\text{種類 }c}\bra\psi U_\pi\ket\psi
+\end{equation}
+となる。ベクトルの重みは、五つの和 $E_c$ を求めて\Cref{tab:characters}の行と掛け合わせれば出る。
+
+\begin{worked}[計算例：$\ket{0001}$ の重み]
+$\bra{0001}U_\pi\ket{0001}$ は、$\pi$ が粒子 $4$ を動かさなければ $1$、動かせば $0$ である。粒子 $4$ を動かさない置換は、種類 $e$ に $1$ 個、種類 $2$ に $3$ 個、種類 $3$ に $2$ 個ある。よって $(E_e,E_2,E_3,E_{22},E_4)=(1,3,2,0,0)$ で、
+\begin{align*}
+ w_4&=\tfrac1{24}(1+3+2)=\tfrac14, & w_{31}&=\tfrac3{24}(3\cdot1+1\cdot3+0\cdot2)=\tfrac34,\\
+ w_{22}&=\tfrac2{24}(2\cdot1+0\cdot3-1\cdot2)=0, & w_{211}&=\tfrac3{24}(3\cdot1-1\cdot3+0\cdot2)=0 .
+\end{align*}
+\end{worked}
+
+後で使う四つのベクトルについて、同じ計算の結果をまとめる。
+\[
+  \ket A=\frac{\ket{01}-\ket{10}}{\sqrt2},\qquad \ket S=\frac{\ket{01}+\ket{10}}{\sqrt2}
+\]
+とする。
+
+\begin{lemma}[四つの積ベクトルの重み]\label{lem:product-weights}
+次の表が成り立つ。
+\begin{center}
+\begin{tabular}{lrrrrrcc}
+\toprule
+ベクトル & $E_e$ & $E_2$ & $E_3$ & $E_{22}$ & $E_4$ & 重み $(w_4,w_{31},w_{22},w_{211})$ & 積になる二分割\\
+\midrule
+$\ket{0000}$ & $1$ & $6$ & $8$ & $3$ & $6$ & $(1,0,0,0)$ & すべて\\
+$\ket{0001}$ & $1$ & $3$ & $2$ & $0$ & $0$ & $(\frac14,\frac34,0,0)$ & すべて\\
+$\ket A_{12}\ket S_{34}$ & $1$ & $2$ & $0$ & $-1$ & $-2$ & $(0,1,0,0)$ & $12|34$\\
+$\ket A_{12}\ket A_{34}$ & $1$ & $0$ & $-4$ & $3$ & $0$ & $(0,0,1,0)$ & $12|34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+$\ket{0000}$ はどの置換でも変わらないので、$E_c$ は各種類の個数である。$\ket{0001}$ は上で計算した。残る二つをまとめて $\ket A_{12}\ket B_{34}$（$B$ は $S$ か $A$）と書く。$(1\,2)$ は $\ket A$ を $-1$ 倍し、$(3\,4)$ は $\ket B$ を $\epsilon$ 倍する（$S$ で $\epsilon=+1$、$A$ で $\epsilon=-1$）。必要な期待値は次の二つである。
+\begin{itemize}
+\item 組 $12$ と $34$ にまたがる入れ替え、例えば $(1\,3)$。粒子 $1$ の状態を $\rho_1$、粒子 $3$ の状態を $\rho_3$ とすると、積ベクトルでは $\langle U_{(1\,3)}\rangle=\Tr(\rho_1\rho_3)$ である。$\ket A$ でも $\ket S$ でも一粒子の状態は $\frac12(\ket0\!\bra0+\ket1\!\bra1)$ なので、値は $2\cdot\frac14=\frac12$ となる。またがる入れ替えは $(1\,3),(1\,4),(2\,3),(2\,4)$ の四つで、どれも $\frac12$ である。
+\item 組ごと入れ替える $(1\,3)(2\,4)$。値は $|\langle A|B\rangle|^2$ で、$B=S$ なら $0$、$B=A$ なら $1$ である。
+\end{itemize}
+ほかの置換は、この二つに $(1\,2)$ か $(3\,4)$ を掛けたものなので、値は符号倍になる。
+\begin{center}\small
+\begin{tabular}{llcc}
+\toprule
+種類 & 内訳 & $B=S$（$\epsilon=1$） & $B=A$（$\epsilon=-1$）\\
+\midrule
+$2$ & $(1\,2)$：$-1$、$(3\,4)$：$\epsilon$、またがる $4$ 個：$\frac12$ ずつ & $-1+1+2=2$ & $-1-1+2=0$\\
+$3$ & またがる入れ替えに $(1\,2)$ を掛けた $4$ 個：$-\frac12$ ずつ & $-2$ & $-2$\\
+ & またがる入れ替えに $(3\,4)$ を掛けた $4$ 個：$\frac\epsilon2$ ずつ & $+2$ & $-2$\\
+$22$ & $(1\,2)(3\,4)$：$-\epsilon$ & $-1$ & $1$\\
+ & $(1\,3)(2\,4)$ と、その $-\epsilon$ 倍の $(1\,4)(2\,3)$ & $0+0$ & $1+1$\\
+$4$ & またがる入れ替えに $(1\,2)(3\,4)$ を掛けた $4$ 個：$-\frac\epsilon2$ ずつ & $-2$ & $2$\\
+ & $(1\,3)(2\,4)$ に $(1\,2)$ か $(3\,4)$ を掛けた $2$ 個 & $0$ & $-1-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+種類ごとに足すと、主張の表の $E_c$ になる。\eqref{eq:weight-by-class} に入れると、例えば $\ket A\ket S$ では
+\[
+ w_4=\tfrac{1+2+0-1-2}{24}=0,\quad w_{31}=\tfrac{3(3+2+1+2)}{24}=1,\quad w_{22}=\tfrac{2(2-2)}{24}=0,\quad w_{211}=\tfrac{3(3-2+1-2)}{24}=0
+\]
+となる。$\ket A\ket A$ では $w_{22}=\frac{2(2+4+6)}{24}=1$ で、他は $0$ である。
+\end{proof}
+
+\subsection{状態を置換の和で書く}
+部分転置の計算では、$\rho(w)$ を置換の和で書いた形を使う。\eqref{eq:projector-formula} を $\Omega_\lambda=P_\lambda/\Tr P_\lambda$ に入れると、$U_\pi$ の係数は $\pi$ の種類 $c$ だけで決まる：
+\begin{equation}\label{eq:rho-class-sum}
+  \rho(w)=\frac1{24}\sum_{c}C_c\sum_{\pi\in\text{種類 }c}U_\pi,\qquad
+  C_c=\sum_\lambda w_\lambda\frac{f^\lambda}{\Tr P_\lambda}\chi^\lambda_c .
+\end{equation}
+$f^\lambda/\Tr P_\lambda$ は $[4],[3,1],[2,2],[2,1,1]$ の順に $\frac1{15},\frac1{15},\frac16,\frac13$ である。
+
+\begin{table}[htbp]
+\centering
+\caption{$\rho(w)$ を置換の和で書いたときの係数 $C_c$。縦に読む。例えば $C_2=\frac{w_4}{15}+\frac{w_{31}}{15}-\frac{w_{211}}3$。}\label{tab:class-coeff}
+\begin{tabular}{lccccc}
+\toprule
+ & $C_e$ & $C_2$ & $C_3$ & $C_{22}$ & $C_4$\\
+\midrule
+$w_4$ の係数 & $\frac1{15}$ & $\frac1{15}$ & $\frac1{15}$ & $\frac1{15}$ & $\frac1{15}$\\[2pt]
+$w_{31}$ の係数 & $\frac3{15}$ & $\frac1{15}$ & $0$ & $-\frac1{15}$ & $-\frac1{15}$\\[2pt]
+$w_{22}$ の係数 & $\frac26$ & $0$ & $-\frac16$ & $\frac26$ & $0$\\[2pt]
+$w_{211}$ の係数 & $\frac33$ & $-\frac13$ & $0$ & $-\frac13$ & $\frac13$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+以後しばしば、整数 $n_c$ を係数とする和 $\frac1{24}(n_eC_e+n_2C_2+n_3C_3+n_{22}C_{22}+n_4C_4)$ が現れる。\Cref{tab:class-coeff} を横に読むと、この和は
+\begin{equation}\label{eq:n-to-w}
+\begin{gathered}
+ \tfrac1{24}\bigl(a_4w_4+a_{31}w_{31}+a_{22}w_{22}+a_{211}w_{211}\bigr),\\
+ a_4=\tfrac{n_e+n_2+n_3+n_{22}+n_4}{15},\qquad a_{31}=\tfrac{3n_e+n_2-n_{22}-n_4}{15},\\
+ a_{22}=\tfrac{2n_e-n_3+2n_{22}}6,\qquad a_{211}=\tfrac{3n_e-n_2-n_{22}+n_4}3
+\end{gathered}
+\end{equation}
+に等しい。五つの整数を入れると、重みの一次式が出る。

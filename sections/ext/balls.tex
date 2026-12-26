@@ -1,0 +1,238 @@
+\section{同じ重みをもつ二つの球：完全分離可能と GME}\label{sec:sigma-balls}
+\begin{roadmap}
+ここまでは、像が $V$ に入る状態だけを見た。この節では、その制限を外す。四つの重みを $\mu_*$ と同じ値 $w_*$ に固定した不変な状態の空間は $19$ 次元である。その中に、完全分離可能な状態だけからなる球と、全二分割で PPT かつ GME の状態だけからなる球を一つずつ見つける。
+\end{roadmap}
+$\mu_*$ を粒子の入れ替え $24$ 通りで平均した状態を $\bar\mu$ とする。平均で四つの重みは変わらず、入れ替えでも変わらない状態になるので、$\bar\mu$ は本文の Young 対角状態 $\bar\mu=\sum_\lambda w_{*,\lambda}\Omega_\lambda$ である（$\Omega_\lambda=P_\lambda/(d_\lambda m_\lambda)$）。距離には、成分の絶対値の二乗和の平方根 $\|D\|_F$ を使う。
+
+\begin{theorem}[同じ重みをもつ二つの球]\label{thm:sigma-balls}
+$\eta=10^{-8}$, $\xi_*=(1-\eta)\mu_*+\eta\bar\mu$ とする。同じ回転で変わらず四つの重みが $w_*$ に等しいエルミート行列の空間は $19$ 次元で、その中で次が成り立つ。
+\begin{enumerate}
+\item $\bar\mu$ を中心とする半径 $\frac1{6561000}$ の閉球の点は、すべて完全分離可能な状態である。
+\item $\xi_*$ を中心とする半径 $10^{-13}$ の閉球の点は、すべて GME の状態で、七つの部分転置が正定値である。
+\end{enumerate}
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw (0,0) ellipse (5.6 and 1.35);
+\draw[fill=blue!8] (-3,0) circle (0.8);\fill (-3,0) circle (1.3pt) node[below]{$\bar\mu$};
+\draw[fill=orange!15] (3.2,0) circle (0.32);\fill (3.2,0) circle (1.3pt);
+\fill (3.75,0) circle (1.3pt) node[right]{$\mu_*$};\node[below] at (3.15,-0.3) {$\xi_*$};
+\draw[dashed] (-3,0)--(3.75,0);
+\node at (-3,1.05) {\footnotesize 完全分離可能};\node at (3.2,0.62) {\footnotesize PPT かつ GME};
+\node at (0,-1.7) {四つの重みが同じ $w_*$ の状態（$19$ 次元。図の大きさは実際の比ではない）};
+\end{tikzpicture}
+\end{center}
+四つの Young 型を測る測定では、どの点でも同じ確率分布 $w_*$ が出る。したがって、この測定を何回くり返しても、完全分離可能な状態と GME の状態を区別できない。
+
+次元は、ブロックの大きさ $1,3,2,3$ から、それぞれの対角和を固定して $1^2+3^2+2^2+3^2-4=19$ となる。球の半径は、証明で保証できた値であり、最大の半径は分かっていない。
+
+\subsection{完全分離可能な球}\label{subsec:ext-sep-ball}
+\emph{手順 1：$\bar\mu$ を積状態で作る。} 四本の単位ベクトルの積 $\ket{\psi_1}\ket{\psi_2}\ket{\psi_3}\ket{\psi_4}$ を、同じ回転と粒子の入れ替えで平均すると、完全分離可能な Young 対角状態になる。その重みは四本の内積だけで決まる。次の四組をとる。
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+四本の選び方 & $w_4$ & $w_{31}$ & $w_{22}$ & $w_{211}$\\
+\midrule
+(i) 四本とも同じ & $1$ & $0$ & $0$ & $0$\\
+(ii) 三本が同じ、一本がそれに直交 & $\frac14$ & $\frac34$ & $0$ & $0$\\
+(iii) 二本ずつ同じで、二組は直交 & $\frac16$ & $\frac12$ & $\frac13$ & $0$\\
+(iv) 平面上で $120^\circ$ ずつの三本と、平面に直交する一本 & $\frac2{32}$ & $\frac{15}{32}$ & $\frac6{32}$ & $\frac9{32}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+これは既知の例の一部である \cite{ExtMaassen}。$w_*$ をこの四つの混合で書くと、下の行から順に割合が決まり、
+\[
+ (\text{i})\!:\!(\text{ii})\!:\!(\text{iii})\!:\!(\text{iv})=\frac{(9376467401,\ 5989371300,\ 1756599795,\ 15308704)}{17137747200}
+\]
+となる。四つとも正なので $\bar\mu$ は完全分離可能である。
+
+\emph{手順 2：余裕を取り出す。} $\bar\mu$ から単位行列を少し引いた $\bar\mu-\frac I{81000}$ の重みは $w_*-\frac{(15,45,12,9)}{81000}$ である。これを同じ四つで書いても、割合は四つとも正になる。よって $\bar\mu-\frac I{81000}$ は、積状態の、係数が非負の一次結合である。
+
+\emph{手順 3：小さなずれを吸収する。} 一粒子のエルミート行列の正規直交基底を四つ掛け合わせて、四粒子のエルミート行列の基底 $H_1,\dots,H_{6561}$（$6561=81^2$）を作る。各 $H_j$ は積の形なので、一粒子ごとに対角化すれば積ベクトルが固有ベクトルになる。固有値の絶対値は $1$ 以下だから、$I\pm H_j$ は積状態の非負の一次結合である。
+
+$D=\sum_jd_jH_j$ とすると、コーシー・シュワルツの不等式から $\sum_j|d_j|\le81\|D\|_F$ である。$\|D\|_F\le\frac1{81\cdot81000}=\frac1{6561000}$ なら $\sum_j|d_j|\le\frac1{81000}$ なので
+\[
+  \frac I{81000}+D=\Bigl(\frac1{81000}-\sum_j|d_j|\Bigr)I+\sum_j|d_j|\,(I\pm H_j)
+\]
+は積状態の非負の一次結合である。手順 2 と足して、$\bar\mu+D$ は完全分離可能になる。
+
+\subsection{\texorpdfstring{$V$}{V} の外へ出た分を測る}\label{subsec:ext-residual}
+$V$ の外に少し出た状態では、(E1) をそのまま使えない。そこで「$V$ からのはみ出しが小さければ、$[2,1,1]$ の成分も小さい」という形に強める。
+
+$R$ を $V$ への直交射影とする（\eqref{eq:compact-Pi} の $\Pi$ は直交射影ではないので、代わりには使えない）。$R$ は同じ回転で変わらず、$P_{[2,1,1]}$ と可換である。$T=RP_{[2,1,1]}$ とおき、状態 $\xi$ に対して
+\[
+  \epsilon(\xi)=\Tr((I-R)\xi)\quad(\text{はみ出しの量}),\qquad q(\xi)=\Tr(T\xi)\quad(V\text{ の中の }[2,1,1]\text{ の量})
+\]
+と定める。
+\begin{lemma}\label{lem:sigma-residual}
+biseparable な状態 $\xi$ はすべて
+\[
+  q(\xi)^2\le34\,\epsilon(\xi),\qquad
+  \Tr(W\xi)\ge0,\quad W=10^5(I-R)+\frac{17}{200000}I-T
+\]
+を満たす。
+\end{lemma}
+はみ出しが $0$ なら $q=0$ となり、(E1) に戻る。$W$ は、$\Tr(W\xi)<0$ なら $\xi$ が GME だと教える行列（witness）である。
+\begin{proof}
+\emph{手順 1：積ベクトルをそろえる。} $v$ を長さ $1$ の積ベクトルとする。$\operatorname{ran}T$ は $[2,1,1]$ 型の $3$ 次元空間一つで、回転は、行列式の因子を除いて $\mathbb C^3$ の回転として働く。よって、$v$ を回転して $Tv$ を、決まった実の単位ベクトル $\hat u$ の定数倍にできる。回転で積の形、$\epsilon$, $q$ は変わらない。$Y=\hat u\hat u^{\mathsf T}$ とおくと、$\hat u\cdot v=\hat u\cdot Tv$ なので
+\[
+  q(vv^\dagger)=\|Tv\|^2=|\hat u\cdot v|^2=|v^{\mathsf T}Yv| .
+\]
+
+\emph{手順 2：積ベクトルで $0$ になる式を引く。} $v$ の係数を二分割に従って行列に並べると、積ベクトルでは $2\times2$ の小行列式 $v_iv_j-v_kv_l$ がすべて $0$ である。これを $v^{\mathsf T}E_\nu v$（$E_\nu$ は実対称行列）と書く。二分割ごとに実数 $c_\nu$ をうまく選ぶと、
+\[
+  K=Y-\sum_\nu c_\nu E_\nu,\qquad RKR=0,\qquad \|K\|_F^2<17
+\]
+とできる（下の表。有理数の計算による）。
+
+\emph{手順 3：評価する。} $v^{\mathsf T}E_\nu v=0$ から $v^{\mathsf T}Yv=v^{\mathsf T}Kv$ である。$R$ は実対称で $RKR=0$ だから $(Rv)^{\mathsf T}K(Rv)=0$ を引いてよく、
+\begin{align*}
+ q(vv^\dagger)^2&=|v^{\mathsf T}Kv-(Rv)^{\mathsf T}K(Rv)|^2
+ \le\|K\|_F^2\,\|v\otimes v-Rv\otimes Rv\|^2\\
+ &=\|K\|_F^2\,(1-\|Rv\|^4)\le17\cdot2\,(1-\|Rv\|^2)=34\,\epsilon(vv^\dagger)
+\end{align*}
+となる。最後の不等式は $1-x^2=(1-x)(1+x)\le2(1-x)$（$0\le x\le1$）である。混合しても、$q^2$ の凸性から同じ不等式が成り立つ。
+
+\emph{手順 4：一次式に直す。} 相加相乗平均の不等式 $\sqrt{34\epsilon}\le k\epsilon+\frac{34}{4k}$ で $k=10^5$ とすると $q\le10^5\epsilon+\frac{17}{200000}$ となる。これが $\Tr(W\xi)\ge0$ である。
+\end{proof}
+この補題は\Cref{sec:compact-e1} の証明を使わないので、(E1) の独立な確認にもなっている。小行列式の線形結合で部分空間の中の積ベクトルを調べる方法には先行研究 \cite{ExtJLV} がある。ここでは、特定の成分だけが消えることと、その誤差の評価に使った。
+
+\paragraph{係数の計算}
+手順 2 の $c_\nu$ は、\path{verify_quadratic_gme.py} が有理数で求め、$RKR=0$ を全成分で確かめる。使う小行列式は、二つの語に現れる $0,1,2$ の個数の合計が $(4,2,2)$ のものだけでよい。
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+二分割 & $1|234$ & $2|134$ & $3|124$ & $4|123$ & $12|34$ & $13|24$ & $14|23$\\
+\midrule
+小行列式の個数 &75&75&75&75&92&92&92\\
+一次独立な条件の個数 &62&62&62&62&73&73&73\\
+$\|K\|_F^2$ の上界 &7&4&4&7&7&5&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+係数は次の最小二乗の式で決めている。$V$ を張る有理行列を $B$、$\hat u$ に比例する有理ベクトルを $u$ とし、条件 $B^{\mathsf T}KB=0$ を $c$ の連立一次方程式 $A^{\mathsf T}c=y$ と書く。初期値を $t_\nu=Y_{ij}-Y_{kl}$、$A$ の一次独立な列を集めた行列を $E$（列番号 $J$）として $c=t+E(E^{\mathsf T}E)^{-1}(y-A^{\mathsf T}t)_J$ とおく。
+
+\subsection{GME の球}
+\begin{proof}[\Cref{thm:sigma-balls} の証明]
+次元と 1 は示した。2 を示す。
+
+\emph{手順 1：中心で $W$ の値は負である。} $\mu_*$ は $V$ の中にあるので $\epsilon(\mu_*)=0$, $q(\mu_*)=w_{211}$ である。$\bar\mu$ では各型の向きが均等に混ざるから、$V$ に入らない割合は $[3,1]$ で $\frac13$、$[2,2]$ で $\frac12$、$[2,1,1]$ で $\frac23$ となり、
+\[
+ \epsilon(\bar\mu)=\frac{w_{31}}3+\frac{w_{22}}2+\frac{2w_{211}}3,\qquad q(\bar\mu)=\frac{w_{211}}3
+\]
+である。代入すると
+\[
+ \Tr(W\xi_*)=-\frac{37964540564809}{856887360000000000}<-4\cdot10^{-5} .
+\]
+
+\emph{手順 2：動かしても負のままである。} トレースが $0$ で $\|D\|_F\le10^{-13}$ の $D$ を足したときの変化は $(10^5\sqrt{27}+\sqrt3)\|D\|_F<10^{-7}$ 以下である。$27=81-54$ は $I-R$ の階数、$3$ は $T$ の階数である。よって $\Tr(W(\xi_*+D))<0$ で、\Cref{lem:sigma-residual} により GME である。
+
+\emph{手順 3：正値性。} $\mu_*$ と七つの部分転置は半正定値である。$\bar\mu-\frac I{81000}$ は積状態の非負の一次結合なので、自身も部分転置も半正定値である。よって $\xi_*$ とその部分転置の最小固有値は $\frac\eta{81000}>10^{-13}$ 以上になる。部分転置は成分の並べ替えで $\|D\|_F$ を変えないから、$D$ を足しても正定値である。
+\end{proof}
+
+手順 1 の $\epsilon(\bar\mu)$ は、本文の「二粒子に縮めたときの Werner 状態の割合」$p(w)=\frac{w_{31}}3+\frac{w_{22}}2+\frac{2w_{211}}3$ と同じ式である。$V$ を作るときに各型から除いた向きの割合 $\frac13,\frac12,\frac23$ が、二粒子に縮めたときに反対称になる割合と同じ値だからである。除く向きの数を変えれば、この一致はなくなる。
+
+$\bar\mu$ と $\mu_*$ を結ぶ線分 $(1-s)\bar\mu+s\mu_*$ では、biseparable な部分は $0\le s\le s_0$ の形である。$\|\mu_*-\bar\mu\|_F\le\sqrt2$ と上の二つの球から $10^{-7}\le s_0<1-10^{-8}$ が分かる。$s_0$ の値は分かっていない。
+
+\begin{corollary}[どんな雑音を混ぜても残る]\label{cor:sigma-noise}
+任意の状態 $\omega$ と $0\le s\le10^{-9}$ に対し、$(1-s)\mu_*+s\omega$ は GME で、七つの部分転置はすべて正定値である。
+\end{corollary}
+\begin{proof}
+$W$ の固有値は $10^5+\frac{17}{200000}$ 以下なので
+\[
+ \Tr\bigl(W((1-s)\mu_*+s\omega)\bigr)\le\frac{17}{200000}-(1-s)w_{211}+10^5s .
+\]
+$s\le10^{-9}$ では $10^5s\le10^{-4}$ で、右辺は $0.000085-0.000251+0.0001<0$ となる。よって GME である。
+
+部分転置については、七つの $\mu_*^{T_X}-10^{-9}I$ が正定値であることを、整数の計算で確かめてある。純粋状態の部分転置の負の固有値は、Schmidt 係数二つの積に負号をつけたものなので $-\frac12$ 以上である。混ぜても $\omega^{T_X}\succeq-\frac12I$ となる。したがって最小固有値は $(1-s)10^{-9}-\frac s2$ より大きく、$s\le10^{-9}$ で正である。
+\end{proof}
+ここでの $\omega$ は、同じ回転で変わらない状態でなくてもよく、重みが違ってもよい。
+
+\subsection{三つの qutrit では、境目が分かる}\label{subsec:ext-three}
+四つの qutrit の線分では $s_0$ が分かっていない。粒子を三つに減らすと、同じ現象が小さい行列で起き、境目の値も決まる。三粒子の $U^{\otimes3}$ 不変な状態については、二分割ごとの分離可能性と PPT を Eggeling--Werner \cite{ExtEggelingWerner01} が特徴付け、GME の判定と全二分割で PPT の GME の例を Denker--Imai--G\"uhne \cite{ExtDenkerImaiGuhne25} が与えている。下の witness は後者の Observation 5 にある $\Pi_J-\Pi_A$ の形で、新しいものではない。ここでは、Young 重みを固定した線分で境目を計算する。
+
+\paragraph{四つの射影}
+$T\ket{ijk}=\ket{kij}$ を粒子の巡回、$\omega=e^{2\pi\mathrm i/3}$ とする。対称と反対称の空間への射影 $S,A$（階数 $10,1$）と
+\[
+ J_+=\tfrac13(I+\omega T+\bar\omega T^\dagger),\qquad J_-=\tfrac13(I+\bar\omega T+\omega T^\dagger)\qquad(\text{階数 }8,8)
+\]
+は互いに直交し、和は $I$ である。$S,A$ は $[3],[1,1,1]$ 型、$J_++J_-$ は $[2,1]$ 型の空間への射影である。$[2,1]$ 型は二個現れ、$J_\pm$ はその二個を「回る向き」で分けている。$0\le p\le1$ に対し
+\[
+ \rho_p=\frac{24}{40}\cdot\frac S{10}+\frac2{40}A+\frac{7+6p}{40}\cdot\frac{J_+}8+\frac{7-6p}{40}\cdot\frac{J_-}8
+\]
+とおく。Young 重みは、どの $p$ でも $(w_{3},w_{21},w_{111})=(\frac35,\frac7{20},\frac1{20})$ である。変わるのは、$[2,1]$ 型の中での二つの向きの割合だけである。
+
+\begin{proposition}[三つの qutrit での境目]\label{prop:three-qutrits}
+$0\le p\le1$ のすべてで、$\rho_p$ の三つの部分転置は正定値である。$\rho_p$ が GME であるのは $p>\frac56$ のとき、かつそのときに限る。$\rho_0$ は完全分離可能である。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：$p>\frac56$ なら GME。} $W=J_--A$ とおく。biseparable な状態で $\Tr(W\xi)\ge0$ となることを示す。$TWT^\dagger=W$ なので、$1|23$ の積ベクトルだけを調べればよい。$W$ は共通の回転で変わらないから、第一粒子は $\ket0$ としてよい。第一粒子を $\ket0$ に固定した $6W$ は、残り二粒子の上の $9\times9$ 行列で、次の三種類の部分に分かれる。
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+二粒子の空間 & 行列 & 固有値\\
+\midrule
+$\ket{00}$ & $0$ & $0$\\
+$\ket{0k},\ket{k0}$（$k=1,2$） & $2\begin{pmatrix}1&\bar\omega\\ \omega&1\end{pmatrix}$ & $0,4$\\
+$\ket{jk}$（$j,k\in\{1,2\}$） & $I+U_{(2\,3)}$ & $0,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+どれも半正定値なので、$\Tr(W\xi)\ge0$ である。一方
+\[
+ \Tr(W\rho_p)=\frac{7-6p}{40}-\frac2{40}=\frac{5-6p}{40}
+\]
+は $p>\frac56$ で負になる。
+
+\emph{手順 2：混合で作るための道具。} 任意の状態を、共通の回転と巡回 $T$ で平均すると、$S,A,J_\pm$ の一次結合になる。$J_+$ と $J_-$ は $T$ の異なる固有値に当たるので、二つの間の項は巡回の平均で消える。平均した状態は、四つの割合 $(\Tr S\xi,\Tr A\xi,\Tr J_+\xi,\Tr J_-\xi)$ で決まる。平均は、完全分離可能な状態と biseparable な状態を、それぞれ同じ種類の状態に移す。
+
+\emph{手順 3：$\rho_0$ は完全分離可能。} $a_{1,2}=\frac12(-\ket0\pm\sqrt3\ket1)$ とする。$\ket0,a_1,a_2$ は、平面の中で $120^\circ$ ずつ離れている。
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+積ベクトル & 四つの割合 & 混ぜる割合\\
+\midrule
+$\ket{012}$ & $(\frac16,\frac16,\frac13,\frac13)$ & $\frac3{10}$\\
+$\ket{000}$ & $(1,0,0,0)$ & $\frac12$\\
+$\ket0a_1a_2$ & $(\frac14,0,\frac38,\frac38)$ & $\frac15$\\
+\midrule
+合計 & $(\frac{24}{40},\frac2{40},\frac7{40},\frac7{40})$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+合計は $\rho_0$ の割合に等しい。
+
+\emph{手順 4：$\rho_{5/6}$ は biseparable。}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+$1|23$ で積のベクトル & 四つの割合 & 混ぜる割合\\
+\midrule
+$\ket0\otimes\frac1{\sqrt2}(\ket{12}-\ket{21})$ & $(0,\frac13,\frac13,\frac13)$ & $\frac3{20}$\\[2pt]
+$\ket0\otimes\frac1{\sqrt2}(\ket{10}-\bar\omega\ket{01})$ & $(\frac12,0,\frac12,0)$ & $\frac12$\\[2pt]
+$\ket{000}$ & $(1,0,0,0)$ & $\frac7{20}$\\
+\midrule
+合計 & $(\frac{24}{40},\frac2{40},\frac{12}{40},\frac2{40})$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+合計は $\rho_{5/6}$ の割合に等しい。二本目のベクトルは、手順 1 の表で固有値 $0$ に当たる。$\rho_p$ は $p$ の一次式なので、$0\le p\le\frac56$ の $\rho_p$ は $\rho_0$ と $\rho_{5/6}$ の混合で、biseparable である。
+
+\emph{手順 5：部分転置。} 巡回で移り合うので、第一粒子の部分転置だけを調べる。置換で書くと
+\[
+ \rho_p=\frac1{2400}\bigl(79I+4(U_{(1\,2)}+U_{(1\,3)}+U_{(2\,3)})+cT+\bar cT^\dagger\bigr),\qquad c=\tfrac{53}2+15\sqrt3\,p\,\mathrm i
+\]
+である。$\ket{\varphi_k}=\sum_i\ket{iik}$, $\ket{\psi_k}=\sum_i\ket{iki}$（$k=0,1,2$）の張る $6$ 次元空間の外では、$U_{(1\,2)},U_{(1\,3)},T,T^\dagger$ の部分転置は $0$ になる。そこでの固有値は、$U_{(2\,3)}=\pm1$ に応じて $\frac{79\pm4}{2400}$、すなわち $\frac{83}{2400}$（$15$ 個）と $\frac1{32}$（$6$ 個）である。$6$ 次元空間では、各 $k$ について同じ $2\times2$ 行列
+\[
+ \frac1{2400}\begin{pmatrix}91+c&8+3c\\8+3\bar c&91+\bar c\end{pmatrix}
+\]
+が現れる（$\varphi_k,\psi_k$ は直交しないので、この行列はエルミートでない）。その二つの固有値は、和が $\frac{47}{480}$、積が $\frac{41-36p^2}{38400}$ で、$0\le p\le1$ ではどちらも正である。よって部分転置は正定値である。
+\end{proof}
+
+部分転置の条件だけなら $p=\frac{\sqrt{41}}6\approx1.07$ まで満たされるので、GME の境目 $\frac56$ の前後で、部分転置が正定値であることは変わらない。$\frac56<p\le1$ では、$\rho_p$ と部分転置がどれも正定値で $\Tr(W\rho_p)<0$ なので、近くの状態も同じ性質をもつ。
+
+\path{verify_three_qutrits.py} は、$p$ を文字のまま扱い、この証明の表と固有値を $27\times27$ 行列で確かめる。
+
+\begin{analogy}
+四種類の色のうち二色が「右回りの緑」と「左回りの緑」だとする。Young 重みの測定は「緑」とだけ報告し、回る向きを報告しない。$\rho_p$ は緑の量を変えずに右回りの割合だけを増やした状態で、右回りが全体の $\frac{12}{40}$ を超えると、二組に分けた積状態の混合では作れなくなる。
+\end{analogy}

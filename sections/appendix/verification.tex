@@ -1,5 +1,5 @@
 \section{検証プログラム}\label{app:symbolic-check}
-本文の計算を確かめるプログラムを同じパッケージに収めた。\Cref{prop:finite-product-decomposition} のうち $[3,1]$ と $[2,2]$ の整数等式は、プログラムと Lean で確認した。\Cref{cor:young-simplex-bisep} の証明はこの命題を使わない。ほかの定理と命題の証明は紙の上で追える。
+本文の計算を確かめるプログラムを同じパッケージに収めた。\Cref{prop:finite-product-decomposition} のうち $[3,1]$ と $[2,2]$ の整数等式は、プログラムと Lean で確認した。\Cref{cor:young-simplex-bisep} の証明はこの命題を使わない。六つの qutrit の\Cref{thm:six-curve} は整数行列の等式と半正定値性に計算機を用いる。
 
 \begin{center}\footnotesize
 \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{22mm}}
@@ -7,6 +7,7 @@
 プログラム（\texttt{tools/numerics/}） & 確かめる内容 & 演算\\
 \midrule
 \texttt{verify\_pt\_spectrum.py} & \Cref{tab:pt-spectrum} の固有値と重複度、\Cref{prop:ppt-vertices} の恒等式と $10$ 通りの連立方程式 & 有理数\\
+\texttt{verify\_two\_particle\_reduction.py} & \Cref{prop:reduce-to-werner} の二粒子への縮約、Werner 状態と isotropic 状態の対応、交換の期待値 & 有理数\\
 \texttt{verify\_finite\_product\_decomposition.py} & \Cref{prop:finite-product-decomposition} の $81\times81$ 行列の等式 & 整数\\
 \texttt{verify\_column\_criterion.py} & \Cref{thm:column-criterion} の例 & \Cref{rem:column-numerics} に記載\\
 \texttt{verify\_cutwise\_ppt.py} & \Cref{sec:cutwise-ppt} の公式と例 & \Cref{rem:cutwise-numerics} に記載\\
@@ -17,3 +18,22 @@
 \end{tabularx}
 \end{center}
 実行方法はパッケージの \texttt{README.md} に記す。Lean 4 の形式化は \texttt{lean\_ppt/} にあり、\texttt{lake build} で確認できる。対応する主張は\Cref{subsec:lean-scope}の表の通りである。
+
+\paragraph{追加分の追試}
+同じディレクトリで Python の最適化オプションを付けずに実行する。
+\begin{itemize}
+\item \path{verify_young_fs.py} と \path{verify_young_dimension.py} は Gram 行列、双対、$1/19$ の恒等式、動く頂点を照合する。
+全次元の網羅性は本文で証明し、数値を固定した頂点列挙は補助検査とする。
+\item \path{verify_young_types.py} は混合型の低次元例、二次の圧縮例、特異なモーメント行列と交換期待値を調べる。
+\path{verify_young_type211.py} は四粒子の圧縮を、すべての置換について記号計算で展開する。
+\item \path{verify_young_multiplicity.py} は \Cref{ex:one-isotype} の有理行列を再構成する。
+\path{verify_multiplicity_construction.py} は、\Cref{prop:direct-counterexample} の作り方を七つの図形と五つの qutrit の例で調べ、\Cref{prop:joint-noise,prop:white-noise} の境界を確かめる。
+\item \path{verify_activation.py} は \Cref{sec:activation} の体積の比と二個の witness を有理数で確かめる。
+\item \path{verify_copy_number.py} は \Cref{sec:activation} の積ベクトルの重み、$\Omega_{[3,1]}^{\otimes2}$ の分解、$\Omega_{[3,1]}^{\otimes3}$ の witness を整数と有理数で確かめる。
+witness の探索には \path{search_two_copy_witness.py} と \path{search_three_copy_witness.py}（cvxpy が必要）を使った。検証には要らない。
+\item \path{verify_six_ppt.py} と \path{verify_six_crosscheck.py} は
+\Cref{subsec:six-certificate} の主計算と別計算である。
+\item 拡張稿の \path{verify_e1_by_hand.py} は、積ベクトルの条件 (E1) の手計算による証明に出る表と数を照合する。
+\item 拡張稿の \path{verify_three_qutrits.py} は、三つの qutrit の線分の部分転置、witness、積状態の混合を調べる。
+\item 拡張稿の \path{verify_quadratic_gme.py} は支持への制限、二次小行列式の係数と両半径を有理数で照合する。
+\end{itemize}

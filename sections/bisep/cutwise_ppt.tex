@@ -1,140 +1,238 @@
-\section{一つの二分割に関する PPT と分離可能性}\label{sec:cutwise-ppt}
+\section{二分割を一つに固定したときの PPT と分離可能性}\label{sec:cutwise-ppt}
+\begin{roadmap}
+biseparable であることに PPT は要らなかった。では PPT は何を意味しているのか。本節では、\textbf{二分割を一つに固定したときの分離可能性}と比べる。以下「カット」は二分割を指す。
 
-\Cref{cor:young-simplex-bisep} により、Young 対角状態の biseparability に PPT 条件は要らない。本節では、PPT 条件が\textbf{一つの二分割に関する分離可能性}と同値になる範囲を調べる。二分割 $A|B$ に関する分離可能状態とは、$\rho_A\otimes\rho_B$ の形の状態の凸結合をいう。以下「カット」は二分割を指す。
+カット $A|B$ で分離可能なら、そのカットで PPT である。逆が成り立つ範囲を調べると、次のようになる。
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+カット & $n$ と $d$ & PPT $\Rightarrow$ 分離可能 & \\
+\midrule
+$1|(n-1)$ & すべて & 成り立つ & \Cref{thm:one-vs-rest}\\
+$2|2$ & $n=4$、$d=3$ と偶数の $d$ & 成り立つ & \Cref{prop:two-two-cut}\\
+$2|2$ & $n=4$、奇数の $d\ge5$ & 破れる & \Cref{prop:two-two-cut}\\
+七つのすべて & $n=4$、すべての $d$ & 成り立つ & \Cref{prop:four-all-cuts}\\
+$2|3$ & $n=5$, $d=2$ & 破れる & \Cref{prop:five-qubits}\\
+\bottomrule
+\end{tabular}
+\end{center}
+四つの qutrit では、$\mathrm{PPPT}$ は「七つのカットのそれぞれで分離可能な状態の集合」になる（\Cref{cor:pppt-cutwise}）。
+\end{roadmap}
 
-結論は次の通りである。$1|(n-1)$ カットでは、任意の $n,d$ で PPT と分離可能性が一致する（\Cref{thm:one-vs-rest}）。$n=4$ の $2|2$ カットでは、$d=3$ と偶数の $d$ で一致し、奇数の $d\ge5$ で一致しない（\Cref{prop:two-two-cut}）。ただし $n=4$ で七つの二分割すべての PPT を課すと、任意の $d$ で各二分割の分離可能性が従う（\Cref{prop:four-all-cuts}）。$n=5$ の $2|3$ カットでは $d=2$ で既に一致しない（\Cref{prop:five-qubits}）。既知の部分は\Cref{rem:cutwise-prior}に記す。
+「それぞれのカットで分離可能」と「biseparable」は違う。前者は、一つの状態がどのカットで見ても積状態の混合になることを求める。後者は、カットの違う積状態を混ぜたものでよい。$\Delta$ と $\mathrm{PPPT}$ の差は、この違いから来る。
 
-\subsection{ブロックへの還元}
-
-$\mu\vdash k$, $\ell(\mu)\le d$ に対し、$V_\mu$ を $S_k$ の Specht 表現、$f^\mu$ をその次元、$U_\mu$ を最高ウェイト $\mu$ の $U(d)$ の既約表現とする。
+\subsection{小さいブロックに分ける}
+$V_\mu$ を置換の表現、$f^\mu$ をその次元、$U_\mu$ を回転 $U(d)$ の表現とする（\Cref{sec:schur-weyl-proof}）。$k$ 粒子の空間は $\bigoplus_\mu V_\mu\otimes U_\mu$ と分かれる。
 
 \begin{lemma}[ブロックへの還元]\label{lem:cut-blocks}
-$n=k+(n-k)$ とし、$\rho(w)=\sum_\lambda w_\lambda\Omega_\lambda$ を $k|(n-k)$ カットで見る。$\mu_1\vdash k$, $\mu_2\vdash n-k$ に対して $P_{\mu_1}\otimes P_{\mu_2}$ で切り出した部分は
+$\rho(w)=\sum_\lambda w_\lambda\Omega_\lambda$ を $k|(n-k)$ カットで見る。$k$ 粒子の側を図形 $\mu_1$、残りの側を図形 $\mu_2$ の成分に制限した部分は
 \[
   \frac{1}{f^{\mu_1}f^{\mu_2}}\,I_{V_{\mu_1}\otimes V_{\mu_2}}\otimes\sigma_{\mu_1\mu_2}
 \]
-の形であり、$\sigma_{\mu_1\mu_2}$ は $U_{\mu_1}\otimes U_{\mu_2}$ 上の $U(d)$ 不変な正作用素である。$\rho(w)$ がこのカットで分離可能（PPT）であることは、$0$ でないすべての $\sigma_{\mu_1\mu_2}$ がトレースで割ったあと分離可能（PPT）であることと同値である。$U_{\mu_1}\otimes U_{\mu_2}$ が重複度をもたないとき、その中に現れる $\lambda$ について、$\sigma_{\mu_1\mu_2}$ の $U_\lambda$ 成分のトレースは $w_\lambda f^{\mu_1}f^{\mu_2}/f^\lambda$ である。
+の形で、$\sigma_{\mu_1\mu_2}$ は $U_{\mu_1}\otimes U_{\mu_2}$ の上の、回転で不変な半正定値作用素である。$\rho(w)$ がこのカットで分離可能（PPT）であることは、$0$ でないすべての $\sigma_{\mu_1\mu_2}$ が分離可能（PPT）であることと同値である。
+
+$U_{\mu_1}\otimes U_{\mu_2}$ に同じ成分が二度現れないとき、$\sigma_{\mu_1\mu_2}$ の中の $U_\lambda$ 成分のトレースは $w_\lambda f^{\mu_1}f^{\mu_2}/f^\lambda$ である。
 \end{lemma}
+最後の主張から、\textbf{ブロックの中の重みの比は $w_\lambda/f^\lambda$ の比}になる。以下ではこれを繰り返し使う。
 \begin{proof}
-$\rho(w)$ は $U^{\otimes n}$ と $S_n$ の作用と可換なので、とくに $S_k\times S_{n-k}$ と可換である。$(\mathbb C^d)^{\otimes k}=\bigoplus V_{\mu}\otimes U_{\mu}$ と Schur の補題により、$\rho(w)$ は異なる組 $(\mu_1,\mu_2)$ を混ぜず、各ブロックは上の形である。局所射影 $P_{\mu_1}\otimes P_{\mu_2}$ と $V_{\mu_1}\otimes V_{\mu_2}$ 上の部分トレースは分離可能性と PPT を保つ。逆に、各ブロックが分離可能（PPT）なら、その和である $\rho(w)$ も分離可能（PPT）である。$V_\lambda$ の $S_k\times S_{n-k}$ への制限に $V_{\mu_1}\otimes V_{\mu_2}$ が現れる回数を $c^\lambda_{\mu_1\mu_2}$ とすると、$\Tr(\Omega_\lambda\,P_{\mu_1}\otimes P_{\mu_2})=c^\lambda_{\mu_1\mu_2}f^{\mu_1}f^{\mu_2}/f^\lambda$ である。$c^\lambda_{\mu_1\mu_2}$ は $U_{\mu_1}\otimes U_{\mu_2}$ における $U_\lambda$ の重複度でもあるので、最後の主張では $1$ である。
+$\rho(w)$ は、左右それぞれの側の中の入れ替えと可換である。Schur の補題により、異なる組 $(\mu_1,\mu_2)$ は混ざらず、各ブロックは上の形になる。片側だけの射影や部分トレースは分離可能性と PPT を保つので、$\rho(w)$ が分離可能（PPT）なら各ブロックもそうである。逆に、各ブロックが分離可能（PPT）なら、その和もそうである。トレースについては、$V_\lambda$ を左右の入れ替えだけでみたとき $V_{\mu_1}\otimes V_{\mu_2}$ が $c$ 回現れるなら、$\Tr(\Omega_\lambda\,P_{\mu_1}\otimes P_{\mu_2})=c\,f^{\mu_1}f^{\mu_2}/f^\lambda$ である。$c$ は $U_{\mu_1}\otimes U_{\mu_2}$ に $U_\lambda$ が現れる回数でもあるので、最後の主張では $c=1$ である。
 \end{proof}
 
-\subsection{\texorpdfstring{$1|(n-1)$}{1|(n-1)} カット}
-
+\subsection{\texorpdfstring{$1|(n-1)$}{1|(n-1)} カット：根の位置で判定する}
 \begin{theorem}\label{thm:one-vs-rest}
-$\mu$ を高々 $d$ 行の Young 図形とする。$\mathbb C^d\otimes U_\mu$ 上の $U(d)$ 不変状態は、PPT であるとき、かつそのときに限り分離可能である。とくに、任意の $n\ge2$, $d\ge2$ と $w\in\Delta_{n,d}$ について、$\rho(w)$ が $1|(n-1)$ カットで PPT であることと、そのカットで分離可能であることは同値である。
+$\mu$ を高々 $d$ 行の Young 図形とする。$\mathbb C^d\otimes U_\mu$ の上の、回転で不変な状態は、PPT であるとき、かつそのときに限り分離可能である。とくに、任意の $n\ge2$, $d\ge2$ と $w\in\Delta_{n,d}$ について、$\rho(w)$ が $1|(n-1)$ カットで PPT であることと、分離可能であることは同値である。
 \end{theorem}
 
-類推として、PPT 条件を「いくつかの部屋の両端で行う気圧の測定」とみる。各部屋の両端で気圧の符号が逆なら、部屋の中に値 $0$ の点がある。以下では、状態に多項式 $Q$ を対応させる。PPT 条件は各部屋の両端での $Q$ の符号を定め、中間値の定理から $Q$ の根が一つずつ部屋に入る。根がすべて部屋の端にある $Q$ は積状態に当たり、他の $Q$ はそれらの凸結合になる。
+\paragraph{考え方}
+状態に多項式 $Q$ を対応させる。すると、二つの性質が $Q$ の根の位置で読める。
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+状態の性質 & $Q$ の根\\
+\midrule
+PPT & 決まった区間に一つずつ入っている\\
+特別な積状態の平均 & すべて区間の端にある\\
+\bottomrule
+\end{tabular}
+\end{center}
+区間の中の点は、両端の点の混合で書ける。だから PPT な状態は積状態の混合で書ける。
 
-\paragraph{記号}
-$l_i=\mu_i-i$（$1\le i\le d$）とおく。$l_1>l_2>\dots>l_d$ である。Pieri の規則により
+\begin{worked}[四つの qutrit、$\mu={[2,1]}$ のブロックを $w_{\mathrm{V2}}$ で調べる]
+\emph{(1) 準備。} $l_i=\mu_i-i$ とおくと $(l_1,l_2,l_3)=(2-1,\,1-2,\,0-3)=(1,-1,-3)$。区間は
+\[
+  I_1=[l_2,\,l_1-1]=[-1,0],\qquad I_2=[l_3,\,l_2-1]=[-3,-2] .
+\]
+\emph{(2) 状態から多項式へ。} ブロックに現れるのは $[3,1],[2,2],[2,1,1]$ で、重みを $(p_1,p_2,p_3)$ とする。二次式 $Q(x)=x^2+\cdots$ を
+\[
+  Q(1)=8p_1,\qquad Q(-1)=-4p_2,\qquad Q(-3)=8p_3
+\]
+で決める。係数 $8,-4,8$ は $\prod_{j\ne i}(l_i-l_j)$ である。
+
+\emph{(3) $w_{\mathrm{V2}}=(7,48,24,36)/115$ を入れる。} 重みの比は $\frac{48}3:\frac{24}2:\frac{36}3=16:12:12$ なので、$(p_1,p_2,p_3)=(\frac25,\frac3{10},\frac3{10})$。よって $Q(1)=\frac{16}5$, $Q(-1)=-\frac65$, $Q(-3)=\frac{12}5$ となり、$Q(x)=x^2+\frac{11}5x=x\bigl(x+\frac{11}5\bigr)$ である。根は $0\in I_1$ と $-\frac{11}5\in I_2$ で、二つとも区間に入る。このブロックは PPT である。
+
+\emph{(4) 積状態の混合に分ける。} 根を区間の端におくと、四つの積状態の重みが出る。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+根 $(r_1,r_2)$ & $(-1,-3)$ & $(-1,-2)$ & $(0,-3)$ & $(0,-2)$\\
+\midrule
+$(p_1,p_2,p_3)$ & $(1,0,0)$ & $(\frac34,0,\frac14)$ & $(\frac12,\frac12,0)$ & $(\frac38,\frac14,\frac38)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$-\frac{11}5=\frac15\cdot(-3)+\frac45\cdot(-2)$ なので、同じ割合で混ぜると
+\[
+  \tfrac15\bigl(\tfrac12,\tfrac12,0\bigr)+\tfrac45\bigl(\tfrac38,\tfrac14,\tfrac38\bigr)=\bigl(\tfrac25,\tfrac3{10},\tfrac3{10}\bigr)
+\]
+となり、もとの状態に戻る。積状態の混合で書けた。
+
+\emph{(5) PPT でない例。} $\Omega_{[2,2]}$ では $(p_1,p_2,p_3)=(0,1,0)$ で、$Q(1)=Q(-3)=0$、根は $1$ と $-3$ である。$1$ は $I_1$ に入らないので、PPT でない。
+\end{worked}
+
+\paragraph{一般の記号}
+$l_i=\mu_i-i$（$1\le i\le d$）とおく。$l_1>l_2>\dots>l_d$ である。箱を一つ加えるか、一つ除く規則（Pieri の規則）により
 \[
   \mathbb C^d\otimes U_\mu=\bigoplus_iU_{\mu+\varepsilon_i},\qquad
   \overline{\mathbb C^d}\otimes U_\mu=\bigoplus_iU_{\mu-\varepsilon_i}
 \]
-であり、$\mu\pm\varepsilon_i$ が非増加列となる $i$ だけが現れる。どちらも重複度をもたない。$U(d)$ 不変状態 $\sigma$ の $U_{\mu+\varepsilon_i}$ 上の重みを $p_i$、第一因子に関する部分転置 $\sigma^{\Gamma}$ の $U_{\mu-\varepsilon_i}$ 成分のトレースを $p'_i$ と書く。現れない $i$ では $p_i=0$, $p'_i=0$ とする。$\sigma\ge0$ は $p_i\ge0$ と、$\sigma^\Gamma\ge0$ は $p'_i\ge0$ と同値である。
+となる。$\mu\pm\varepsilon_i$ は $i$ 行目の箱を一つ増減したもので、図形になる $i$ だけが現れ、同じ成分は二度現れない。左が状態、右がその部分転置の分解である。状態の $U_{\mu+\varepsilon_i}$ 成分の重みを $p_i$、部分転置の $U_{\mu-\varepsilon_i}$ 成分のトレースを $p'_i$ と書く。現れない $i$ では $p_i=0$, $p'_i=0$ とする。同じ成分が二度現れないので、各成分の上で作用素は数を掛けるだけになる。よって
+\[
+  \text{状態である}\iff\text{すべての }p_i\ge0,\qquad\text{PPT}\iff\text{さらにすべての }p'_i\ge0 .
+\]
 
-$\nu=(\nu_1,\dots,\nu_{d-1})$ が $\mu_{j+1}\le\nu_j\le\mu_j$ を満たすとき、$\nu$ は $\mu$ と\textbf{交錯する}という。$U_\mu$ の $U(d-1)$ への制限は、交錯する $\nu$ にわたる重複度のない直和である。
+$\nu=(\nu_1,\dots,\nu_{d-1})$ が $\mu_{j+1}\le\nu_j\le\mu_j$ を満たすとき、$\nu$ は $\mu$ と\textbf{交錯する}という。$U_\mu$ を、$e_d$ を動かさない回転 $U(d-1)$ でみると、交錯する $\nu$ の成分が一度ずつ現れる。
 
 \begin{lemma}[積状態の重み]\label{lem:interlacing-weights}
-$e_d$ を固定する $U(d-1)$ について、$\varphi_\nu\in U_\mu$ を $\nu$ 成分の単位ベクトルとし、$m_j=\nu_j-j-1$, $Q_\nu(x)=\prod_{j=1}^{d-1}(x-m_j)$ とおく。$e_d\otimes\varphi_\nu$ の twirl について
+$\varphi_\nu\in U_\mu$ を $\nu$ 成分の単位ベクトルとし、$m_j=\nu_j-j-1$, $Q_\nu(x)=\prod_{j=1}^{d-1}(x-m_j)$ とおく。$e_d\otimes\varphi_\nu$ を平均した状態について
 \[
   p_i=\frac{Q_\nu(l_i)}{\prod_{j\ne i}(l_i-l_j)},\qquad
   p'_i=\frac{Q_\nu(l_i-1)}{\prod_{j\ne i}(l_i-l_j)} .
 \]
 \end{lemma}
 \begin{proof}
-$\varphi\mapsto P_{\mu+\varepsilon_i}(e_d\otimes\varphi)$ は $U(d-1)$ 同変なので、$p_i$ は $\nu$ 成分の単位ベクトルの選び方によらない。第一の式は既約 Wigner 係数の二乗の公式として知られ、\cite[Theorem~1]{RicoEtAl25} と \cite{Reuvers26} がこの形で用いている。第二の式は双対から従う。$|e_d\rangle\!\langle e_d|$ の転置は $\overline{\mathbb C^d}$ の同じ形の射影なので、$p'_i$ は $\bar e_d\otimes\varphi_\nu$ の $U_{\mu-\varepsilon_i}$ 上の重みである。複素共役をとると $\mathbb C^d\otimes U_{\mu^*}$ の重みになる。ここで $\mu^*_i=-\mu_{d+1-i}$, $\nu^*_j=-\nu_{d-j}$ であり、対応する量は $l^*_i=-l_{d+1-i}-(d+1)$, $m^*_j=-m_{d-j}-(d+2)$ となる。よって
+\emph{第一の式。} 既約 Wigner 係数の二乗の公式として知られ、\cite[Theorem~1]{RicoEtAl25} と \cite{Reuvers26} がこの形で使っている。$e_d$ を動かさない回転と可換な写像を通して決まるので、$\nu$ 成分のどの単位ベクトルを選んでも値は同じである。
+
+\emph{第二の式。} $\ket{e_d}\!\bra{e_d}$ を転置すると、共役な空間 $\overline{\mathbb C^d}$ の同じ形の射影になる。よって $p'_i$ は $\bar e_d\otimes\varphi_\nu$ の重みである。全体の複素共役をとると、図形が $\mu^*_i=-\mu_{d+1-i}$, $\nu^*_j=-\nu_{d-j}$ に替わり、第一の式が使える。対応する量は $l^*_i=-l_{d+1-i}-(d+1)$, $m^*_j=-m_{d-j}-(d+2)$ なので
 \[
-  l^*_i-m^*_j=-(l_{d+1-i}-1-m_{d-j}),\qquad l^*_i-l^*_j=-(l_{d+1-i}-l_{d+1-j})
+  l^*_i-m^*_j=-(l_{d+1-i}-1-m_{d-j}),\qquad l^*_i-l^*_j=-(l_{d+1-i}-l_{d+1-j}) .
 \]
-で、分子と分母の因子はともに $d-1$ 個だから符号は打ち消し合う。$\mu^*$ の成分は負になり得るが、$\det$ のべきをテンソル積すると $l_i,m_j$ がすべて同じ整数だけずれ、公式は変わらない。
+分子と分母の因子はともに $d-1$ 個で、符号は打ち消し合う。残るのは、第一の式の $l_i$ を分子でだけ $l_i-1$ に替えたものである。$\mu^*$ には負の成分が現れるが、行列式のべきを掛けると $l_i,m_j$ がすべて同じ整数だけずれ、公式は変わらない。
 \end{proof}
 
 \begin{proof}[\Cref{thm:one-vs-rest} の証明]
-分離可能なら PPT であるから、逆を示す。
+分離可能なら PPT である（\Cref{subsec:pt-definition}）。逆を示す。
 
-\textbf{(1) 多項式の対応。} $\sum_ip_i=1$ を満たす実数の組 $(p_i)$（現れない $i$ では $p_i=0$）に対し、$d-1$ 次以下の多項式 $Q$ を $Q(l_i)=p_i\prod_{j\ne i}(l_i-l_j)$ で定める。Lagrange 補間により $Q$ は一意に存在し、$x^{d-1}$ の係数は $\sum_ip_i=1$ である。このとき
+\emph{手順 1：状態から多項式へ。} $(p_i)$ に対し、$d-1$ 次以下の多項式 $Q$ を
+\[
+  Q(l_i)=p_i\prod_{j\ne i}(l_i-l_j)\qquad(1\le i\le d)
+\]
+で決める。$d$ 個の点での値を決めたので、$Q$ は一通りに定まる（Lagrange 補間）。補間の公式から、$x^{d-1}$ の係数は $\sum_ip_i=1$ である。
+
+\emph{手順 2：部分転置も $Q$ で書ける。} すべての状態で
 \begin{equation}\label{eq:dual-weights-Q}
   p'_i=\frac{Q(l_i-1)}{\prod_{j\ne i}(l_i-l_j)}
 \end{equation}
-が成り立つ。両辺は $(p_i)$ のアフィン関数なので、$Q_\nu$ に対応する点が $(p_i)$ の空間をアフィンに張ることを見れば、\Cref{lem:interlacing-weights} から従う。$\mu_j=\mu_{j+1}$ なら $m_j=l_{j+1}$ と一つに定まる。$\mu_j>\mu_{j+1}$ となる $j$ の個数を $r$ とすると、$Q_\nu$ は共通因子と、二つ以上の値をとれる $r$ 個の根の一次因子との積である。各因子は根について一次だから、これらのアフィン包は $r$ 個の根を任意の実数に動かしたもののアフィン包に等しく、共通因子と $r$ 次モニック多項式との積の全体である。その次元 $r$ は、現れる $i$ の個数 $r+1$ から $1$ を引いた数に等しい。
+が成り立つ。積状態 $Q=Q_\nu$ では\Cref{lem:interlacing-weights}がこれを示している。両辺は $(p_i)$ の一次式なので、積状態に当たる点が、$(p_i)$ の動く空間を（一次結合で）張ることを見ればよい。$\mu_j=\mu_{j+1}$ となる $j$ では、$m_j=l_{j+1}$ と決まっている。$\mu_j>\mu_{j+1}$ となる $j$ が $r$ 個あれば、$Q_\nu$ は $r$ 個の根をそれぞれ二つ以上の値に動かせる。根ごとに一次式なので、これらは「決まった因子 $\times$ $r$ 次の最高次係数 $1$ の多項式」の全体を張る。その次元 $r$ は、現れる $p_i$ の個数 $r+1$ から、和が $1$ という条件の分を引いた数に等しい。
 
-\textbf{(2) 根の位置。} $\sigma$ を PPT とする。$j<i$ の因子が負なので $\prod_{j\ne i}(l_i-l_j)$ の符号は $(-1)^{i-1}$ である。よって $p_i\ge0$, $p'_i\ge0$ は
+\emph{手順 3：PPT から根の位置が決まる。} 分母 $\prod_{j\ne i}(l_i-l_j)$ には負の因子が $i-1$ 個あるので、符号は $(-1)^{i-1}$ である。よって $p_i\ge0$, $p'_i\ge0$ は
 \[
-  (-1)^{i-1}Q(l_i)\ge0,\qquad(-1)^{i-1}Q(l_i-1)\ge0\qquad(1\le i\le d)
+  (-1)^{i-1}Q(l_i)\ge0,\qquad(-1)^{i-1}Q(l_i-1)\ge0
 \]
-と同値である。$1\le j\le d-1$ に対し $I_j=[l_{j+1},\,l_j-1]$ とおく。$Q(l_j-1)$ の符号は $(-1)^{j-1}$ か $0$、$Q(l_{j+1})$ の符号は $(-1)^j$ か $0$ なので、中間値の定理により $Q$ は $I_j$ に根 $r_j$ をもつ。$\mu_j=\mu_{j+1}$ のとき $I_j$ は一点 $l_{j+1}=l_j-1$ であり、二つの符号条件からその点で $Q=0$ となる。$l_j-1<l_j$ だから $I_1,\dots,I_{d-1}$ は互いに交わらない。$Q$ は $d-1$ 次なので、根は $r_1,\dots,r_{d-1}$ で尽き、$Q(x)=\prod_j(x-r_j)$ である。
+と同値である。区間 $I_j=[l_{j+1},\,l_j-1]$（$1\le j\le d-1$）の両端を見る。右端での符号は $(-1)^{j-1}$ か $0$、左端での符号は $(-1)^j$ か $0$ である。符号が逆なので、中間値の定理により $Q$ は $I_j$ に根 $r_j$ をもつ。$I_j$ が一点になるとき（$\mu_j=\mu_{j+1}$）は、二つの条件からその点で $Q=0$ となる。$I_1,\dots,I_{d-1}$ は互いに交わらず、$Q$ は $d-1$ 次だから、根はこれで尽きる：$Q(x)=\prod_j(x-r_j)$。
 
-\textbf{(3) 積状態への分解。} $I_j$ の両端は $\nu_j=\mu_{j+1}$ と $\nu_j=\mu_j$ のときの $m_j$ である。$r_j=(1-t_j)l_{j+1}+t_j(l_j-1)$, $0\le t_j\le1$ と書く。$\prod_j(x-r_j)$ は各 $r_j$ について一次だから、$Q$ は $\nu_j\in\{\mu_{j+1},\mu_j\}$ にわたる $Q_\nu$ の凸結合である。$Q$ と $(p_i)$ の対応はアフィンなので、$\sigma$ は $e_d\otimes\varphi_\nu$ の twirl の凸結合である。twirl は局所ユニタリによる平均であるから、$\sigma$ は分離可能である。
+\emph{手順 4：根を端に寄せて積状態に分ける。} $I_j$ の左端と右端は、それぞれ $\nu_j=\mu_{j+1}$ と $\nu_j=\mu_j$ のときの $m_j$ である。
+\[
+  r_j=(1-t_j)\,l_{j+1}+t_j\,(l_j-1),\qquad0\le t_j\le1
+\]
+と書く。$\prod_j(x-r_j)$ は各 $r_j$ について一次式なので、$Q$ は、根がすべて端にある多項式 $Q_\nu$ の混合になる。混合の割合は $t_j$ と $1-t_j$ の積である。$Q$ と $(p_i)$ の対応は一次式なので、もとの状態は $e_d\otimes\varphi_\nu$ の平均の混合である。平均は片側ずつのユニタリで行うので、分離可能である。
 
-後半は、$S_1$ の表現が自明であることに注意して \Cref{lem:cut-blocks} を適用すればよい。
+後半は、一粒子の側の置換の表現が自明であることに注意して、\Cref{lem:cut-blocks} を使えばよい。
 \end{proof}
 
-\subsection{\texorpdfstring{$n=4$}{n=4} の \texorpdfstring{$2|2$}{2|2} カット}
-
-$\mathrm{Sym}^2=U_{[2]}$, $\Lambda^2=U_{[1,1]}$ と書く。単位ベクトル $a=\sum A_{ij}e_i\otimes e_j$, $b=\sum B_{ij}e_i\otimes e_j$ がそれぞれ $\mathrm{Sym}^2$ か $\Lambda^2$ に属するとし
+\subsection{\texorpdfstring{$2|2$}{2|2} カット：二つの数で判定する}
+$n=4$ とする。二粒子の空間は、対称な部分 $\mathrm{Sym}^2=U_{[2]}$ と反対称な部分 $\Lambda^2=U_{[1,1]}$ に分かれる。それぞれの側のベクトルを行列で表す：$a=\sum A_{ij}e_i\otimes e_j$, $b=\sum B_{ij}e_i\otimes e_j$。対称なら $A^{\mathsf T}=A$、反対称なら $A^{\mathsf T}=-A$ である。$a,b$ を単位ベクトルとし、
 \[
   x=\Tr(AA^\dagger BB^\dagger),\qquad y=|\Tr(A^\dagger B)|^2
 \]
-とおく。
+とおく。$x$ は粒子 $1$ と $3$ を入れ替えたときの期待値、$y$ は組ごと入れ替えたときの期待値 $|\langle a|b\rangle|^2$ である。
 
 \begin{lemma}\label{lem:two-two-weights}
-$a\otimes b$ の Young 重みは、ブロックごとに次の通りである。
+$a\otimes b$ の Young 重みは次の通りである。
 \begin{center}
 \begin{tabular}{ll}
 \toprule
 $\mathrm{Sym}^2\otimes\mathrm{Sym}^2$ & $w_{[4]}=\frac{1+y+4x}6,\quad w_{[3,1]}=\frac{1-y}2,\quad w_{[2,2]}=\frac{1+y-2x}3$ \\[3pt]
 $\mathrm{Sym}^2\otimes\Lambda^2$ & $w_{[3,1]}=\frac12+x,\quad w_{[2,1,1]}=\frac12-x$ \\[3pt]
-$\Lambda^2\otimes\Lambda^2$ & $w_{[2,2]}=\frac{1+y+2x}3,\quad w_{[2,1,1]}=\frac{1-y}2,\quad w_{[1^4]}=\frac{1+y-4x}6$ \\
+$\Lambda^2\otimes\Lambda^2$ & $w_{[2,2]}=\frac{1+y+2x}3,\quad w_{[2,1,1]}=\frac{1-y}2,\quad w_{[1,1,1,1]}=\frac{1+y-4x}6$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-第一因子に関する部分転置の重みは、$\mathrm{Sym}^2\otimes\mathrm{Sym}^2$（$\epsilon=1$）と $\Lambda^2\otimes\Lambda^2$（$\epsilon=-1$）では、自明表現、随伴表現、残りの既約表現の順に
-\[
-  p'_0=\frac{2y}{d(d+\epsilon)},\qquad p'_1=\frac{4}{d+2\epsilon}\Bigl(x-\frac yd\Bigr),\qquad p'_2=1-p'_0-p'_1
-\]
-であり、$\mathrm{Sym}^2\otimes\Lambda^2$ では随伴表現が $4x/d$、残りが $1-4x/d$ である。$\Lambda^2\otimes\Lambda^2$ の式は $d\ge3$ とする。一般の $U(d)$ 不変状態では、$x$ を $(1\,3)$ の期待値、$\epsilon=\pm1$ のブロックの $y$ を $(1\,3)(2\,4)$ の期待値と定めると、同じ式が成り立つ。
+左側の部分転置の重みは次の通りである。$\epsilon$ は $\mathrm{Sym}^2\otimes\mathrm{Sym}^2$ で $1$、$\Lambda^2\otimes\Lambda^2$ で $-1$ とする（後者は $d\ge3$）。
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+ & $1$ 次元の成分 & $d^2-1$ 次元の成分 & 残り\\
+\midrule
+両側が同じ対称性 & $p'_0=\dfrac{2y}{d(d+\epsilon)}$ & $p'_1=\dfrac{4}{d+2\epsilon}\Bigl(x-\dfrac yd\Bigr)$ & $p'_2=1-p'_0-p'_1$\\[8pt]
+$\mathrm{Sym}^2\otimes\Lambda^2$ & なし & $\dfrac{4x}d$ & $1-\dfrac{4x}d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+一般の不変状態では、$x$ を $(1\,3)$ の期待値、$y$ を $(1\,3)(2\,4)$ の期待値と決めれば、同じ式が成り立つ。
 \end{lemma}
 \begin{proof}
-転置 $(1\,3)$ の期待値は、$a,b$ の一体の縮約行列の積のトレースで $x$ に等しい。$a,b$ は $(1\,2),(3\,4)$ の固有ベクトルなので、$1,2$ と $3,4$ を結ぶ四つの転置の期待値は等しい。$\lambda$ 成分では全転置の和が content の和 $c(\lambda)$、型 $(2,2)$ の置換の和が $3\chi^\lambda_{(2,2)}/f^\lambda$ に等しい。よって $(1\,2)$, $(3\,4)$ の固有値 $\epsilon_1,\epsilon_2$ を引いて
+\emph{手順 1：重みと $x,y$ を結ぶ。} $\lambda$ 成分では、六つの交換の和は $6,2,0,-2,-6$、三つの二重の交換の和は $3,-1,3,-1,3$ という数を掛ける（$\lambda=[4],[3,1],[2,2],[2,1,1],[1,1,1,1]$ の順。指標の表 $\frac{6\chi_2}{f}$, $\frac{3\chi_{22}}{f}$ から読む）。$a,b$ は $(1\,2),(3\,4)$ で $\epsilon_1,\epsilon_2$ 倍になる。残る四つの交換 $(1\,3),(1\,4),(2\,3),(2\,4)$ の期待値は等しく、$x$ である。よって
 \[
-  x=\sum_\lambda w_\lambda\frac{c(\lambda)-\epsilon_1-\epsilon_2}4,\qquad
-  \langle(1\,3)(2\,4)\rangle=\sum_\lambda w_\lambda\,\frac12\Bigl(\frac{3\chi^\lambda_{(2,2)}}{f^\lambda}-\epsilon_1\epsilon_2\Bigr).
+  4x+\epsilon_1+\epsilon_2=6w_{[4]}+2w_{[3,1]}-2w_{[2,1,1]}-6w_{[1,1,1,1]} .
 \]
-$c=6,2,0,-2,-6$、$3\chi^\lambda_{(2,2)}/f^\lambda=3,-1,3,-1,3$（$\lambda=[4],[3,1],[2,2],[2,1,1],[1^4]$）である。$\epsilon_1=\epsilon_2$ のとき第二の量は $|\langle a|b\rangle|^2=y$ であり、$\sum w_\lambda=1$ と合わせて解くと表を得る。$\mathrm{Sym}^2\otimes\Lambda^2$ では第一の式と $\sum w_\lambda=1$ から得る。
+$\epsilon_1=\epsilon_2$ のとき、二重の交換では $(1\,2)(3\,4)$ が $1$、残る二つが $y$ ずつなので
+\[
+  1+2y=3w_{[4]}-w_{[3,1]}+3w_{[2,2]}-w_{[2,1,1]}+3w_{[1,1,1,1]} .
+\]
 
-部分転置の重みは $\bar a\otimes b$ の重みである。写像 $M(\bar a\otimes b)=BA^\dagger\in M_d$ は $U(d)$ 同変で、$M_d$ は自明表現と随伴表現の和である。$\bar a\otimes b$ の属する空間でこれらはそれぞれ高々一度しか現れない。よって $MM^\dagger$ は各成分上でスカラーである。$D=\dim$ とし、$\{S_i\}$ を $\mathrm{Sym}^2$ または $\Lambda^2$ の正規直交基底とすると、既約性より $\sum_iS_i^\dagger S_i=\frac Dd I$ である。$\epsilon_1=\epsilon_2$ のとき、自明成分の重みは $|\langle a|b\rangle|^2/D$, $D=d(d+\epsilon)/2$ である。$\Tr(MM^\dagger)=\sum_{i,j}\|S_jS_i^\dagger\|^2=D^2/d$ と自明成分のスカラー $D/d$ から、随伴成分のスカラーは $\frac{D(D-1)}{d(d^2-1)}=\frac{d+2\epsilon}4$ である。$\|BA^\dagger\|^2=\Tr(A^\dagger AB^\dagger B)$ は $A^T=\pm A$, $B^T=\pm B$ により $x$ に等しく、随伴成分への射影のノルムの二乗は $x-y/d$ なので $p'_1$ を得る。$\mathrm{Sym}^2\otimes\Lambda^2$ では $\Tr(BA^\dagger)=0$ で、スカラーは $\frac1{d^2-1}\cdot\frac1d\cdot\frac{d(d+1)}2\cdot\frac{d(d-1)}2=\frac d4$ である。
+\emph{手順 2：解く。} $\mathrm{Sym}^2\otimes\mathrm{Sym}^2$ では $w_{[4]},w_{[3,1]},w_{[2,2]}$ だけが現れる。和が $1$ であることを使うと、二つの式は $x=w_{[4]}-\frac12w_{[2,2]}$ と $y=w_{[4]}-w_{[3,1]}+w_{[2,2]}$ になる。後者から $w_{[3,1]}=\frac{1-y}2$、$w_{[4]}+w_{[2,2]}=\frac{1+y}2$。前者と合わせて $w_{[2,2]}=\frac23\bigl(\frac{1+y}2-x\bigr)$ となり、表の一行目を得る。$\Lambda^2\otimes\Lambda^2$ では $x=\frac12w_{[2,2]}-w_{[1,1,1,1]}$ と $y=w_{[2,2]}-w_{[2,1,1]}+w_{[1,1,1,1]}$ から同じように解く。$\mathrm{Sym}^2\otimes\Lambda^2$ では $4x=2w_{[3,1]}-2w_{[2,1,1]}$ と和が $1$ から解く。
 
-以上の等式の両辺は、状態の一次汎関数である。$|a\otimes b\rangle\!\langle a\otimes b|$ の実線形結合はブロック上のエルミート作用素の全体を張るので、等式は分離可能でない状態にも成り立つ。
+\emph{手順 3：部分転置の重み。} 部分転置の重みは $\bar a\otimes b$ の重みである。$\bar a\otimes b$ に行列 $BA^\dagger$ を対応させる写像 $M$ は、回転と可換である。$d\times d$ 行列の空間は、単位行列の方向（$1$ 次元）と、トレース $0$ の行列（$d^2-1$ 次元）に分かれる。したがって $M$ は、それぞれの成分を定数倍して写し、残りの成分を $0$ にする。定数の二乗を $c_0,c_1$ とすれば
+\[
+  c_0\,p'_0=\frac{|\Tr(BA^\dagger)|^2}d=\frac yd,\qquad c_1\,p'_1=\|BA^\dagger\|_F^2-\frac yd=x-\frac yd .
+\]
+最後の等号では $A^{\mathsf T}=\pm A$, $B^{\mathsf T}=\pm B$ により $\Tr(A^\dagger AB^\dagger B)=x$ となることを使った。
+
+\emph{手順 4：定数を決める。} $D=\frac{d(d+\epsilon)}2$ を一方の側の次元とする。$1$ 次元の成分は $a=b$ のときに重み $\frac1D$ をもつので、$p'_0=\frac yD$, $c_0=\frac Dd$ である。$MM^\dagger$ のトレースは、正規直交基底 $\{S_i\}$ で $\sum_iS_i^\dagger S_i=\frac DdI$ となることから $\frac{D^2}d$ である。これが $c_0+(d^2-1)c_1$ に等しいので
+\[
+  c_1=\frac{D(D-1)}{d(d^2-1)}=\frac{d+2\epsilon}4 .
+\]
+最後の等号は $D(D-1)=\frac14d(d+\epsilon)(d+2\epsilon)(d-\epsilon)$ による。$\mathrm{Sym}^2\otimes\Lambda^2$ では $\Tr(BA^\dagger)=0$ で、同じ計算から $c_1=\frac1{d^2-1}\cdot\frac1d\cdot\frac{d(d+1)}2\cdot\frac{d(d-1)}2=\frac d4$ である。
+
+\emph{手順 5：積でない状態。} 上の等式の両辺は状態の一次式で、$\ket{a\otimes b}\!\bra{a\otimes b}$ の一次結合はブロックの上のすべてのエルミート行列を張る。よって積でない状態でも成り立つ。
 \end{proof}
 
 \begin{proposition}\label{prop:two-two-cut}
-$n=4$ とする。$d=3$ または $d$ が偶数のとき、$w\in\Delta_{4,d}$ に対する $\rho(w)$ が $2|2$ カットで PPT であることと、そのカットで分離可能であることは同値である。奇数の $d\ge5$ では、$2|2$ カットで PPT だが分離可能でない $\rho(w)$ がある。
+$n=4$ とする。$d=3$ または $d$ が偶数のとき、$\rho(w)$ が $2|2$ カットで PPT であることと、分離可能であることは同値である。奇数の $d\ge5$ では、PPT だが分離可能でない $\rho(w)$ がある。
 \end{proposition}
 \begin{proof}
-\Cref{lem:cut-blocks} によりブロックごとに調べる。各ブロックで PPT 条件を満たす領域は次の多角形である。
+\Cref{lem:cut-blocks} により、ブロックごとに $(x,y)$ の平面で調べる。
 
-$\mathrm{Sym}^2\otimes\mathrm{Sym}^2$：$w_{[3,1]},w_{[2,2]},p'_0,p'_1\ge0$ から
-\[
-  0\le y\le1,\qquad \tfrac yd\le x\le\tfrac{1+y}2 .
-\]
-$w_{[4]}\ge0$ は従う。$p'_2\ge0$ は $4x\le d+2+\frac{2y}{d+1}$ と書け、$4x\le2+2y$, $y\le1$ から従う。
-
-$\mathrm{Sym}^2\otimes\Lambda^2$：$d\ge3$ では $0\le x\le\frac12$ である。$4x/d\le1$ は従う。$d=2$ では $[2,1,1]$ が現れず $x=\frac12$ である。
-
-$\Lambda^2\otimes\Lambda^2$：$d\ge4$ では、$w_{[2,1,1]},w_{[1^4]},p'_0,p'_1\ge0$ から
-\[
-  0\le y\le1,\qquad\tfrac yd\le x\le\tfrac{1+y}4
-\]
-である。$w_{[2,2]}\ge0$ は従う。$p'_2\ge0$ は $4x\le d-2+\frac{2y}{d-1}$ と書け、$4x\le1+y\le2\le d-2$ から従う。$d=3$ では $w_{[1^4]}=0$ なので $4x=1+y$ となる。このとき $p'_1=1-\frac y3$, $p'_2=0$ で、領域は線分 $0\le y\le1$ である。$d=2$ では $\Lambda^2$ は $1$ 次元で、状態は一つしかなく積状態である。
-
-$s_{ij}=(e_i\otimes e_j+e_j\otimes e_i)/\sqrt2$, $a_{ij}=(e_i\otimes e_j-e_j\otimes e_i)/\sqrt2$, $\omega=d^{-1/2}\sum_ie_i\otimes e_i$ とおく。領域の頂点は次の積ベクトルで実現される。
+\emph{手順 1：PPT となる範囲を求める。} \Cref{lem:two-two-weights} の重みがすべて非負という条件を書く。
 \begin{center}
 \begin{tabular}{lll}
 \toprule
-ブロック & $(x,y)$ & 積ベクトル \\
+ブロック & 範囲 & 効いている条件\\
+\midrule
+$\mathrm{Sym}^2\otimes\mathrm{Sym}^2$ & $0\le y\le1$, $\frac yd\le x\le\frac{1+y}2$ & $p'_0,\,w_{[3,1]},\,p'_1,\,w_{[2,2]}$\\
+$\mathrm{Sym}^2\otimes\Lambda^2$（$d\ge3$） & $0\le x\le\frac12$ & $p'_1,\,w_{[2,1,1]}$\\
+$\Lambda^2\otimes\Lambda^2$（$d\ge4$） & $0\le y\le1$, $\frac yd\le x\le\frac{1+y}4$ & $p'_0,\,w_{[2,1,1]},\,p'_1,\,w_{[1,1,1,1]}$\\
+$\Lambda^2\otimes\Lambda^2$（$d=3$） & $0\le y\le1$, $x=\frac{1+y}4$ & $w_{[1,1,1,1]}=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+ほかの条件は、表の範囲で自動的に成り立つ。例えば $p'_2\ge0$ は、一行目で $4x\le d+2+\frac{2y}{d+1}$、三行目で $4x\le d-2+\frac{2y}{d-1}$ と書け、それぞれ $4x\le2+2y\le4$, $4x\le1+y\le2$ から従う。$d=2$ では、$\mathrm{Sym}^2\otimes\Lambda^2$ は $x=\frac12$ だけ、$\Lambda^2$ は $1$ 次元で、状態は一つしかなく積状態である。
+
+\emph{手順 2：頂点を積ベクトルで作る。} $s_{ij}=(e_i\otimes e_j+e_j\otimes e_i)/\sqrt2$, $a_{ij}=(e_i\otimes e_j-e_j\otimes e_i)/\sqrt2$, $\omega=\frac1{\sqrt d}\sum_ie_i\otimes e_i$ とおく。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ブロック & 頂点 $(x,y)$ & 積ベクトル \\
 \midrule
 $\mathrm{Sym}^2\otimes\mathrm{Sym}^2$ & $(1,1)$ & $(e_1\otimes e_1)\otimes(e_1\otimes e_1)$ \\
  & $(\frac1d,1)$ & $\omega\otimes\omega$ \\
@@ -151,77 +249,122 @@ $\Lambda^2\otimes\Lambda^2$ & $(\frac12,1)$ & $a_{12}\otimes a_{12}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-twirl は分離可能性を保つので、$d=3$ と偶数の $d$ では各ブロックの PPT 領域が分離可能状態の領域に等しい。
+$d=3$ と偶数の $d$ では、範囲の頂点がすべて積ベクトルで作れる。範囲の点は頂点の混合なので、PPT なら分離可能である。
 
-$d\ge5$ を奇数とする。$\Lambda^2\otimes\Lambda^2$ の分離可能状態で $y=1$ となるものは、$y=1$ の積ベクトルの混合である。このとき $B$ は $A$ の位相倍で、$x=\Tr((AA^\dagger)^2)\ge1/\operatorname{rank}A$ となる。反対称行列の階数は偶数だから $x\ge\frac1{d-1}$ である。よって $(\frac1d,1)$ は PPT だが分離可能でない。この点の重みは $w_{[2,2]}:w_{[1^4]}=2(d+1):(d-2)$ である。\Cref{lem:cut-blocks} より $\rho(w)$ の $w_{[2,2]}:w_{[1^4]}$ を $4(d+1):(d-2)$、$w_{[3,1]}=w_{[2,1,1]}=0$ とすれば、$\Lambda^2\otimes\Lambda^2$ のブロックがこの点になる。$\mathrm{Sym}^2\otimes\Lambda^2$ のブロックは $0$ である。$\mathrm{Sym}^2\otimes\mathrm{Sym}^2$ のブロックは $w_{[3,1]}=0$ から $y=1$ を満たし、その $[2,2]$ 成分の重みを $q$ とすると $x=1-\frac32q$ である。$w_{[4]}$ を大きくとれば $q$ は小さくなり、$x\ge\frac1d$ が成り立つので PPT である。$d=5$ では $w=(4,0,8,0,1)/13$（$[4],[3,1],[2,2],[2,1,1],[1^4]$ の順）が例で、$q=\frac12$, $x=\frac14$ となる。
+\emph{手順 3：奇数の $d\ge5$ で足りない頂点。} $\Lambda^2\otimes\Lambda^2$ の $(\frac1d,1)$ だけが残る。これが分離可能なら、$y=1$ の積ベクトルの混合である。$y=1$ なら $B$ は $A$ の位相倍なので、$x=\Tr((AA^\dagger)^2)\ge\frac1{\operatorname{rank}A}$ となる。反対称行列の階数は偶数だから $\operatorname{rank}A\le d-1$、よって $x\ge\frac1{d-1}>\frac1d$。したがって $(\frac1d,1)$ は分離可能でない。
+
+\emph{手順 4：この点をもつ $\rho(w)$ を作る。} この点の重みの比は $w_{[2,2]}:w_{[1,1,1,1]}=2(d+1):(d-2)$ である。\Cref{lem:cut-blocks} により、$\rho(w)$ の重みでは $4(d+1):(d-2)$ とすればよい（$f^{[2,2]}=2$）。$w_{[3,1]}=w_{[2,1,1]}=0$ とおく。$\mathrm{Sym}^2\otimes\Lambda^2$ のブロックは $0$ になり、$\mathrm{Sym}^2\otimes\mathrm{Sym}^2$ のブロックは $y=1$ で、$[2,2]$ 成分の重みを $q$ とすると $x=1-\frac32q$ となる。$w_{[4]}$ を大きくとれば $q$ は小さくなり、$x\ge\frac1d$、すなわち PPT である。$d=5$ では $w=(4,0,8,0,1)/13$ が例で、$q=\frac12$, $x=\frac14$ である。
 \end{proof}
 
-奇数の $d\ge5$ での例は $2|2$ カットだけの条件に関するもので、$d=5$ の上の例は $1|3$ カットでは PPT でない。すべての二分割の PPT を課すと、$d$ の偶奇による違いはなくなる。
+この例は $2|2$ カットだけを見たもので、$d=5$ の例は $1|3$ カットでは PPT でない。すべてのカットの PPT を課すと、$d$ の偶奇による違いは消える。
 
 \begin{proposition}\label{prop:four-all-cuts}
-$n=4$, $d\ge2$, $w\in\Delta_{4,d}$ とする。$\rho(w)$ が七つの二分割のすべてに関して PPT であることと、七つの二分割のそれぞれに関して分離可能であることは同値である。
+$n=4$, $d\ge2$, $w\in\Delta_{4,d}$ とする。$\rho(w)$ が七つのカットのすべてで PPT であることと、七つのカットのそれぞれで分離可能であることは同値である。
 \end{proposition}
 \begin{proof}
-分離可能なら PPT である。逆を示す。$1|3$ カットは \Cref{thm:one-vs-rest} による。$2|2$ カットは、$d=3$ と偶数の $d$ では \Cref{prop:two-two-cut} による。$d\ge5$ を奇数とする。\Cref{prop:two-two-cut} の証明で頂点が積ベクトルで実現されないのは $\Lambda^2\otimes\Lambda^2$ ブロックの点 $(\frac1d,1)$ だけなので、このブロックを調べればよい。
+分離可能なら PPT である。逆を示す。$1|3$ カットは\Cref{thm:one-vs-rest}、$2|2$ カットで $d=3$ か $d$ が偶数の場合は\Cref{prop:two-two-cut}による。残るのは奇数の $d\ge5$ の $2|2$ カットで、問題になるのは $\Lambda^2\otimes\Lambda^2$ の頂点 $(\frac1d,1)$ だけである。$1|3$ カットの PPT がこの頂点を除くことを示す。
 
-$1|3$ カットの $\mu=[1,1,1]$ のブロックを見る。$(l_i)=(0,-1,-2,-4,-5,\dots)$ で、一点に退化しない $I_j$ は $I_3=[-4,-3]$ だけである。\Cref{thm:one-vs-rest} の証明の (2) により、$Q$ の根は $r\in[-4,-3]$ と $-1,-2,l_5,\dots,l_d$ である。$l_5,\dots,l_d$ の因子は分母と打ち消し合い
+\emph{手順 1：$1|3$ カットの $\mu=[1,1,1]$ を見る。} $(l_i)=(0,-1,-2,-4,-5,\dots)$ で、長さが正の区間は $I_3=[-4,-3]$ だけである。\Cref{thm:one-vs-rest} の証明の手順 3 により、$Q$ の根は $r\in[-4,-3]$ と、動かない $-1,-2,l_5,\dots,l_d$ である。$l_5,\dots,l_d$ の因子は分子と分母で打ち消し合い、$[1,1,1,1]$ の重みは
 \[
-  p_4=\frac{Q(l_4)}{\prod_{j\ne4}(l_4-l_j)}=\frac{(-3)(-2)(-4-r)}{(-4)(-3)(-2)}=\frac{4+r}4\le\frac14
+  p_4=\frac{(-4+1)(-4+2)(-4-r)}{(-4-0)(-4+1)(-4+2)}=\frac{4+r}4\le\frac14 .
 \]
-となる。$p_1,p_4$ はそれぞれ $[2,1,1]$, $[1^4]$ の重みで、\Cref{lem:cut-blocks} より $p_1:p_4=\frac13w_{[2,1,1]}:w_{[1^4]}$ だから、$9w_{[1^4]}\le w_{[2,1,1]}$ である。ブロックが $0$ のときもこの不等式は成り立つ。
+よって $[2,1,1]$ の重みは $[1,1,1,1]$ の重みの $3$ 倍以上である。$\rho(w)$ の重みに直すと（$f^{[2,1,1]}=3$）、$w_{[2,1,1]}\ge9w_{[1,1,1,1]}$ となる。
 
-$\Lambda^2\otimes\Lambda^2$ のブロックでは、\Cref{lem:cut-blocks,lem:two-two-weights} より $\frac13w_{[2,1,1]}:w_{[1^4]}=\frac{1-y}2:\frac{1+y-4x}6$ である。上の不等式は $1+y-4x\le1-y$、すなわち $x\ge\frac y2$ となる。$0\le y\le1$, $\frac y2\le x\le\frac{1+y}4$ の定める領域は $(0,0)$, $(\frac14,0)$, $(\frac12,1)$ を頂点とする三角形で、頂点は $a_{12}\otimes a_{34}$, $a_{12}\otimes a_{13}$, $a_{12}\otimes a_{12}$ で実現される。よってこのブロックは分離可能である。
+\emph{手順 2：$\Lambda^2\otimes\Lambda^2$ のブロックに入れる。} このブロックでは、$[2,1,1]$ と $[1,1,1,1]$ の重みの比は $\frac13w_{[2,1,1]}:w_{[1,1,1,1]}$ で、手順 1 から $3:1$ 以上である。\Cref{lem:two-two-weights} の式で書くと $\frac{1-y}2\ge3\cdot\frac{1+y-4x}6$、すなわち $x\ge\frac y2$ である。
+
+\emph{手順 3：残った範囲の頂点。} $0\le y\le1$, $\frac y2\le x\le\frac{1+y}4$ は、$(0,0),(\frac14,0),(\frac12,1)$ を頂点とする三角形である。三点は $a_{12}\otimes a_{34}$, $a_{12}\otimes a_{13}$, $a_{12}\otimes a_{12}$ で作れるので、このブロックは分離可能である。
 \end{proof}
 
-$d=3$ では、すべての二分割の PPT をまとめて課さなくても、二分割ごとに同値が成り立つ。
-
-\begin{corollary}[PPPT のカットごとの意味]\label{cor:pppt-cutwise}
-$n=4$, $d=3$ とする。$w\in\Delta$ と任意の二分割について、$\rho(w)$ がその二分割で PPT であることと分離可能であることは同値である。したがって
+\begin{corollary}[$\mathrm{PPPT}$ のカットごとの意味]\label{cor:pppt-cutwise}
+$n=4$, $d=3$ とする。$\rho(w)$ がある一つのカットで PPT であることと、そのカットで分離可能であることは同値である。したがって
 \[
-  \mathrm{PPPT}=\{w\in\Delta:\rho(w)\text{ は七つの二分割のそれぞれに関して分離可能}\}
+  \mathrm{PPPT}=\{w\in\Delta:\rho(w)\text{ は七つのカットのそれぞれで分離可能}\}
 \]
-である。とくに $\rho(w_{V_2})$ は、七つの二分割のそれぞれに関して分離可能であり、fully separable ではない。
+である。とくに $\rho(w_{\mathrm{V2}})$ は、七つのカットのそれぞれで分離可能だが、完全分離可能ではない。
 \end{corollary}
 \begin{proof}
-$\rho(w)$ は $S_4$ 不変なので、$1|3$ カットと $2|2$ カットを一つずつ調べればよい。\Cref{thm:one-vs-rest}, \Cref{prop:two-two-cut} と \Cref{thm:main-PPT} から前半を得る。後半は $w_{V_2}\in\mathrm{PPPT}$ と \Cref{thm:swap-witness} による。
+$\rho(w)$ は入れ替えで不変なので、$1|3$ と $2|2$ のカットを一つずつ調べればよい。前半は\Cref{thm:one-vs-rest,prop:two-two-cut}と\Cref{thm:main-PPT}、後半は $w_{\mathrm{V2}}\in\mathrm{PPPT}$ と\Cref{thm:swap-witness}による。
 \end{proof}
 
-$\mathrm{BISEP}$ に属するとは、二分割ごとに分離可能な状態の\emph{混合}で書けることであり、$\Delta$ の全点がこれを満たす。\Cref{cor:pppt-cutwise} の条件は、一つの状態がどの二分割でも分離可能であることを求めるので、より強い。$\Delta$ と $\mathrm{PPPT}$ の差はこの違いに当たる。
-
-\subsection{\texorpdfstring{$n=5$}{n=5} と \texorpdfstring{$n=6$}{n=6}}
-
+\subsection{五粒子で破れる例}
 \begin{proposition}[五量子ビットの例]\label{prop:five-qubits}
-$n=5$, $d=2$, $(w_{[5]},w_{[4,1]},w_{[3,2]})=(3,8,20)/31$ とする。$\rho(w)$ はすべての二分割で PPT であり、$2|3$ カットで分離可能でない。
+$n=5$, $d=2$, $(w_{[5]},w_{[4,1]},w_{[3,2]})=(3,8,20)/31$ とする。$\rho(w)$ はすべてのカットで PPT だが、$2|3$ カットで分離可能でない。
 \end{proposition}
 \begin{proof}
-$1|4$ と $2|3$ のカットを調べればよい。$f^{[5]},f^{[4,1]},f^{[3,2]}=1,4,5$ なので、\Cref{lem:cut-blocks} より各ブロックの重みは $w_\lambda/f^\lambda$、すなわち $3:2:4$ の比のうち現れる成分で決まる。
+$1|4$ と $2|3$ のカットを調べればよい。$f^{[5]},f^{[4,1]},f^{[3,2]}=1,4,5$ なので、ブロックの中の重みの比は $\frac31:\frac84:\frac{20}5=3:2:4$ のうち現れるものになる。
 
-\emph{$\mathbb C^2\otimes U_\mu$ の形のブロック。} $d=2$ では $Q(x)=x-r$ で、PPT は $r\in[l_2,\,l_1-1]$ と同値である。$1|4$ カットの $\mu=[4]$ では重みの比 $3:2$ から $r=0\in[-2,2]$、$\mu=[3,1]$ では $2:4$ から $r=1\in[-1,1]$ である。$2|3$ カットの $\mathrm{Sym}^2\otimes U_{[2,1]}$ は、$U_{[2,1]}\cong\mathbb C^2\otimes\det$ により $\mu=[2]$ の場合に当たり、比 $2:4$ から $r=0\in[-2,0]$ である。$\mu=[2,2]$ のブロックと、$\Lambda^2$ を因子にもつブロックは既約で、いずれも積状態である。よってこれらは PPT である。
+\emph{手順 1：一方が二準位のブロック。} $d=2$ では $Q(x)=x-r$ で、PPT は $r\in[l_2,l_1-1]$ と同値である。
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+カット & ブロック & 重みの比 & $r$ & 区間\\
+\midrule
+$1|4$ & $\mu=[4]$ & $3:2$ & $0$ & $[-2,2]$\\
+$1|4$ & $\mu=[3,1]$ & $2:4$ & $1$ & $[-1,1]$\\
+$2|3$ & $\mathrm{Sym}^2\otimes U_{[2,1]}$（$\mu=[2]$ と同じ） & $2:4$ & $0$ & $[-2,0]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+どれも PPT である。$\mu=[2,2]$ のブロックと、$\Lambda^2$ を含むブロックは成分が一つだけで、積状態である。
 
-\emph{$\mathrm{Sym}^2\otimes\mathrm{Sym}^3$ のブロック。} 重みは $(\frac13,\frac29,\frac49)$ である。$\mathbb C^2$ の共役表現は $SU(2)$ の表現として $\mathbb C^2$ と同値で、この同一視のもとで部分転置は第一因子のスピン作用素 $\mathbf L$ を $-\mathbf L$ に写す。第二因子のスピン作用素を $\mathbf S$ とし、スピン $1\otimes\frac32$ の上で $t=\mathbf L\cdot\mathbf S$, $q=t^2+\frac12t-\frac52$ とおく。$q$ は $\mathbf L$ と $\mathbf S$ の二階のテンソルの縮約に比例するので、部分転置で $1\mapsto1$, $t\mapsto-t$, $q\mapsto q$ となる。全スピン $J=\frac52,\frac32,\frac12$ での値は $t=\frac32,-1,-\frac52$、$q=\frac12,-2,\frac52$ である。$J$ 成分の固有値は重みを $2J+1$ で割った $\frac1{18},\frac1{18},\frac29$ なので、ブロックは $\frac1{12}-\frac1{36}t+\frac1{36}q$ に等しい。部分転置は $\frac1{12}+\frac1{36}t+\frac1{36}q$ で、固有値は $\frac5{36},0,\frac1{12}$、トレースは $\frac56,0,\frac16$ である。よって PPT であり、部分転置のスピン $\frac32$ 成分は $0$ である。
+\emph{手順 2：残るブロック $\mathrm{Sym}^2\otimes\mathrm{Sym}^3$ を角運動量で書く。} 重みは $(\frac13,\frac29,\frac49)$ である。二準位系の対称な $k$ 粒子は、スピン $\frac k2$ と同じものである。左のスピン $1$ の作用素を $\mathbf L$、右のスピン $\frac32$ の作用素を $\mathbf S$ とし、全スピンを $J$ とする。$t=\mathbf L\cdot\mathbf S$, $q=t^2+\frac12t-\frac52$ とおく。
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$J$ & $\frac52$ & $\frac32$ & $\frac12$\\
+\midrule
+次元 $2J+1$ & $6$ & $4$ & $2$\\
+重み & $\frac13$ & $\frac29$ & $\frac49$\\
+固有値（重み $\div$ 次元） & $\frac1{18}$ & $\frac1{18}$ & $\frac29$\\
+$t$ & $\frac32$ & $-1$ & $-\frac52$\\
+$q$ & $\frac12$ & $-2$ & $\frac52$\\
+\midrule
+部分転置の固有値 & $\frac5{36}$ & $0$ & $\frac1{12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+固有値の行を $1,t,q$ で表すと $\frac1{12}-\frac1{36}t+\frac1{36}q$ となる。
 
-最後のブロックが分離可能であると仮定し、積ベクトル $a\otimes b$ の混合で書く。部分転置は $\bar a\otimes b$ の混合だから、各 $\bar a\otimes b$ のスピン $\frac32$ 成分は $0$ である。$\bar a$, $b$ を二変数 $s,t$ の二次形式 $\phi$, 三次形式 $\chi$ とみると、スピン $\frac32$ 成分への射影は定数倍を除いて Jacobi 行列式 $\phi_s\chi_t-\phi_t\chi_s$ である。これは変数の一次変換について、行列式倍を除いて共変である。一次変換で $\phi$ は $s^2$ か $st$ になる。$\phi=s^2$ なら $\chi_t=0$ で $\chi$ は $s^3$ の定数倍である。$\phi=st$ なら $t\chi_t=s\chi_s$ で、$\chi$ の単項式 $s^{3-i}t^i$ に $i=3-i$ を課すので $\chi=0$ となり、不適である。よって $\phi$ と $\chi$ は同じ一次形式の二乗と三乗の定数倍である。$\bar a$ から $a$ に戻すと、同じ一次形式は直交する一次元部分空間の組に移る。よって $a\otimes b$ は $e_2^{\otimes2}\otimes e_1^{\otimes3}$ と局所ユニタリ $U^{\otimes5}$ で移り合う。その重みは $(\frac1{10},\frac25,\frac12)$ である。混合の重みもこれに等しくなるが、$(\frac13,\frac29,\frac49)$ と異なる。これは矛盾である。
+\emph{手順 3：部分転置。} 左側の転置は、二準位系の共役を元の表現と同一視すると、$\mathbf L$ を $-\mathbf L$ に替える（スピンを反転する）。$t$ は $\mathbf L$ の一次式なので $-t$ になる。$q$ は $\mathbf L$ の二階のテンソルと $\mathbf S$ の二階のテンソルの縮約に比例するので、変わらない。よって部分転置は $\frac1{12}+\frac1{36}t+\frac1{36}q$ で、固有値は表の最後の行になる。負の固有値はなく、PPT である。$J=\frac32$ の成分は $0$ になっている。
+
+\emph{手順 4：分離可能とすると矛盾する。} このブロックが積ベクトル $a\otimes b$ の混合で書けたとする。部分転置は $\bar a\otimes b$ の混合なので、どの $\bar a\otimes b$ も $J=\frac32$ の成分が $0$ である。
+\begin{enumerate}
+\item $\bar a,b$ を、二つの変数 $s,t$ の二次式 $\phi$ と三次式 $\chi$ とみる。$J=\frac32$ の成分は、定数倍を除いて $\phi_s\chi_t-\phi_t\chi_s$（添字は偏微分）である。これが $0$ になる。
+\item 変数の一次変換で、$\phi$ は $s^2$ か $st$ にできる。$\phi=s^2$ なら $2s\chi_t=0$ で、$\chi$ は $s^3$ の定数倍である。$\phi=st$ なら $t\chi_t=s\chi_s$ で、$\chi$ の各項 $s^{3-i}t^i$ に $i=3-i$ を求めるので、$\chi=0$ となり不適である。
+\item よって $\phi,\chi$ は同じ一次式の二乗と三乗である。$\bar a$ を $a$ に戻すと、この一次式は、それと直交する方向に移る。したがって $a\otimes b$ は、回転すれば $e_2^{\otimes2}\otimes e_1^{\otimes3}$ になる。
+\item このベクトルの重みはいつも $(\frac1{10},\frac25,\frac12)$ である。混合しても同じ値なので、$(\frac13,\frac29,\frac49)$ にはならない。これは矛盾である。
+\end{enumerate}
 \end{proof}
+$d=2<5$ なので、\Cref{cor:simplex-d-less-n} によりこの $\rho(w)$ は biseparable である。スピン $1$ とスピン $j$ の $SU(2)$ 不変状態に、$j\ge\frac32$ が半整数のとき PPT で分離可能でないものがあることは、Breuer \cite{Breuer05} が示している。\Cref{prop:five-qubits} は $j=\frac32$ の場合の応用に当たる。
 
-$d=2<5$ なので、\Cref{cor:simplex-d-less-n} により $\rho(w)$ は biseparable である。スピン $1\otimes j$ の $SU(2)$ 不変状態に、$j\ge\frac32$ が半整数のとき PPT で分離可能でないものがあることは Breuer \cite{Breuer05} が示しており、\Cref{prop:five-qubits} は $j=\frac32$ の場合の応用に当たる。
-
-\begin{remark}[$n=6$, $d=3$ の数値的観察]\label{rem:six-qutrits}
-$n\le5$ または $d=2$ では、Littlewood--Richardson 係数 $c^\lambda_{\mu_1\mu_2}$ が $1$ を超えない。$n=6$, $d=3$ では $c^{[3,2,1]}_{[2,1],[2,1]}=2$ となる。$3|3$ カットの $U_{[2,1]}\otimes U_{[2,1]}$ 以外のブロックでは、一方の因子が $\mathrm{Sym}^k$ か $\Lambda^k$ なので、Pieri の規則により第一因子の共役をとったあとも重複度がなく、$\Omega_\lambda$ の部分転置は可換である。$U_{[2,1]}\otimes U_{[2,1]}$ では、数値計算で部分転置どうしが可換でなかった。このブロックの PPT 条件には、随伴表現の重複度 $2$ に対応する $2\times2$ 行列の半正定値性が残る。他のブロックの条件をすべて満たす点 $(2,15,27,20,10,64,7)/145$（$[6],[5,1],[4,2],[4,1,1],[3,3],[3,2,1],[2,2,2]$ の順）はこの条件で除かれ、境界のうちこの条件が定める部分は計算した範囲で曲がっている。この行列式は $7$ 個の重みの二次形式で、数値的な階数は $3$、すなわち一次式の積に分解しない。$n=4$ では重複度 $2$ の成分がなく、固有値がすべて一次式で、PPT 領域が多面体になる（\Cref{prop:Ax-comm}）。証明は与えていない。
+\subsection{六つの qutrit での数値的な観察}
+\begin{remark}[$n=6$, $d=3$]\label{rem:six-qutrits}
+ここまでの計算が一次不等式だけで済んだのは、どのブロックにも同じ成分が二度現れなかったからである。$n\le5$ または $d=2$ では、これがいつも成り立つ。$n=6$, $d=3$ の $3|3$ カットで初めて、$U_{[2,1]}\otimes U_{[2,1]}$ の中に $U_{[3,2,1]}$ が二度現れる。数値計算では次のことが見えた。
+\begin{itemize}
+\item このブロックでは、$\Omega_\lambda$ の部分転置どうしが可換でない。PPT の条件には、一次不等式のほかに、$2\times2$ 行列が半正定値という条件が残る。
+\item ほかの条件をすべて満たすのに、この条件だけで除かれる重みがある。例は、$[6]$, $[5,1]$, $[4,2]$, $[4,1,1]$, $[3,3]$, $[3,2,1]$, $[2,2,2]$ の順に $(2,15,27,20,10,64,7)/145$ である。
+\item この条件の行列式は七つの重みの二次式で、数値的な階数は $3$ である。一次式の積には分解しない。
+\end{itemize}
+この観察を出発点に、\Cref{thm:six-curve} では、重みを二変数で動かした切り口で PPT の領域を決め、境界が曲がることを証明する。
 \end{remark}
 
-\subsection{先行研究との関係と範囲}
-
+\subsection{先行研究との関係と検証}
 \begin{remark}[既知の部分と本節の内容]\label{rem:cutwise-prior}
 \begin{itemize}
   \item \Cref{thm:one-vs-rest} の $d=2$ の場合は Schliemann \cite{Schliemann03}、$n=3$ の置換不変な場合は Eggeling--Werner \cite{EggelingWerner01} が示している。積状態の重みの公式（\Cref{lem:interlacing-weights} の第一式）は \cite{RicoEtAl25} の定理 1 にあり、分離可能状態の側はこの公式で決まる。本節で加えるのは、PPT から分離可能性を導く向きである。
-  \item Reuvers \cite{Reuvers26} は、Young 図形に箱を一つ加えるか除く共変チャネルについて、同じ重みの公式と Lagrange 補間を用い、出力の majorization を示した。PPT と分離可能性は扱っていない。
-  \item 群対称な状態の PPT と分離可能性の一致を、共変な正値写像の分解可能性に帰着させる一般論が Park ら \cite{ParkEtAl23} にある。
-  \item $n=4$, $d=4$ の fully-PPT 多面体の $7$ 頂点と、各頂点が fully separable か否かの数値的な判定は \cite{RicoEtAl25} の Table III にある。\Cref{prop:four-all-cuts} は、それらが二分割ごとには分離可能であることを補う。
-  \item \Cref{prop:five-qubits} の機構は Breuer \cite{Breuer05} による。可換な不変代数の部分転置が可換でなくなる例があることは Eggeling \cite[3.1.3 節の脚注]{Eggeling03} が述べている。
+  \item Reuvers \cite{Reuvers26} は、Young 図形に箱を一つ加えるか除く共変チャネルについて、同じ重みの公式と Lagrange 補間を使い、出力の majorization を示した。PPT と分離可能性は扱っていない。
+  \item 対称な状態の PPT と分離可能性の一致を、共変な正値写像の分解可能性に帰着させる一般論が Park ら \cite{ParkEtAl23} にある。
+  \item $n=4$, $d=4$ で全カット PPT となる多面体の $7$ 頂点と、各頂点が完全分離可能か否かの数値的な判定は、\cite{RicoEtAl25} の Table III（雑誌版では補足資料の Table I）にある。\Cref{prop:four-all-cuts} は、それらがカットごとには分離可能であることを補う。
+  \item \Cref{prop:five-qubits} の仕組みは Breuer \cite{Breuer05} による。可換な不変代数の部分転置が可換でなくなる例があることは、Eggeling \cite[3.1.3 節の脚注]{Eggeling03} が述べている。
 \end{itemize}
-調べた範囲で、\Cref{thm:one-vs-rest} の一般の $n,d$ での主張、\Cref{prop:four-all-cuts}、\Cref{cor:pppt-cutwise}、\Cref{rem:six-qutrits} の観察と同じものは見つかっていない。調査は網羅的でなく、\cite{RicoEtAl25} の PRL 版の補足資料は未確認である。
+調べた範囲で、\Cref{thm:one-vs-rest} の一般の $n,d$ での主張、\Cref{prop:four-all-cuts}、\Cref{cor:pppt-cutwise}、\Cref{rem:six-qutrits} の観察と同じものは見つかっていない。\cite{RicoEtAl25} の雑誌版の補足資料 \S III は、$n=4$, $d=4$ の全カット PPT の多面体を数値的に求めている。そこにも、カットごとの分離可能性の記載は見当たらない。調査は網羅的でない。
 \end{remark}
 
 \begin{remark}[検証]\label{rem:cutwise-numerics}
-\texttt{tools/numerics/verify\_cutwise\_ppt.py} は次を確認する。有理数・整数の演算によるもの：$|\mu|\le6$, $d\le4$ の $63$ 組で PPT 多面体の頂点が $\nu_j\in\{\mu_{j+1},\mu_j\}$ の積状態と一致すること、\Cref{prop:two-two-cut} の積ベクトルの重み（$d\le5$）、$d=3$ のブロック条件が定める多面体の頂点が $V_1,\dots,V_6$ であること、$d=5$ の例、$d=4,5,6$ で七つの二分割の PPT が定める多面体（いずれも $7$ 頂点）の各頂点の $\Lambda^2\otimes\Lambda^2$ ブロックが \Cref{prop:four-all-cuts} の三角形の頂点に当たること、\Cref{prop:five-qubits} の部分転置の固有値とスピン $\frac32$ 成分。浮動小数によるもの：\Cref{lem:interlacing-weights} の二つの公式（$n\le5$）、\Cref{lem:two-two-weights} の部分転置の重み（$d\le5$）、\Cref{rem:six-qutrits} の観察。本節の結果は Lean で形式化していない。
+\texttt{tools/numerics/verify\_cutwise\_ppt.py} は次を確かめる。
+\begin{itemize}
+\item 有理数と整数の計算：$|\mu|\le6$, $d\le4$ の $63$ 組で、PPT 多面体の頂点が $\nu_j\in\{\mu_{j+1},\mu_j\}$ の積状態と一致すること。\Cref{prop:two-two-cut} の積ベクトルの重み（$d\le5$）。$d=3$ のブロックの条件が定める多面体の頂点が V1--V6 であること。$d=5$ の例。$d=4,5,6$ で全カットの PPT が定める多面体（$7$ 頂点）の $\Lambda^2\otimes\Lambda^2$ ブロックが\Cref{prop:four-all-cuts}の三角形の頂点に当たること。\Cref{prop:five-qubits} の部分転置の固有値と $J=\frac32$ の成分。
+\item 浮動小数の計算：\Cref{lem:interlacing-weights} の二つの公式（$n\le5$）、\Cref{lem:two-two-weights} の部分転置の重み（$d\le5$）、\Cref{rem:six-qutrits} の観察。
+\end{itemize}
+本節の結果は Lean で形式化していない。
 \end{remark}

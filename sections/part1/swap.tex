@@ -1,0 +1,124 @@
+\section{答え (3)：すべての二分割で PPT でも、完全分離可能とは限らない}\label{sec:swap-witness}
+\begin{roadmap}
+三次元の空間に四本の単位ベクトルをおくと、すべてを互いに直交させることはできない。完全分離可能な状態では、この事実が「二粒子の似ている度合い」の合計に下限 $\frac23$ を与える。$w_{\mathrm{V2}}$ での合計は $\frac{66}{115}<\frac23$ なので、完全分離可能でない。
+\end{roadmap}
+
+二粒子の入れ替え $U_{(i\,j)}$ を、六組すべてについて足した作用素を
+\[
+  S=\sum_{1\le i<j\le4}U_{(i\,j)}
+\]
+とする。
+
+\begin{theorem}[完全分離可能な状態の限界]\label{thm:swap-witness}
+完全分離可能な状態 $\sigma$ は $\Tr(S\sigma)\ge\frac23$ を満たす。
+\end{theorem}
+\begin{proof}
+\emph{手順 1：一つの積状態で示せば足りる。} $\Tr(S\sigma)$ は $\sigma$ の一次式である。混合の値は各項の値の平均なので、$\ket{\psi_1}\ket{\psi_2}\ket{\psi_3}\ket{\psi_4}$（各 $\|\psi_i\|=1$）について示せばよい。
+
+\emph{手順 2：値を内積で書く。} 粒子 $i$ と $j$ を入れ替えてから元のベクトルとの内積をとると $\langle\psi_i|\psi_j\rangle\langle\psi_j|\psi_i\rangle$ となる。よって
+\[
+  \Tr(S\sigma)=\sum_{i<j}|\langle\psi_i|\psi_j\rangle|^2 .
+\]
+
+\emph{手順 3：$3\times3$ 行列に移す。} $M=\sum_{i=1}^4\ket{\psi_i}\!\bra{\psi_i}$ とおく。$\Tr M=4$ で、
+\[
+  \Tr M^2=\sum_{i,j}|\langle\psi_i|\psi_j\rangle|^2=4+2\sum_{i<j}|\langle\psi_i|\psi_j\rangle|^2 .
+\]
+$M$ は $3\times3$ 行列なので固有値は三つである。$\mu_1+\mu_2+\mu_3=4$ のとき、$\mu_1^2+\mu_2^2+\mu_3^2$ は三つが等しいときに最小で、$3\cdot(\frac43)^2=\frac{16}3$ となる（コーシー・シュワルツの不等式）。よって $4+2\sum_{i<j}|\langle\psi_i|\psi_j\rangle|^2\ge\frac{16}3$、すなわち和は $\frac23$ 以上である。
+\end{proof}
+
+\begin{worked}[計算例：下限に届く四本]
+正四面体の頂点を向く $\frac1{\sqrt3}(1,1,1)$, $\frac1{\sqrt3}(1,-1,-1)$, $\frac1{\sqrt3}(-1,1,-1)$, $\frac1{\sqrt3}(-1,-1,1)$ をとる。どの二本の内積も $-\frac13$ なので、和は $6\cdot\frac19=\frac23$ である。
+\end{worked}
+
+\subsection{Young 対角状態での値}
+$\Tr(S\rho(w))$ は重みの一次式なので、四つの端点での値が分かればよい。$S$ は入れ替えと回転で変わらないから、平均をとっても期待値は変わらない。\eqref{eq:three-endpoints} の三つの端点では、平均する前のベクトルの値、すなわち\Cref{lem:product-weights} の表の $E_2$ がそのまま使えて、$6,2,0$ である。$\Omega_{[2,1,1]}$ は $\frac I3\otimes\ket\varepsilon\!\bra\varepsilon$ から作った。$\ket\varepsilon$ の中の三組は反対称なので $-1$ ずつ、粒子 $k$ とほかの粒子の三組は、どちらの一粒子の状態も $\frac I3$ なので $\Tr(\frac I3\cdot\frac I3)=\frac13$ ずつである。合計は $-3+1=-2$ となる。よって
+\begin{equation}\label{eq:swap-linear-form}
+  \Tr(S\rho(w))=6w_4+2w_{31}-2w_{211} .
+\end{equation}
+
+\begin{corollary}[$w_{\mathrm{V2}}$ は完全分離可能でない]\label{cor:V2-bisep-not-fsep}
+$\rho(w_{\mathrm{V2}})$ は biseparable で、七つの二分割のすべてで PPT だが、完全分離可能でない。
+\end{corollary}
+\begin{proof}
+前の二つは\Cref{cor:young-simplex-bisep}と\Cref{prop:ppt-vertices}による。\eqref{eq:swap-linear-form} に $w_{\mathrm{V2}}=(7,48,24,36)/115$ を入れると
+\[
+  \Tr(S\rho(w_{\mathrm{V2}}))=\frac{6\cdot7+2\cdot48-2\cdot36}{115}=\frac{66}{115}<\frac23=\frac{76.66\cdots}{115}
+\]
+となり、\Cref{thm:swap-witness} の条件に反する。
+\end{proof}
+\Cref{sec:cutwise-ppt} で示すように、$\rho(w_{\mathrm{V2}})$ は七つの二分割のそれぞれで分離可能でもある。どの二分割で見ても絡み合いが見えないのに、四粒子をばらばらにした積の混合では書けない。
+
+Lean 4 が確認するのは、値 $\frac{66}{115}$ と不等式 $\frac{66}{115}<\frac23$ である。\Cref{thm:swap-witness} の下限は、上の証明による（Lean では仮定に置いている）。
+
+\subsection{二粒子に縮める：Werner 状態と isotropic 状態}\label{subsec:reduce-to-werner}
+四粒子のうち粒子 $3,4$ を見ないことにする（部分トレース $\Tr_{34}$ をとる）と、二粒子の状態が残る。それは\Cref{subsec:n2-degeneration} の Werner 状態になる。
+
+\begin{proposition}[二粒子への退化]\label{prop:reduce-to-werner}
+$w$ に対して
+\[
+  p(w)=\frac{w_{31}}3+\frac{w_{22}}2+\frac{2w_{211}}3
+\]
+とおく。このとき
+\begin{align*}
+  \Tr_{34}\,\rho(w)&=\rho(p(w)) && \text{（Werner 状態）},\\
+  \Tr_{34}\bigl(\rho(w)^{T_1}\bigr)&=\rho_{\mathrm{iso}}\!\left(\frac{1-2p(w)}3\right) && \text{（isotropic 状態の形）}
+\end{align*}
+であり、
+\begin{equation}\label{eq:swap-werner}
+  \Tr(S\rho(w))=6\,\bigl(1-2p(w)\bigr)
+\end{equation}
+が成り立つ。第一の式は、どの二粒子を残しても同じである。第二の式は、転置した粒子 $1$ を残す限り同じである。粒子 $1$ を捨てると転置の跡は消え、$\Tr_{12}\bigl(\rho(w)^{T_1}\bigr)=\rho(p(w))$ になる。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：残るのは $I$ と $F$ だけである。} $\rho(w)$ は置換の作用素 $U_\pi$ の一次結合である。$U_\pi$ で粒子 $3$ の入力と出力をつなぐと、$\pi$ の巡回から $3$ を取り除いた置換が残り、$3$ が一人だけの巡回だったときには係数 $3$ がつく。粒子 $4$ についても同じである。残る置換は粒子 $1,2$ の置換だから $I$ か $F$ である。よって $\Tr_{34}\rho(w)=aI+bF$ の形になり、$\Omega_{[2]}$ と $\Omega_{[1,1]}$ の混合、すなわち Werner 状態 $\rho(p)$ である。
+
+\emph{手順 2：$p$ を決める。} $\rho(p)$ では $F=1$ の割合が $1-p$、$F=-1$ の割合が $p$ なので $\Tr(F\rho(p))=1-2p$ である。一方、$\rho(w)$ は粒子の入れ替えで変わらないから、六つの $\Tr(U_{(i\,j)}\rho(w))$ はすべて等しく、$\frac16\Tr(S\rho(w))$ である。これが \eqref{eq:swap-werner} である。
+
+\emph{手順 3：重みで書く。} \eqref{eq:swap-linear-form} と $w_4+w_{31}+w_{22}+w_{211}=1$ から
+\[
+  p=\frac12\Bigl(1-\frac{6w_4+2w_{31}-2w_{211}}6\Bigr)=\frac{w_{31}}3+\frac{w_{22}}2+\frac{2w_{211}}3 .
+\]
+
+\emph{手順 4：部分転置。} 粒子 $1$ の番号の取り替えと、粒子 $3,4$ についての和は、別の番号を扱うので順序を替えられる。よって $\Tr_{34}(\rho(w)^{T_1})=(\Tr_{34}\rho(w))^{T_1}=\rho(p)^{T_1}$ であり、\eqref{eq:werner-iso} から結論を得る。
+\end{proof}
+
+端点ごとの値は次の通りである。
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $\Omega_{[4]}$ & $\Omega_{[3,1]}$ & $\Omega_{[2,2]}$ & $\Omega_{[2,1,1]}$\\
+\midrule
+Werner 状態の $p$ & $0$ & $\frac13$ & $\frac12$ & $\frac23$\\
+isotropic の $r=\frac{1-2p}3$ & $\frac13$ & $\frac19$ & $0$ & $-\frac19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{条件を二粒子の言葉で読む}
+$\rho(w)$ が $1|234$ で PPT なら、二粒子の状態も PPT なので $p(w)\le\frac12$ である。完全分離可能なら、\Cref{thm:swap-witness} の $\Tr(S\rho)\ge\frac23$ と \eqref{eq:swap-werner} から
+\[
+  p(w)\le\frac49
+\]
+でなければならない。二粒子の Werner 状態だけを見れば $p\le\frac12$ で分離可能だが、四粒子がそろってばらばらになるには、$\frac49$ 以下という強い条件が要る。$w_{\mathrm{V2}}$ では
+\[
+  p=\frac1{115}\Bigl(\frac{48}3+\frac{24}2+\frac{2\cdot36}3\Bigr)=\frac{52}{115}=0.452\cdots,\qquad
+  \frac49=0.444\cdots<\frac{52}{115}<\frac12
+\]
+である。どの二粒子を取り出しても分離可能なのに、四粒子全体は完全分離可能でない。
+
+二粒子に縮めると、$w$ の三つの自由度のうち一つしか残らない。たとえば $\Omega_{[2,2]}$ は $p=\frac12$ の分離可能な Werner 状態に縮むが、もとの四粒子の状態は PPT でない（$f_2$ は正だが、$f_1<0$）。二粒子の答えから四粒子の答えは決まらない。\Cref{sec:pt-by-hand,sec:ppt-vertices} の計算が必要になるのはこのためである。
+
+\subsection{第 I 部のまとめ}
+\begin{center}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+結果 & 証明の要点 & 確かめ方\\
+\midrule
+すべての $\rho(w)$ は biseparable & 端点四つを積状態の平均で作り、混ぜる & Lean 4、\path{verify_finite_product_decomposition.py}\\
+固有値の表 & 線のつなぎ替えと数え上げ & トレースの検算、\path{verify_pt_spectrum.py}\\
+六つの頂点 & 五本の不等式から三本を選ぶ $10$ 通り & Lean 4、同上\\
+$w_{\mathrm{V2}}$ は完全分離可能でない & 三次元に四本のベクトル & \path{verify_errata.py}\\
+\bottomrule
+\end{tabularx}
+\end{center}

@@ -1,0 +1,127 @@
+\section{準備：用語と、二粒子での練習}\label{sec:prelim}
+\begin{roadmap}
+用語を三つ用意する。状態の「分け方」、部分転置、置換の作用素である。そのあと、二粒子の場合に第 I 部の計算を最初から最後まで一度行う。四粒子でもすることは同じで、置換の数が $2$ 個から $24$ 個に増えるだけである。
+\end{roadmap}
+
+\subsection{状態と、その分け方}
+\textbf{状態}とは、固有値がすべて非負（$\rho\succeq0$）で、対角成分の和が $1$（$\Tr\rho=1$）のエルミート行列 $\rho$ をいう。$\mathcal D(H)$ は空間 $H$ の上の状態全体を表す。状態 $\rho_1,\dots,\rho_m$ を割合 $p_i\ge0$, $\sum_ip_i=1$ で混ぜた $\sum_ip_i\rho_i$ も状態である。この和を混合または\textbf{凸結合}といい、集合 $A$ の元の凸結合全体を $\mathrm{conv}(A)$ と書く。
+
+四粒子を空でない二組 $X$ と $X^c$ に分けることを\textbf{二分割}（カット）といい、$X|X^c$ と書く。二分割は七通りある：
+\[
+  1|234,\quad 2|134,\quad 3|124,\quad 4|123,\qquad 12|34,\quad 13|24,\quad 14|23 .
+\]
+
+\begin{definition}[三種類の分離可能性]\label{def:sep-bisep}
+$H=(\mathbb C^3)^{\otimes4}$ とする。
+\begin{itemize}
+\item 二分割 $s=X|X^c$ で\textbf{分離可能}とは、$\ket{\psi}_X\otimes\ket{\varphi}_{X^c}$ の形の純粋状態の凸結合で書けることをいう。その全体を $\mathrm{SEP}_s$ と書く。
+\item \textbf{biseparable} とは、$\bigcup_s\mathrm{SEP}_s$ の元の凸結合で書けることをいう。二分割は項ごとに違ってよい。その全体を $\mathrm{BISEP}$ と書く。biseparable でない状態を \textbf{GME}（genuinely multipartite entangled）という。
+\item \textbf{完全分離可能}とは、$\ket a\otimes\ket b\otimes\ket c\otimes\ket d$ の形の純粋状態の凸結合で書けることをいう。その全体を $\mathrm{FSEP}$ と書く。
+\end{itemize}
+\end{definition}
+「すべての二分割で分離可能」と「biseparable」は違う。前者は、同じ一つの状態が、七通りの分け方のそれぞれで積状態の混合に書けることを求める。後者は、混合の各項がどれか一つの分け方で積になっていればよい。
+
+\subsection{部分転置}\label{subsec:pt-definition}
+\begin{definition}[部分転置と PPT]\label{def:ppt-condition}
+粒子を $X$ と $X^c$ に分け、基底ベクトルを $\ket{x,y}$（$x$ は $X$ 側、$y$ は $X^c$ 側）と書く。\textbf{部分転置} $\rho^{T_X}$ は、$X$ 側の行と列の番号だけを取り替えた行列である：
+\[
+  \bra{x',y'}\rho^{T_X}\ket{x,y}=\bra{x,y'}\rho\ket{x',y} .
+\]
+$\rho^{T_X}\succeq0$ のとき、$\rho$ は $X|X^c$ で \textbf{PPT} であるという（Peres \cite{Peres96}, Horodecki ら \cite{HorodeckiSep96}）。
+\end{definition}
+積の形の行列では $(A\otimes B)^{T_X}=A^T\otimes B$ である。転置は固有値を変えないので、$A,B\succeq0$ なら $A^T\otimes B\succeq0$ となる。混合しても非負のままだから、
+\[
+  X|X^c\text{ で分離可能}\ \Longrightarrow\ X|X^c\text{ で PPT}
+\]
+が成り立つ。逆は一般には成り立たない。
+
+\begin{worked}[計算例：部分転置で負の固有値が現れる]
+二準位の粒子二個の状態 $\ket\phi=(\ket{00}+\ket{11})/\sqrt2$ をとる。基底を $00,01,10,11$ の順に並べると
+\[
+ \ket\phi\!\bra\phi=\frac12\begin{pmatrix}1&0&0&1\\0&0&0&0\\0&0&0&0\\1&0&0&1\end{pmatrix}
+ \ \xrightarrow{\ T_1\ }\
+ \frac12\begin{pmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{pmatrix}.
+\]
+左の行列の右上の $1$ は $\ket{00}\!\bra{11}$ の係数で、第一粒子の番号だけを取り替えると $\ket{10}\!\bra{01}$ の係数になる。右の行列の固有値は $\frac12,\frac12,\frac12,-\frac12$ である。負の固有値があるので、この状態は分離可能でない。
+\end{worked}
+
+\subsection{二粒子での練習：Werner 状態と isotropic 状態}\label{subsec:n2-degeneration}
+四粒子の族を二粒子に縮めると、よく知られた \textbf{Werner 状態}になり、その部分転置は \textbf{isotropic 状態}の形になる。この二つは、第 I 部のすべての計算の出発点である。qutrit が二個のとき、五つの手順は次のようになる。
+
+\paragraph{手順 1：置換を並べる}
+二粒子の置換は、何もしない $I$ と、入れ替え $F\ket{ab}=\ket{ba}$ の二つである。
+
+\paragraph{手順 2：端点を作る}
+$F^2=I$ なので $F$ の固有値は $\pm1$ である。$F=+1$ の部分（対称）への射影は $P_{[2]}=\frac{I+F}2$、$F=-1$ の部分（反対称）への射影は $P_{[1,1]}=\frac{I-F}2$ である。$\Tr I=9$, $\Tr F=3$（$\ket{aa}$ の個数）だから、次元はそれぞれ $\frac{9+3}2=6$, $\frac{9-3}2=3$ となる。次元で割って状態にする：
+\[
+  \Omega_{[2]}=\frac{I+F}{12},\qquad \Omega_{[1,1]}=\frac{I-F}{6} .
+\]
+対称な状態を割合 $1-p$、反対称な状態を割合 $p$ で混ぜ、$I$ と $F$ についてまとめると
+\[
+  \rho(p)=(1-p)\Omega_{[2]}+p\,\Omega_{[1,1]}=\frac{1+p}{12}\,I+\frac{1-3p}{12}\,F .
+\]
+これが \textbf{Werner 状態} \cite{Werner89} である。二粒子に同じ回転をかけても変わらない。すなわち $(U\otimes U)\rho(p)(U\otimes U)^\dagger=\rho(p)$ がすべてのユニタリ行列 $U$ で成り立つ。逆に、この性質をもつ状態は Werner 状態に限られる。$U\otimes U$ のすべてと可換な行列は、$I$ と $F$ の一次結合だけだからである（\Cref{thm:schur-weyl-rigorous} の $n=2$ の場合）。
+
+\paragraph{手順 3：置換を部分転置する}
+定義に $F$ を入れる。$\bra{x',y'}F^{T_1}\ket{x,y}=\bra{x,y'}F\ket{x',y}=\langle x,y'|y,x'\rangle$ は、$x=y$ かつ $x'=y'$ のとき $1$、それ以外で $0$ である。よって
+\begin{equation}\label{eq:F-pt}
+  F^{T_1}\ket{x,y}=\delta_{xy}\,\ket s,\qquad \ket s=\ket{00}+\ket{11}+\ket{22} .
+\end{equation}
+入れ替え $F$ は部分転置によって、「二つの粒子の番号が同じかを調べ、同じならそろった組 $\ket s$ に置き換える」作用素に変わる。
+
+\paragraph{手順 4：固有値を読む}
+$\rho(p)^{T_1}=\frac{1+p}{12}I+\frac{1-3p}{12}F^{T_1}$ である。
+\begin{itemize}
+\item $\ket s$ の上では $F^{T_1}\ket s=3\ket s$（$\ket s$ は三つの項をもち、それぞれから $\ket s$ が一つ出る）。固有値は $\frac{1+p}{12}+3\cdot\frac{1-3p}{12}=\frac{1-2p}3$ で、重複度 $1$。
+\item $\ket s$ に直交するベクトルの上では $F^{T_1}=0$。固有値は $\frac{1+p}{12}$ で、重複度 $8$。
+\end{itemize}
+検算として、$\frac{1-2p}3+8\cdot\frac{1+p}{12}=1$ であり、トレースに一致する。後者は正だから、PPT の条件は $p\le\frac12$ である。
+
+部分転置した行列の形も見ておく。$P_+=\frac13\ket s\!\bra s$ を最大エンタングル状態 $\ket s/\sqrt3$ への射影とすると、上の二つの固有値から
+\begin{equation}\label{eq:werner-iso}
+  \rho(p)^{T_1}=r\,P_++\frac{1-r}8\,(I-P_+)=:\rho_{\mathrm{iso}}(r),\qquad r=\frac{1-2p}3
+\end{equation}
+となる。$0\le r\le1$ のとき $\rho_{\mathrm{iso}}(r)$ は状態であり、\textbf{isotropic 状態}と呼ばれる。片方に $U$、もう片方に複素共役 $\overline U$ をかけても変わらない。部分転置が、第一粒子にかかる $U$ を $\overline U$ に取り替えるからである。
+
+\paragraph{手順 5：積状態から作る}
+状態をすべての回転 $U\otimes U$ で平均すると、手順 2 の最後に述べたことから Werner 状態になる。その $p$ は、もとの状態がもつ反対称な部分の割合である。回転は対称な部分と反対称な部分を混ぜないので、割合は平均で変わらない。
+
+$\ket{00}$ は対称なので、平均すると $p=0$ の状態になる。$\ket{01}$ の反対称な部分 $\frac{\ket{01}-\ket{10}}2$ のノルムの二乗は $\frac12$ なので、平均すると $p=\frac12$ の状態になる。混ぜれば $0\le p\le\frac12$ のすべてが得られる。したがって Werner 状態では、PPT の範囲と分離可能の範囲が $0\le p\le\frac12$ で一致する。
+
+isotropic 状態も同じ計算で決まる。\eqref{eq:werner-iso} をもう一度部分転置すると Werner 状態の式に戻り、$p=\frac{1-3r}2$ である。その固有値は $\frac p3=\frac{1-3r}6$（重複度 $3$）と $\frac{1-p}6=\frac{1+3r}{12}$（重複度 $6$）なので、PPT の条件は $r\le\frac13$ となる。このとき $0\le p\le\frac12$ なので $\rho(p)$ は分離可能である。積状態の部分転置は積状態だから、$\rho_{\mathrm{iso}}(r)=\rho(p)^{T_1}$ も分離可能になる。
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+二粒子 & Werner 状態 $\rho(p)$ & isotropic 状態 $\rho_{\mathrm{iso}}(r)$\\
+\midrule
+変わらない操作 & $U\otimes U$ & $\overline U\otimes U$\\
+状態になる範囲 & $0\le p\le1$ & $0\le r\le1$\\
+部分転置すると & $\rho_{\mathrm{iso}}(r)$ の形、$r=\frac{1-2p}3$ & $\rho(p)$ の形、$p=\frac{1-3r}2$\\
+PPT $\iff$ 分離可能 & $p\le\frac12$ & $r\le\frac13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+一方の部分転置が他方の形になり、「部分転置が負でない」が「もう一方の族で状態になっている」と読み替わる。二つの族で共通の範囲は $0\le p\le\frac12$, すなわち $0\le r\le\frac13$ である。
+
+\begin{analogy}
+表と裏のある一枚の札に当たる。表は Werner 状態、裏は isotropic 状態で、裏返す操作が部分転置である。表も裏も状態として読める札が PPT の札で、二粒子では、それがちょうど分離可能な札になる。
+\end{analogy}
+
+\subsection{二粒子から四粒子へ：何が残り、何が変わるか}\label{subsec:two-to-four}
+四粒子では、置換が $24$ 個、端点が四つ、固有値が $7+6$ 種類になる。手順は変わらないが、答えは変わる。
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & 二粒子（$n=2$） & 四粒子（$n=4$）\\
+\midrule
+状態の族 & Werner 状態 $\rho(p)$ & Young 対角状態 $\rho(w)$\\
+混ぜる割合 & $p$ の一つ（線分） & $w$ の三つ（四面体）\\
+その部分転置 & isotropic 状態の形 & $\overline U$ と $U$ が混ざった回転で変わらない行列\\
+部分転置の固有値 & $2$ 種類 & $12|34$ で $7$ 種類、$1|234$ で $6$ 種類\\
+PPT の範囲 & 線分 $0\le p\le\frac12$ & 六頂点の多面体\\
+PPT と完全分離可能 & 一致する & \textbf{一致しない}（\Cref{sec:swap-witness}）\\
+\bottomrule
+\end{tabularx}
+\end{center}
+四粒子の族は、粒子を二つ捨てても Werner 状態に戻る。その式と、最後の行との関係は\Cref{subsec:reduce-to-werner}に書く。

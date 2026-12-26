@@ -31,7 +31,21 @@ verify_partial_transpose_algebra
 sigma_compact_pt_blocks
 verify_orbit_hull
 verify_pt_spectrum
+verify_two_particle_reduction
+verify_e1_by_hand
 verify_finite_product_decomposition
+verify_young_fs
+verify_young_dimension
+verify_young_types
+verify_young_type211
+verify_young_multiplicity
+verify_multiplicity_construction
+verify_three_qutrits
+verify_activation
+verify_copy_number
+verify_six_ppt
+verify_six_crosscheck
+verify_quadratic_gme
 LIST
 if [ -e "$logs/failed" ]; then echo "失敗した検査があります"; exit 1; fi
 echo "すべて通りました"

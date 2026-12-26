@@ -216,7 +216,7 @@ $P_{[4]}\ket{1100}=\tfrac{1}{6}\bigl(\ket{1100}+\ket{1010}+\ket{1001}+\ket{0110}
   = \bigotimes_{k=1}^{4}\mathbb C\,I
   = \mathbb C\,I
 \]
-（$\mathbb C^3$ は $U(3)$-既約）。よって $\tau=cI$、$\Tr\tau=1$ で $c=1/81$。重み $w_*$ は $w_\lambda(I/81)=\Tr(P_\lambda)/81$ と\Cref{tab:young_multiplicities_d3_n4} の $\Tr(P_\lambda)=(15,45,12,9)$ から。
+（$\mathbb C^3$ は $U(3)$-既約）。よって $\tau=cI$、$\Tr\tau=1$ で $c=1/81$。重み $w_*$ は $w_\lambda(I/81)=\Tr(P_\lambda)/81$ と\Cref{tab:characters} の $\Tr(P_\lambda)=(15,45,12,9)$ から。
 
 (ii) $\rho_*=\rho(w_*)\in\rho(\Delta)$ と (i) より
 $\rho_*=\mathrm{Ad}_g(\rho_*)\in\mathrm{Ad}_g(\rho(\Delta))$。
@@ -232,5 +232,34 @@ $\mathcal Y(\tau)=\rho\bigl((\Tr(P_\lambda\tau))_\lambda\bigr)\in\rho(\Delta)$�
 \[
   \mathrm{conv}\bigl(G\cdot\rho(\mathrm{PPPT})\bigr)\;\subset\;B_G\;\subset\;\mathrm{BISEP}.
 \]
-\Cref{prop:orbit-strict} の証人 $X$ は $S_4$-不変でないから、$B_G$ は $U(3)$-不変族を扱う 拡張稿の族（\Cref{sec:beyond-young}）とは別方向の拡張である。$B_G$ と拡張稿の族との交わりの特徴付けは今後の課題である。
+\Cref{prop:orbit-strict} の証人 $X$ は $S_4$-不変でないから、$B_G$ は $U(3)$-不変族を扱う 拡張稿の族（\Cref{sec:beyond-young}）とは別方向の拡張である。共通の不変状態には次の制約がある。
 \end{remark}
+
+\begin{proposition}[異なるペアの交換期待値]\label{prop:orbit-difference}
+共通 $U(3)$ 不変状態の集合を $\mathcal U$、交換 $(ij)$ の期待値を $f_{ij}$ とする。
+$\rho\in B_G$ では任意の二組について $|f_{ij}-f_{kl}|\le3/4$。
+この定数は $B_G\cap\mathcal U$ でも最良であり、
+\[
+ \rho(\Delta)\subsetneq B_G\cap\mathcal U\subsetneq
+ \mathrm{BISEP}\cap\mathcal U
+\]
+となる。
+\end{proposition}
+\begin{proof}
+中心状態の全ての二体周辺は同一の Werner 状態 $\alpha I+\beta F$ である
+（$F$ は交換、\cite{Werner89}）。共通の交換期待値を
+$t=(6w_4+2w_{31}-2w_{211})/6\in[-1/3,1]$ とする。
+$9\alpha+3\beta=1,\ 3\alpha+9\beta=t$ を解き、各粒子を $u_i$ で回すと
+\[
+ f_{ij}=\frac{3-t}{8}+\frac{3t-1}{24}\,|\Tr(u_i^\dagger u_j)|^2 .
+\]
+絶対値の二乗は $0$ 以上 $9$ 以下で $|3t-1|\le2$ なので、差の両側の評価を得る。
+線形不等式なので凸包でも成立する。
+$\Omega_{[4]}$ の第四粒子だけをトレース零の巡回置換行列で回し、
+さらに共通ユニタリで平均すると $f_{12}=1,\ f_{14}=1/4$ である。
+この平均は交換期待値を変えず $B_G$ にとどまる。
+一方 $|0001\rangle$ を共通ユニタリだけで平均すると完全分離可能だが
+$f_{12}=1,\ f_{14}=0$ となる。これで両方の真包含が従う。
+\end{proof}
+共通ユニタリ平均は $B_G$ を保つので、$B_G\cap\mathcal U$ は四頂点の各軌道をこの平均に通した像の凸包である。
+交換期待値以外も含む必要十分な判定は未決である。拡張稿で GME と証明した部分と $B_G$ との交わりは空である。

@@ -1,0 +1,255 @@
+\section{対称性を一部外す：重複度のある場合}\label{sec:multiplicity}
+\begin{roadmap}
+\Cref{thm:one-vs-rest} の証明が使ったのは、「一粒子と、残り $n-1$ 粒子」の間で、残りの側の対称性がそろっていることだった。残りの側に自由度（重複度空間 $\mathbb C^m$）を付け加えると、PPT と分離可能性の一致はどこまで続くか。答えは、残りの側の図形の「段差」の個数 $g$ で決まる。
+\end{roadmap}
+
+\Cref{thm:one-vs-rest} は、すべての粒子の入れ替えで不変でなくても、後ろの $n-1$ 粒子の入れ替えと共通の回転で不変な状態に使える。後ろの側を対称性で分けると、異なる成分の間の項が消え、$S_{n-1}$ の表現の上では恒等行列に比例するからである。同じような対称性をもつ Choi 状態では、PPT から分離可能性が従い、対応する通信路はエンタングルメントを壊す \cite{HSR03}。
+
+次に、後ろの側を一つの成分 $U_\mu$ に限り、その重複度空間 $\mathbb C^m$ に任意の行列を許す。$\mu=(\mu_1,\dots,\mu_d)$ の段差の個数を
+\[
+  g=\#\{j<d:\mu_j>\mu_{j+1}\}
+\]
+とする。例えば $d=3$ で $\mu=[3]=(3,0,0)$ なら $g=1$、$\mu=[2,1]=(2,1,0)$ なら $g=2$ である。
+
+\begin{theorem}\label{thm:one-isotype}
+$\mathbb C^d\otimes(U_\mu\otimes\mathbb C^m)$ で、$U(d)$ は $\mathbb C^m$ に作用しないとする。すべての $U(d)$ 不変状態について、$\mathbb C^d$ と残りとの間の PPT と分離可能性が一致するのは、$m=1$ または $g\le1$ のとき、かつそのときに限る。
+\end{theorem}
+\begin{proof}
+\emph{手順 1：状態を行列の組で表す。} $\mathbb C^d\otimes U_\mu$ は、箱を一つ加えた成分 $U_{\mu+\varepsilon_i}$ に重複なく分かれる。その射影をトレースで割ったものを $D_i$ とすると、不変な正作用素は $\sum_iD_i\otimes X_i$（$X_i\succeq0$ は $m\times m$ 行列）と書ける。$m=1$ なら $X_i$ は数で、PPT となる $(X_i)$ の全体は錐 $K$ をなす。\Cref{thm:one-vs-rest} により、$K$ は積状態の重み $p(\nu)=(p_i(\nu))_i$（\Cref{lem:interlacing-weights}）で生成される。
+
+\emph{手順 2：PPT の条件。} 部分転置の成分も重複なく分かれ、係数は $m=1$ のときと同じ一次式で $X_i$ から得られる。$m\times m$ 行列が半正定値であることは、すべての $u\in\mathbb C^m$ で二次形式が非負であることなので、
+\[
+  \text{PPT}\iff\text{すべての }u\text{ で }(u^\dagger X_iu)_i\in K .
+\]
+
+\emph{手順 3：分離可能性の条件。} 
+\[
+  \text{分離可能}\iff X_i=\sum_\nu p_i(\nu)R_\nu\ \text{ となる }R_\nu\succeq0\text{ がある}.
+\]
+状態は不変なので、積ベクトルの混合に分けたあと、各項を $U(d)$ の回転で平均しても元の状態のままである。平均する前に、積ベクトルの $\mathbb C^d$ 側を回転で $e_d$ にそろえておく。$e_d$ による各射影の圧縮は $U(d-1)$ と可換で、$U_\mu$ を $U(d-1)$ で分けた成分 $\nu$ の上で数 $p_i(\nu)$ になる。残りの側の状態を成分 $\nu$ に圧縮し、$U_\mu$ の側をトレースしたものが $R_\nu$ である。逆に $R_\nu$ があれば、成分 $\nu$ の単位ベクトルと $R_\nu$ の純粋分解から積ベクトルを作り、平均すればよい。
+
+\emph{手順 4：$K$ の形。} $K$ の次元は、箱を加えられる行の個数 $g+1$ である。\Cref{thm:one-vs-rest} の証明では、$Q$ の根が $g$ 個の（長さが正の）区間を動いた。根を各区間の端におく $2^g$ 通りが積状態に当たり、それぞれ $K$ の異なる端の半直線を与える（端では $p_{j+1}=0$ か $p'_j=0$ が成り立ち、$g$ 本の等式で一点に決まるから）。
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$g$ & $K$ の次元 & 端の半直線 & 断面の形\\
+\midrule
+$0$ & $1$ & $1$ & 点\\
+$1$ & $2$ & $2$ & 線分\\
+$2$ & $3$ & $4$ & 四角形\\
+$g$ & $g+1$ & $2^g$ & $g\ge2$ では単体でない\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{手順 5：単体なら一致する。} $g\le1$ なら、端の半直線は一次独立で、$(X_i)$ を $p(\nu)$ で展開する係数 $R_\nu$ は一通りに決まる。係数は $X_i$ の一次式なので、手順 2 の条件から $u^\dagger R_\nu u\ge0$ がすべての $u$ で成り立ち、$R_\nu\succeq0$ となる。よって PPT から分離可能性が従う。
+
+\emph{手順 6：単体でなければ破れる。} $g\ge2$ かつ $m\ge2$ なら、PPT だが分離可能でない状態を\Cref{prop:direct-counterexample}で作る。存在だけなら、一般論からも分かる。$K$ が単体の上の錐でない多面錐のとき、手順 2 の条件を満たし手順 3 の条件を満たさない $2\times2$ 行列の組がある（Huber--Netzer \cite[Theorem 1]{HN18}）。
+\end{proof}
+
+\subsection{反例を直接作る：同時にできない二つの測定}\label{subsec:direct-counterexample}
+手順 6 の反例は、二つの測定から作れる。
+
+\begin{analogy}
+$g\ge2$ なら、多項式 $Q$ の根のうち二本を自由に動かせる。根はそれぞれ、区間の左端か右端を選ぶ「スイッチ」とみなせる。$m=1$ では、各スイッチを右にする割合を数で決めればよい。$m\ge2$ では、割合が行列 $E,F$ になる。PPT は、スイッチを一つずつ見て割合が $0$ と $1$ の間にあることだけを求める。分離可能であるには、二つのスイッチの状態を\textbf{同時に}決める表が要る。$E$ と $F$ が可換でない射影なら、その表は作れない。
+\end{analogy}
+
+二つの用語を使う。$0\preceq E\preceq I$ となる行列 $E$ は、「はい」の確率が $u^\dagger Eu$ である二択の測定を表す。二つの測定 $E,F$ が\textbf{同時に測定できる}とは、四つの半正定値行列 $G_{00},G_{10},G_{01},G_{11}$ があって
+\begin{equation}\label{eq:joint-measurement}
+  G_{00}+G_{10}+G_{01}+G_{11}=I,\qquad G_{10}+G_{11}=E,\qquad G_{01}+G_{11}=F
+\end{equation}
+となることをいう。$G_{ij}$ は、二つの答えの組が $(i,j)$ になる確率を与える。
+
+\paragraph{作り方}
+$l_i=\mu_i-i$, $\delta_i=\prod_{j\ne i}(l_i-l_j)$ とし、\Cref{thm:one-vs-rest} の証明の区間 $I_j=[l_{j+1},l_j-1]$ を使う。
+\begin{enumerate}
+\item 長さが正の区間を二つ選び、左にあるほうを $[a,A]$、右にあるほうを $[b,B]$ とする（$a<A<b<B$）。
+\item ほかの区間では、根をどちらかの端に固定する。その根 $r$ にわたる積を $H(x)=\prod_r(x-r)$ とする。
+\item 残る二本の根の選び方四通りに、次の二次式を割り当てる。
+\begin{align*}
+ Y_{00}&=(B-A)(x-a)(x-b), & Y_{10}&=(B-a)(x-A)(x-b),\\
+ Y_{01}&=(b-A)(x-a)(x-B), & Y_{11}&=(b-a)(x-A)(x-B).
+\end{align*}
+前の係数は $Y_{00}+Y_{11}=Y_{10}+Y_{01}$ となるように選んだ。
+\item $m\times m$ のエルミート行列 $E,F$ をとり、
+\[
+  Z(x)=Y_{00}(x)\,(I-E-F)+Y_{10}(x)\,E+Y_{01}(x)\,F,\qquad X_i=\frac{H(l_i)}{\delta_i}Z(l_i)
+\]
+とおく。
+\end{enumerate}
+
+\begin{proposition}[反例の作り方]\label{prop:direct-counterexample}
+$g\ge2$ とし、上の手順で作った作用素を $\Sigma=\sum_iD_i\otimes X_i$ とする。
+\begin{enumerate}
+\item $\Sigma$ が半正定値で PPT であることは、$0\preceq E\preceq I$ かつ $0\preceq F\preceq I$ と同値である。
+\item 1 が成り立つとき、$\Sigma$ が分離可能であることは、$E$ と $F$ が同時に測定できることと同値である。
+\end{enumerate}
+とくに、$E,F$ が可換でない射影なら、$\Sigma/\Tr\Sigma$ は PPT だが分離可能でない。このような $E,F$ は $m\ge2$ ならいつでもとれる。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：四つの端での値。} 代入すると
+\begin{align*}
+ Z(a)&=Y_{10}(a)\,E, & Z(A)&=Y_{00}(A)\,(I-E), \\
+ Z(b)&=Y_{01}(b)\,F, & Z(B)&=Y_{00}(B)\,(I-F)
+\end{align*}
+となる。例えば $x=a$ では $Y_{00}(a)=Y_{01}(a)=0$ である。$x=A$ では $Y_{10}(A)=Y_{11}(A)=0$ なので、$Y_{00}+Y_{11}=Y_{10}+Y_{01}$ から $Y_{01}(A)=Y_{00}(A)$ となる。$x=b,B$ も同じである。前の係数の符号は順に
+\[
+ Y_{10}(a)>0,\qquad Y_{00}(A)<0,\qquad Y_{01}(b)<0,\qquad Y_{00}(B)>0
+\]
+である。
+
+\emph{手順 2：1 の「ならば」。} $\Sigma$ が半正定値で PPT だとする。単位ベクトル $u$ をとり、$e=u^\dagger Eu$, $f=u^\dagger Fu$, $q(x)=u^\dagger Z(x)u$ とおく。\Cref{thm:one-isotype} の証明の手順 2 により、$H(x)q(x)$ は、半正定値と PPT を表す符号の条件をすべて満たす。その条件は $a,A,b,B$ での値の符号も決めている。実際、自由な区間 $I_j$ の左端 $l_{j+1}$ での符号は $p_{j+1}\ge0$ から、右端 $l_j-1$ での符号は部分転置側の $p'_j\ge0$ から決まる。また、区間は互いに交わらないので、ほかの区間に根をもつ $H$ は四点で $0$ にならない。どの符号かは、積状態に当たる $HY_{ij}$ を見れば分かる。これらも同じ条件を満たし、四点のどれでも、値が $0$ でない $Y_{ij}$ がある。よって $q$ の符号は、その点での $Y_{ij}$ と同じか $0$ である。手順 1 から $e\ge0$, $1-e\ge0$, $f\ge0$, $1-f\ge0$ となる。
+
+\emph{手順 3：1 の逆。} $0\le e,f\le1$ とする。$Y_{11}=Y_{10}+Y_{01}-Y_{00}$ を使って整理すると
+\[
+ q=(1-e)(1-f)\,Y_{00}+e(1-f)\,Y_{10}+(1-e)f\,Y_{01}+ef\,Y_{11}
+\]
+となる。係数はどれも $0$ 以上なので、$Hq$ は積状態の混合に当たり、$K$ に入る。すべての $u$ で成り立つから、$\Sigma$ は半正定値で PPT である。
+
+\emph{手順 4：分離可能なら、四隅だけで書ける。} \Cref{thm:one-isotype} の証明の手順 3 により $X_i=\sum_\nu p_i(\nu)R_\nu$, $R_\nu\succeq0$ と書ける。区間の内側に根をもつ $\nu$ は、端に根をもつものの混合に直せるので、根がすべて端にある $\nu$ だけを使ってよい。$H$ の根 $r$ では $\sum_\nu Q_\nu(r)R_\nu=H(r)Z(r)=0$ である。$r$ も区間の端なので、手順 2 と同じ理由で、$Q_\nu(r)$ は、$0$ でなければ $\nu$ によらず同じ符号をもつ。半正定値行列の和が $0$ なら各項が $0$ なので、$r$ を根にもたない $\nu$ では $R_\nu=0$ となる。残るのは四つの $HY_{ij}$ に当たる項だけである。その係数を $G_{ij}\succeq0$ と書くと $Z=\sum_{ij}Y_{ij}G_{ij}$ となる。
+
+\emph{手順 5：係数を比べる。} $Y_{00},Y_{10},Y_{01}$ は一次独立である。実際、$\alpha Y_{00}+\beta Y_{10}+\gamma Y_{01}=0$ とすると、$x=a$ で $\beta=0$、$x=b$ で $\gamma=0$、残りから $\alpha=0$ となる。$Z=\sum_{ij}Y_{ij}G_{ij}$ に $Y_{11}=Y_{10}+Y_{01}-Y_{00}$ を代入して係数を比べると
+\[
+ G_{00}-G_{11}=I-E-F,\qquad G_{10}+G_{11}=E,\qquad G_{01}+G_{11}=F
+\]
+で、これは \eqref{eq:joint-measurement} と同じである。逆に \eqref{eq:joint-measurement} の $G_{ij}$ があれば、同じ計算で $X_i$ が積状態の重みで書け、$\Sigma$ は分離可能である。
+
+\emph{手順 6：射影の場合。} $E$ が射影で $E,F$ が同時に測定できるとする。$0\preceq G_{10},G_{11}\preceq E$ と $0\preceq G_{00},G_{01}\preceq I-E$ から、四つはどれも $E$ と可換である。すると $F=G_{01}+G_{11}$ も $E$ と可換になる。よって、可換でない射影の組は同時に測定できない。この事実は \cite[Proposition 8]{HRS08} にある。
+
+最後に、$\Sigma\ne0$ を確かめる。$Z(x)$ の $x^2$ の係数は $\sum_iX_i$ に等しく、
+\[
+ \sum_iX_i=(B-A)I+(A-a)E-(B-b)F\succeq(b-A)I
+\]
+なので、$\Tr\Sigma>0$ である。
+\end{proof}
+
+次の例は、この作り方を最も小さい場合に当てはめたものである。
+\begin{example}[四つの qutrit、一つの二分割]\label{ex:one-isotype}
+$1|234$ で、後ろの三粒子を $\mu=[2,1]$（$g=2$）、重複度空間を $S_3$ の二次元の表現とする。交換 $(2\,3),(3\,4)$ の固有値 $+1$ への射影を $P_{23},P_{34}$ とする。二つは $60^\circ$ 傾いた直線への射影で、$P_{23}P_{34}P_{23}=\frac14P_{23}$ を満たし、可換でない。
+\[
+ X_{22}=\tfrac1{12}P_{23},\qquad X_{211}=\tfrac18P_{34},\qquad
+ X_{31}=\tfrac13\bigl(I-\tfrac12P_{23}+\tfrac12P_{34}\bigr)-X_{22}-X_{211}=\tfrac13I-\tfrac14P_{23}+\tfrac1{24}P_{34}
+\]
+とおく。これは\Cref{prop:direct-counterexample}の $X_i$ を $6$ で割ったもので、$[a,A]=[-3,-2]$, $[b,B]=[-1,0]$, $H=1$, $E=P_{34}$, $F=P_{23}$ に当たる。例えば $[2,1,1]$ の行は $l_3=a=-3$, $\delta_3=8$ なので、$\frac16\cdot\frac{Z(a)}8=\frac16\cdot\frac{Y_{10}(a)}8P_{34}=\frac16\cdot\frac68P_{34}=\frac18P_{34}$ となる。$X_{31}\succeq(\frac13-\frac14)I\succ0$ である。$\frac32\sum_iD_i\otimes X_i$ のトレースは $1$ になる。
+
+\emph{PPT である。} 命題から従うが、ここでは重みの表で直接確かめる。$m=1$ の錐 $K$ を見る。$T=3(X_{31}+X_{22}+X_{211})+6X_{22}-4X_{211}$ とおき、\eqref{eq:four-21} の四点を $T=1$ に規格化する。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$(p_{31},p_{22},p_{211})$ & $(1,0,0)$ & $(\frac34,0,\frac14)$ & $(\frac12,\frac12,0)$ & $(\frac38,\frac14,\frac38)$\\
+\midrule
+$T$ & $3$ & $2$ & $6$ & $3$\\
+$(8p_{211},12p_{22})/T$ & $(0,0)$ & $(1,0)$ & $(0,1)$ & $(1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+四点は正方形の四隅になる。よって PPT の条件は $0\preceq8X_{211}\preceq T$, $0\preceq12X_{22}\preceq T$ である。上の例では $T=I-\frac12P_{23}+\frac12P_{34}+\frac12P_{23}-\frac12P_{34}=I$, $8X_{211}=P_{34}$, $12X_{22}=P_{23}$ なので、条件が成り立つ。
+
+\emph{分離可能でない。} 分離可能なら、四隅に対応する半正定値行列 $R_{00},R_{01},R_{10},R_{11}$ があり、
+\[
+ R_{00}+R_{01}+R_{10}+R_{11}=I,\qquad R_{10}+R_{11}=P_{34},\qquad R_{01}+R_{11}=P_{23}
+\]
+となる。$R_{10},R_{11}\preceq P_{34}$、$R_{00},R_{01}\preceq I-P_{34}$ なので、四つはどれも $P_{34}$ と可換である。すると $P_{23}=R_{01}+R_{11}$ も $P_{34}$ と可換になり、矛盾する。
+
+\path{verify_young_multiplicity.py} は、$81$ 次の行列を作り、状態とその部分転置が半正定値であることと、両方の階数が $39$ であることを確かめる。すべての二分割での PPT や、異なる成分の間の結合については何も主張しない。
+\end{example}
+
+\subsection{雑音を入れると、どこで分離可能になるか}\label{subsec:joint-noise}
+上の例で、$P_{23},P_{34}$ を「確率 $\eta$ で正しく測り、残りは硬貨を投げて答える」測定に替える。
+\[
+  E_\eta=\eta P_{34}+(1-\eta)\tfrac12I,\qquad F_\eta=\eta P_{23}+(1-\eta)\tfrac12I\qquad(0\le\eta\le1)
+\]
+状態でいうと、\Cref{ex:one-isotype} の状態を割合 $\eta$ で、状態 $\sum_i w_iD_i\otimes\frac12I$, $(w_{31},w_{22},w_{211})=\frac1{16}(11,2,3)$ を割合 $1-\eta$ で混ぜることに当たる。後者は、$X_i$ の式の $P_{23},P_{34}$ を $\frac12I$ に替えたものである。
+
+\begin{proposition}[雑音の境界]\label{prop:joint-noise}
+混ぜた状態は、すべての $0\le\eta\le1$ で $1|234$ に関して PPT である。$1|234$ で分離可能なのは $\eta\le\sqrt3-1\approx0.732$ のとき、かつそのときに限る。
+\end{proposition}
+\begin{proof}
+PPT は、$0\preceq E_\eta,F_\eta\preceq I$ と\Cref{prop:direct-counterexample}の 1 から従う。
+
+分離可能性は、2 により $E_\eta,F_\eta$ が同時に測定できるかで決まる。$2\times2$ 行列を $E_\eta=\frac12(I+\vec a\cdot\vec\sigma)$, $F_\eta=\frac12(I+\vec b\cdot\vec\sigma)$ と書く（$\vec\sigma$ は Pauli 行列の組）。この形の測定が同時に測定できるのは
+\begin{equation}\label{eq:busch}
+  \|\vec a+\vec b\|+\|\vec a-\vec b\|\le2
+\end{equation}
+のとき、かつそのときに限る \cite[Proposition 4]{BuschHeinosaari08}。理由は次の通りである。
+
+\emph{必要であること。} \eqref{eq:joint-measurement} から $G_{11}-G_{00}=E_\eta+F_\eta-I=\frac12(\vec a+\vec b)\cdot\vec\sigma$ である。$\vec a+\vec b$ の向きの単位ベクトルを $\vec s$ として $\vec s\cdot\vec\sigma$ を掛け、トレースをとると $\|\vec a+\vec b\|=\Tr[(G_{11}-G_{00})\,\vec s\cdot\vec\sigma]\le\Tr(G_{11}+G_{00})$ となる。同じように $\|\vec a-\vec b\|\le\Tr(G_{10}+G_{01})$ である。足すと右辺は $\Tr I=2$ になる。
+
+\emph{十分であること。} $\gamma=\frac12\|\vec a+\vec b\|$ とし、
+\begin{align*}
+ G_{11},G_{00}&=\tfrac12\bigl(\gamma I\pm\tfrac12(\vec a+\vec b)\cdot\vec\sigma\bigr), &
+ G_{10},G_{01}&=\tfrac12\bigl((1-\gamma)I\pm\tfrac12(\vec a-\vec b)\cdot\vec\sigma\bigr)
+\end{align*}
+とおく（複号は書いた順）。\eqref{eq:joint-measurement} が成り立ち、\eqref{eq:busch} から四つとも半正定値である。
+
+\emph{値の計算。} $P_{23},P_{34}$ は $60^\circ$ 傾いた直線への射影なので、対応する単位ベクトルは $120^\circ$ をなす（$2\Tr(P_{23}P_{34})-1=-\frac12$ がその余弦である）。和の長さは $1$、差の長さは $\sqrt3$ だから、\eqref{eq:busch} は $\eta(1+\sqrt3)\le2$、すなわち $\eta\le\sqrt3-1$ となる。
+\end{proof}
+
+上の雑音は、同じブロックの中の状態との混合である。$81$ 次元の一様な雑音を混ぜても、境界を同じ方法で計算できる。
+
+\begin{proposition}[一様な雑音の境界]\label{prop:white-noise}
+\Cref{ex:one-isotype} の状態と $I/81$ を割合 $1-s$ と $s$ で混ぜる。混ぜた状態は、すべての $0\le s\le1$ で $1|234$ に関して PPT である。$1|234$ で分離可能なのは
+\[
+ s\ge\frac{81(1-\lambda_0)}{81-17\lambda_0}\approx0.339,\qquad \lambda_0=2\sqrt3-1-\sqrt{10-4\sqrt3}\approx0.711
+\]
+のとき、かつそのときに限る。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：二つの測定に直す。} $I/81$ のうち、後ろの三粒子が $[3]$ 型と $[1,1,1]$ 型の部分は分離可能で、ほかの部分との間の項もない。よって $[2,1]$ 型のブロックだけを調べればよい。$I/81$ のブロックは $(X_{31},X_{22},X_{211})=\frac1{81}(15,6,3)I$ なので、\Cref{ex:one-isotype} の $T$ は $\frac{32}{27}I$、$8X_{211}=\frac14T$, $12X_{22}=\frac34T$ となる。例の状態では $T=\frac32I$ である。混ぜると
+\[
+ E=\lambda P_{34}+(1-\lambda)\tfrac14I,\qquad F=\lambda P_{23}+(1-\lambda)\tfrac34I,\qquad
+ \lambda=\frac{\frac32(1-s)}{\frac32(1-s)+\frac{32}{27}s}=\frac{81(1-s)}{81-17s}
+\]
+を得る。$0\preceq E,F\preceq I$ なので PPT である。トレースが $1$ でないので、\eqref{eq:busch} は使えない。
+
+\emph{手順 2：対称な形にする。} $E,F$ が同時に測定できることは、$F$ の答えの「はい」と「いいえ」を入れ替えた $E,E'=I-F$ が同時に測定できることと同じである。$\beta=\frac{1-\lambda}2$ とおくと
+\[
+ E=\tfrac12\bigl((1-\beta)I+\vec a\cdot\vec\sigma\bigr),\qquad E'=\tfrac12\bigl((1-\beta)I+\vec b'\cdot\vec\sigma\bigr),\qquad \|\vec a\|=\|\vec b'\|=\lambda
+\]
+で、$\vec a$ と $\vec b'$ は $60^\circ$ をなす。二つの答えがともに「はい」になる行列を $G$ とすると、条件は $G$, $E-G$, $E'-G$, $I-E-E'+G$ が半正定値であることである。
+
+\emph{手順 3：未知数を二つにする。} $E$ と $E'$ を入れ替える鏡映と、複素共役で $G$ を平均しても条件は保たれる。よって $G=\frac12(\gamma I+v\,\vec c\cdot\vec\sigma)$ としてよい（$\vec c$ は $\vec a$ と $\vec b'$ の間の角を二等分する単位ベクトル）。条件は
+\[
+ |v|\le\gamma,\qquad |\sqrt3\lambda-v|\le2\beta+\gamma,\qquad \sqrt{(\tfrac{\sqrt3}2\lambda-v)^2+\tfrac{\lambda^2}4}\le1-\beta-\gamma
+\]
+となる。初めの二つから $\gamma\ge\gamma_0:=\frac{\sqrt3}2\lambda-\beta$ である。三つ目を満たしやすくするには、$\gamma+\sqrt{(\frac{\sqrt3}2\lambda-v)^2+\frac{\lambda^2}4}$ を小さくすればよい。平方根は $v$ を $1$ 動かしても $1$ より多くは減らない。初めの二つは $\gamma\ge|v|$ と $\gamma\ge\sqrt3\lambda-2\beta-v$ を求めるので、$\gamma_0\ge0$ のとき最小は $v=\gamma=\gamma_0$ で達する。$\gamma_0<0$ のときは $v=\gamma=0$ とすればよく、三つ目は $\lambda\le1-\beta=\frac{1+\lambda}2$ となって成り立つ。
+
+\emph{手順 4：境界を解く。} $v=\gamma=\gamma_0$ を三つ目に入れると $\beta^2+\frac{\lambda^2}4\le(1-\frac{\sqrt3}2\lambda)^2$、整理すると
+\[
+ \lambda^2-(4\sqrt3-2)\lambda+3\ge0
+\]
+となる。$0\le\lambda\le1$ では $\lambda\le\lambda_0$ と同じである。$\gamma_0<0$ となるのは $\lambda<\frac1{1+\sqrt3}<\lambda_0$ のときなので、この場合も結論は変わらない。$\lambda\le\lambda_0$ を $s$ で書き直すと主張の式になる。
+\end{proof}
+どちらの命題も一つの二分割 $1|234$ についてのもので、ほかの二分割については何も述べていない。
+
+\path{verify_multiplicity_construction.py} は、七つの図形で\Cref{prop:direct-counterexample}の式を調べ、五つの qutrit の例（$\mu=[3,1]$, $m=3$）を $243$ 次の行列で組み立てて、状態と部分転置が半正定値であることを確かめる。二つの雑音の境界も同じプログラムで調べる。
+
+\subsection{先行研究との関係と、扱っていない場合}
+\begin{remark}[既知の部分]\label{rem:multiplicity-prior}
+\begin{itemize}
+\item $m=1$, $d=2$ は Schliemann \cite{Schliemann03} が示している。
+\item $m=1$ で $\mu=(2,1,\dots,1,0)$ の場合は、Park ら \cite[Theorem 5.6]{ParkEtAl23} から従う。同定理は、$U\otimes\bar U\otimes U$ で不変な状態について、第一因子と残りとの間の PPT と分離可能性が一致することを示す。残りの側 $\bar U\otimes U$ は、自明な表現とトレース $0$ の行列の空間に分かれる。後者が、行列式のべきを除いて $U_\mu$ である。$\mathbb C^d\otimes U_\mu$ の PPT 状態は、残りの成分を $0$ とすれば、全体の不変な PPT 状態とみなせる。定理によりそれは分離可能で、$U_\mu$ へ戻す射影は片側だけの作用なので分離可能性を保つ。四つの qutrit のブロック $\mu=[2,1]$ もここに含まれる。
+\item 単体でない多面錐ではサイズ $2$ の行列で差が出ること \cite{HN18}、可換でない射影が同時に測定できないこと \cite{HRS08}、\eqref{eq:busch} の判定 \cite{BuschHeinosaari08} は既知である。測定の両立性と多面体の対応は \cite{BluhmNechitaSchmidt23} が論じている。
+\item 本節で加えたのは、PPT と分離可能性の条件を錐 $K$ の言葉で書いたこと、答えが段差の個数 $g$ で決まること、任意の $g\ge2$ で使える反例の作り方である。調べた範囲で同じ主張は見つかっていない。
+\end{itemize}
+\end{remark}
+
+\begin{remark}[異なる図形が同居する場合]\label{rem:mixed-isotypes}
+\Cref{thm:one-isotype} は、残りの側に図形 $\mu$ が一種類だけ現れる場合の定理である。二種類以上が現れ、その間の項も許すと、各図形の $m$ と $g$ だけを見ても答えは決まらない。$d\ge3$ で三つの例を比べる。初めの二つは $(m,g)$ が同じで、答えが違う。
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+第一因子と残り & 残りの側の図形 & 各図形の $(m,g)$ & PPT と分離可能性\\
+\midrule
+$U\ |\ U\otimes U$ & $[2]$ と $[1,1]$ & $(1,1)$, $(1,1)$ & 一致しない \cite{EggelingWerner01}\\
+$U\ |\ U_{[2]}\oplus U_{[5]}$ & $[2]$ と $[5]$ & $(1,1)$, $(1,1)$ & 一致する（下の説明）\\
+$U\ |\ \bar U\otimes U$ & 自明な表現と $(2,1,\dots,1,0)$ & $(1,0)$, $(1,2)$ & 一致する \cite[Theorem 5.6]{ParkEtAl23}\\
+\bottomrule
+\end{tabular}
+\end{center}
+図形ごとに見れば、どれも $m=1$ なので PPT と分離可能性は一致する。違いは、図形の間の項から生じる。一行目では、$U\otimes U_{[2]}$ と $U\otimes U_{[1,1]}$ がどちらも $[2,1]$ を含み、間の項が残る。二行目では、箱の個数が $3$ と $6$ で共通の成分がなく、不変な状態に間の項は現れない。そのため図形ごとの分離可能性がそのまま全体の分離可能性になる。一般の場合の判定は、本稿では扱わない。
+\end{remark}
+
+\begin{remark}[通信路の言葉]\label{rem:multiplicity-channel}
+\Cref{thm:one-isotype} の状態では、$\mathbb C^d$ の側だけを見ると、いつも最大混合状態 $I/d$ である。このため、状態は「入力を $\bar U$ で、出力を $U_\mu\otimes I_m$ で回すと変わらない通信路」と一対一に対応し、「PPT なら分離可能」は「PPT な通信路はすべてエンタングルメントを壊す」と同じ意味になる（通信路が PPT であるとは、対応する状態が PPT であること、エンタングルメントを壊すとは、対応する状態が分離可能であることをいう） \cite{HSR03}, \cite[Corollary 3.8]{ParkEtAl23}。したがって、この型の通信路では、後者が成り立つのも $m=1$ または $g\le1$ のとき、かつそのときに限る。
+\end{remark}

@@ -5,16 +5,25 @@
 \renewcommand{\proofname}{証明}
 
 \title{$U(3)$-不変 $4$-qutrit 状態における\\
-Young 重み固定 GME 開近傍}
+Young 重み固定 GME 開近傍\\[4pt]
+\large ――すべての二分割で PPT だが biseparable でない状態――}
 \author{和田一紘}
-\date{2026 年 12 月 25 日}
+\date{2026 年 12 月 26 日}
 
 \begin{document}
 \maketitle
 
-\input{sections/setup/ext_abstract_and_summary}
-
-\input{sections/sigma_compact}
+% 本文は sections/ext/、計算の組み立ては sections/sigma_derivations.tex。
+\input{sections/ext/intro}
+\setcounter{tocdepth}{1}\tableofcontents
+\input{sections/ext/setup}
+\input{sections/ext/range}
+\input{sections/ext/space_v}
+\input{sections/ext/e1}
+\input{sections/ext/e2}
+\input{sections/ext/family}
+\input{sections/ext/balls}
+\input{sections/ext/closing}
 \input{sections/sigma_derivations}
 \input{sections/bibliography_compact}
 

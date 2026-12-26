@@ -1,0 +1,151 @@
+\section{四粒子で準位の数を変える：混合の分離型}\label{sec:mixed-types}
+\begin{roadmap}
+\Cref{sec:column-criterion} は端点 $\Omega_\lambda$ だけを判定した。本節では混合 $\rho(w)$ を調べる。分け方の型は固定するが、どの粒子をどの組に入れるかは、混合の項ごとに違ってよい（\Cref{def:separability-type}）。
+\begin{enumerate}
+\item $1|3$ 型だけ、$2|2$ 型だけ、両方を使う場合の領域を、すべての $d$ で求める。
+\item 一粒子の組を二つ含む型 $(n-2,1,1)$ の判定を、有限の大きさの行列の条件に直す。
+\item 四つの qutrit で型 $(2,1,1)$ の領域を調べると、境界が曲がっている。
+\end{enumerate}
+\end{roadmap}
+共通の考え方は、\Cref{sec:ppt-biseparable} と同じである。入れ替えと回転による平均は、型も重みも変えない。したがって、型 $\pi$ の積ベクトルの重みをすべて集め、その凸包をとれば、$\rho(w)\in\mathrm{SEP}_\pi$ となる $w$ の領域になる。
+
+\subsection{二分割の混合}
+記号を二つ用意する。$r=2\lfloor d/2\rfloor$ は $d$ 以下の最大の偶数、$\kappa=\frac{r-2}{2(r+1)}$ である。$d=2,3$ では $\kappa=0$、$d=4,5$ では $\kappa=\frac15$ となる。
+
+\begin{theorem}\label{thm:mixed-four}
+$n=4$, $d\ge2$ とする。
+\begin{align*}
+ \rho(w)\in\mathrm{SEP}_{(3,1)} &\iff w_{31}\ge w_{22}\ \text{ かつ }\ w_{211}\ge3w_{1111},\\
+ \rho(w)\in\mathrm{BISEP}_4 &\iff w_{1111}\le\tfrac13w_{211}+\kappa\,w_{22} .
+\end{align*}
+$\rho(w)\in\mathrm{SEP}_{(2,2)}$ となる重みは、$d=2$ ではすべて、$d=3$ では $w_{211}\le w_{31}+w_{22}$ の領域である。$d\ge4$ では、$[4],[3,1],[2,2]$ の端点、$[3,1]$ と $[2,1,1]$ の中点、および
+\begin{equation}\label{eq:aa-map}
+ w_{22}=\tfrac{1+y+2x}3,\qquad w_{211}=\tfrac{1-y}2,\qquad w_{1111}=\tfrac{1+y-4x}6\qquad(w_4=w_{31}=0)
+\end{equation}
+に $(x,y)=(0,0),(\frac14,0),(\frac12,1),(\frac1r,1)$ を入れた四点の凸包である。
+\end{theorem}
+$d=3$ では $w_{1111}=0$ なので、第二の条件は常に成り立つ。これが\Cref{cor:young-simplex-bisep}である。$d\ge4$ では、GME の成分 $\Omega_{[1,1,1,1]}$ をどれだけ混ぜると biseparable でなくなるかを、第二の条件が決めている。
+\begin{proof}
+\emph{手順 1：$1|3$ の積ベクトル。} 三粒子側のベクトル $\varphi$ を、対称性 $[3],[2,1],[1,1,1]$ の成分に分ける。三粒子側の射影は $P_\lambda$ と可換なので、異なる成分の間の項は重みに現れない。よって成分ごとに調べればよい。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+三粒子側 & 現れる重み & 成り立つこと\\
+\midrule
+$[3]$ & $w_4,w_{31}$ & $w_{22}=w_{211}=w_{1111}=0$\\
+$[2,1]$ & \eqref{eq:four-21} の四点の凸結合 & どの点でも $w_{31}\ge w_{22}$\\
+$[1,1,1]$ & $w_{211},w_{1111}$ & $w_{211}\ge3w_{1111}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三行目を確かめる。一粒子を $e_1$ とし、三粒子側を規格化した $e_a\wedge e_b\wedge e_c$ の結合とする。四粒子を反対称にする射影をかけると、$1\in\{a,b,c\}$ の項は消え、そうでない項は互いに直交したままノルムの二乗が $\frac14$ になる。よって $w_{1111}\le\frac14$, $w_{211}=1-w_{1111}\ge\frac34$ である。
+
+\emph{手順 2：$\mathrm{SEP}_{(3,1)}$ の逆。} 条件 $w_{31}\ge w_{22}$, $w_{211}\ge3w_{1111}$ を満たす重みは、次の五点の凸結合である：$[4]$, $[3,1]$, $[2,1,1]$ の端点、$w_{31}=w_{22}=\frac12$、$(w_{211},w_{1111})=(\frac34,\frac14)$。端点は \Cref{thm:column-criterion} により、残る二点は \eqref{eq:four-21} の三番目と、手順 1 の $1\notin\{a,b,c\}$ の場合（$d\ge4$）により、$1|3$ の積ベクトルから得られる。
+
+\emph{手順 3：$2|2$ の積ベクトル。} 両側を対称・反対称に分ける。\Cref{lem:two-two-weights} を使う。
+\begin{itemize}
+\item 対称・対称：$w_4,w_{31},w_{22}$ だけが現れる。三つの端点は \Cref{thm:column-criterion} により $2|2$ で得られる。
+\item 対称・反対称：$w_{31}=\frac12+x$, $w_{211}=\frac12-x$, $0\le x\le\frac12$。$x=0$ は $d\ge3$ で $(e_1\otimes e_1)\otimes a_{23}$ により実現される。
+\item 反対称・反対称：\eqref{eq:aa-map} となる。二つのベクトルを反対称行列 $A,B$（$\Tr A^\dagger A=\Tr B^\dagger B=1$）で表すと $x=\|A^\dagger B\|_F^2$, $y=|\Tr(A^\dagger B)|^2$ である。
+\end{itemize}
+反対称・反対称で $(x,y)$ が動く範囲を調べる。反対称行列の階数は偶数なので、$A^\dagger B$ の階数は $r$ 以下である。階数 $r$ 以下の行列では $|\Tr M|^2\le r\|M\|_F^2$（コーシー・シュワルツ）だから $y\le rx$。また $w_{1111}\ge0$ から $4x\le1+y$。まとめて
+\[
+  0\le y\le1,\qquad\tfrac yr\le x\le\tfrac{1+y}4 .
+\]
+$d\ge4$ では、この範囲は四点 $(0,0),(\frac14,0),(\frac12,1),(\frac1r,1)$ を頂点とする四角形である。初めの三点は、$a_{12}\otimes a_{34}$, $a_{12}\otimes a_{13}$, $a_{12}\otimes a_{12}$ が与える。四点目は、$A=B$ を $\frac r2$ 個の対 $a_{12}+a_{34}+\cdots$ の等しい重ね合わせとすると得られる。$d=3$ では $w_{1111}=0$ から $4x=1+y$ となり、残るのは $(\frac14,0)$ と $(\frac12,1)$ である。前者は $w_{22}=w_{211}=\frac12$ を与える。
+
+これで $\mathrm{SEP}_{(2,2)}$ の主張が出る。$d=3$ では、$w_{211}$ は $w_{31}$ か $w_{22}$ と同じ量ずつ対にして使えるので、条件は $w_{211}\le w_{31}+w_{22}$ である。
+
+\emph{手順 4：$\mathrm{BISEP}_4$ の必要性。} $1|3$ の場合は、手順 1 から $w_{1111}\le\frac13w_{211}$ である。$2|2$ の反対称・反対称では、\eqref{eq:aa-map} から
+\[
+ \frac{w_{1111}-\frac13w_{211}}{w_{22}}=\frac{y-2x}{1+y+2x}
+\]
+となる。この値は $x$ が増えると減るので、下限 $x=\frac yr$ を入れて上から抑える：
+\[
+ \frac{y-2x}{1+y+2x}\le\frac{(1-\frac2r)y}{1+(1+\frac2r)y}\le\frac{1-\frac2r}{2+\frac2r}=\frac{r-2}{2(r+1)}=\kappa .
+\]
+二つ目の不等号では、$y$ について増加するので $y=1$ とおいた。ほかの場合は $w_{1111}=0$ である。条件は一次不等式だから、混合しても成り立つ。
+
+\emph{手順 5：$\mathrm{BISEP}_4$ の十分性。} $d=2,3$ では $w_{1111}=0$ で、すべての端点が biseparable である。$d\ge4$ では、$w_{1111}$ を $e_1=\min(w_{1111},\frac13w_{211})$ と $e_2=w_{1111}-e_1\le\kappa w_{22}$ に分ける。$e_1$ は $w_{211}:w_{1111}=3:1$ の点（手順 2）で、$e_2$ は $w_{22}:w_{1111}=1:\kappa$ の点（$(x,y)=(\frac1r,1)$）で使い切る。残るのは $[4],[3,1],[2,2],[2,1,1]$ の端点だけで、どれも biseparable である。
+\end{proof}
+
+\subsection{一粒子の組を二つ含む型}
+型 $(n-2,1,1)$ では、最後の二粒子が一粒子ずつの組になる。二本の単位ベクトルの関係は内積の絶対値で決まるので、回転と位相で標準の形にできる。
+
+\begin{theorem}\label{thm:two-singletons}
+$n\ge3$, $d\ge2$ とし、$0\le z\le1$ に対して
+\[
+ x_\pm(z)=\sqrt z\,e_1\pm\sqrt{1-z}\,e_2,\qquad p(z)=x_+(z)\otimes x_-(z)
+\]
+とおく。最後の二粒子を $p(z)$ にしたときの $P_\lambda$ の圧縮は、$z$ の二次式
+\[
+ K_\lambda(z)=(I\otimes\langle p(z)|)\,P_\lambda\,(I\otimes|p(z)\rangle)=K_{\lambda0}+zK_{\lambda1}+z^2K_{\lambda2}
+\]
+になる。$\rho(w)\in\mathrm{SEP}_{(n-2,1,1)}$ であることは、次を満たす $d^{n-2}$ 次のエルミート行列 $M_0,M_1,M_2$ があることと同値である。
+\[
+ \Tr M_0=1,\quad w_\lambda=\sum_{j=0}^2\Tr(K_{\lambda j}M_j),\quad
+ \begin{pmatrix}M_0&M_1\\M_1&M_2\end{pmatrix}\succeq0,\quad M_1\succeq M_2 .
+\]
+\end{theorem}
+\begin{analogy}
+区間 $[0,1]$ の上に重さを分布させるとき、全体の重さ、重心、二次のモーメントという三つの数だけを見て、そのような分布があるかを判定する問題がある（モーメント問題）。ここでは、重さが数でなく半正定値行列になっている。
+\end{analogy}
+\begin{proof}
+\emph{手順 1：二次式になること。} 二本の単位ベクトルは、位相を選んで内積を実数にし、和と差を直交する二方向にとると、共通の回転で $x_\pm(z)$ に移せる。$p(z)$ を展開すると
+\[
+ p(z)=\underbrace{z\ket{11}-(1-z)\ket{22}}_{\text{対称}}+\underbrace{\sqrt{z(1-z)}\,(\ket{21}-\ket{12})}_{\text{反対称}}
+\]
+である。最後の二粒子の入れ替えは $P_\lambda$ と可換なので、対称部分と反対称部分の間の項は消える。残る項は $z$ の二次以下の多項式である。
+
+\emph{手順 2：必要性。} 積ベクトルの混合の各項を、$z_i\in[0,1]$ と、残り $n-2$ 粒子の半正定値行列 $R_i$ で表す。$M_j=\sum_iz_i^jR_i$ とおくと、トレースと重みの等式が成り立つ。また
+\[
+ \begin{pmatrix}M_0&M_1\\M_1&M_2\end{pmatrix}=\sum_i\begin{pmatrix}1&z_i\\z_i&z_i^2\end{pmatrix}\otimes R_i\succeq0,\qquad
+ M_1-M_2=\sum_iz_i(1-z_i)R_i\succeq0 .
+\]
+
+\emph{手順 3：十分性。} 行列の条件から分布を作り直す（\cite[Theorem 2.4]{FKM17} の二次の場合に当たる）。
+\begin{enumerate}
+\item 半正定値性から $M_0=V^\dagger V$, $M_1=V^\dagger W=W^\dagger V$, $M_2=W^\dagger W$ となる $V,W$ がある。
+\item $M_1\succeq M_2=W^\dagger W\succeq0$ なので、$T=WM_1^+W^\dagger$（$M_1^+$ は擬似逆行列）は $0\preceq T\preceq I$ を満たす。
+\item $M_1$ の核は $W$ の核に含まれるので $TV=WM_1^+M_1=W$。よって $M_j=V^\dagger T^jV$（$j=0,1,2$）が成り立つ。
+\item $T=\sum_iz_i\Pi_i$ と固有分解する。$z_i\in[0,1]$ で、$R_i=V^\dagger\Pi_iV\succeq0$ とおけば $M_j=\sum_iz_i^jR_i$ となる。
+\end{enumerate}
+各 $R_i$ を純粋状態に分け、$p(z_i)$ との積を平均すれば、重みが $w$ の型 $(n-2,1,1)$ の混合になる。
+\end{proof}
+
+\subsection{曲がった境界}
+四つの qutrit で、型 $(2,1,1)$、すなわち「二粒子の組が一つと、一粒子が二つ」の積の混合で書ける範囲を調べる。
+\begin{proposition}[四つの qutrit の曲線境界]\label{prop:211-curve}
+$n=4$, $d=3$ で、$\rho(w)\in\mathrm{SEP}_{(2,1,1)}$ となる重みの領域は多面体でない。$w_4=0$ の面の上では、$0<t<1$ に対し
+\[
+  \max(w_{211}+t\,w_{22})=\frac{(1+t)^2}{2(1+2t)}
+\]
+である。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：$w_4=0$ なら二粒子の組は反対称である。} $w_4=0$ なので、混合の各項で四粒子を対称にした部分が $0$ になる。対称にしたベクトルは多項式とみなせる。二粒子の対称部分は二次式、残る二粒子は一次式二つで、対称化はそれらの積に当たる。$0$ でない多項式の積は $0$ でないから、二粒子の対称部分は $0$ でなければならない。
+
+\emph{手順 2：重みを計算する。} 反対称な二粒子の状態は $E_{ij}=(\ket{ij}-\ket{ji})/\sqrt2$（$1\le i<j\le3$）の結合である。座標の符号を変える操作は、最後の二粒子の組 $p(z)$ を高々入れ替えと位相だけ変えるので、異なる $E_{ij}$ の間の項は重みに現れない。そこで $E_{ij}\otimes p(z)$ を一つずつ、$24$ 個の置換の期待値から計算する。
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+ & $(E_2,E_3,E_{22},E_4)$ & 重み\\
+\midrule
+$E_{12}$ & $(2-4s,\ -8s,\ 8s-1,\ 4s-2)$, $s=z(1-z)$ & $w_{22}=2z(1-z)$, $w_{211}=0$\\
+$E_{13}$ & $(2z(2z-1),\ -4s,\ -(2z-1)^2,\ -2z(2z-1))$ & $w_{22}=q(1-q)$, $w_{211}=q-\frac{q^2}2$, $q=1-z$\\
+$E_{23}$ & 上で $z$ を $1-z$ に替えたもの & 上で $q=z$ としたもの\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{手順 3：最大値。} $w_{211}+tw_{22}$ は、一行目では $2tz(1-z)\le\frac t2$ である。二行目では
+\[
+  q-\tfrac{q^2}2+tq(1-q)=(1+t)q-\tfrac{1+2t}2q^2
+\]
+で、$q=\frac{1+t}{1+2t}$ のとき最大値 $\frac{(1+t)^2}{2(1+2t)}$ をとる。これは $\frac12$ より大きく、したがって $\frac t2$ より大きい。
+
+\emph{手順 4：多面体でないこと。} 多面体の上での一次式の最大値は、頂点での値の最大値なので、$t$ の関数として有限本の直線をつないだ折れ線になる。ところが、上の値の $t$ についての二階微分は $\frac1{(1+2t)^3}>0$ で、どの区間でも直線でない。
+\end{proof}
+
+\paragraph{公表された表との対照}
+\cite[Table I]{RicoEtAl25} の arXiv 第 1 版 4 頁の $W_2$ を、印刷された係数の通り $9(w_{31}-w_{211})$ と読むと、型 $(2,1,1)$ での最小値は $-\frac98$ である。実際、上の二行目では $w_{31}-w_{211}=2(q-\frac34)^2-\frac18$、一行目では非負である。二粒子の組が対称な場合は、\Cref{lem:two-two-weights} の表の上二行から $w_{31}-w_{211}\ge0$ となる。最小値は $E_{13}$, $z=\frac14$ の重み $(0,11,6,15)/32$ で達成される。この値は、表の $-0.31$ と一致しない。係数を $9$ で割って $w_{31}-w_{211}$ と読むと、$d=3$ での最小値は型 $(3,1)$ で $-1$、型 $(2,2)$ で数値的に $-\frac12$ となり、表の値と一致する。型 $(2,1,1)$ だけが $-\frac18$ で、表と異なる。雑誌版の Table I の係数と値も同じであり、補足資料に $W_2$ のこの値の導き方は見当たらない。違いの理由は分かっていない。

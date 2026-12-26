@@ -1,0 +1,31 @@
+\section{先行研究との関係}\label{subsec:related-work}
+\subsection{同じ状態族を扱う先行研究との差分}\label{subsec:prior-rico}
+Rico--Grinko--Krebs--Zaw \cite{RicoEtAl25} は $U^{\otimes n}$ かつ $S_n$ 不変な状態、すなわち本稿と同じ Young 対角族を扱い、Young 射影子の測定による分離構造の判定を与えた。同論文は $n=3$ を解析的に、$n=4$ を数値的に特徴付け、$[n-1|1]$-分離可能状態に対する witness の最小値を任意の $n,d$ で解析的に求めている。$n=4$, $d=4$ の fully-PPT 多面体は、数値最適化で得た端点の整数座標（Table III）と双対（Table V）で与えられる。表の番号は arXiv 第 $1$ 版のもので、雑誌版では補足資料の Table I と Table II に当たる。
+
+この結果と本稿の関係は次の通りである。
+\begin{itemize}
+  \item[(a)] $d=4$ の多面体の頂点のうち $w_{1111}=0$ を満たす $6$ 点を $d=3$ の $6$ 頂点と比べると、$V_1,V_3,V_5,V_6$ は座標が一致する。残る二つは $d=4$ で $(5,36,18,27)/86$, $(2,9,6,0)/17$、$d=3$ で $V_2=(7,48,24,36)/115$, $V_4=(3,12,8,0)/23$ であり、異なる。不等式 $f_2,f_4,g_4$ は Table V の行と $w_{1111}=0$ で比例し、$f_1=24w_4+4w_{31}-15w_{22}$ に対応する行は $18w_4+2w_{31}-9w_{22}$ である。
+  \item[(b)] $\rho(\Delta)\subset\mathrm{BISEP}$ は、四つの状態の Young 重みと twirl から従う初等的な主張である。同論文の arXiv 第 $1$ 版に、この包含を $d=3$, $n=4$ の定理として述べた箇所は見当たらない。包含は Reuvers \cite{Reuvers19} の補題 13（列ごとの反対称ベクトルの積が Young 図形の定める部分空間に入ること）と twirl からも従う。一般の $n,d$ での判定条件と、既知の結果との対応は\Cref{sec:column-criterion}に述べる。
+  \item[(c)] 同論文の Table III は、$d=4$ の fully-PPT 多面体の各頂点が fully separable か否かを数値的に判定する。本稿は、二分割ごとの分離可能性を\Cref{sec:cutwise-ppt}で扱う。積状態の重みの公式は同論文の定理 1 により、本稿が加えるのは PPT から分離可能性を導く向きである。
+\end{itemize}
+四つの qutrit に関する基礎結果は次の三点である。(i) $d=3$ の fully-PPT 多面体の有理数による不等式・頂点表示とその証明、(ii) $\Omega_\lambda$ の biseparable 分解と、Haar 測度を用いない有限積分解（\Cref{prop:finite-product-decomposition}）、(iii) $\rho(\Delta)\subset\mathrm{BISEP}$ の Lean 4 による作用素の水準での形式証明。対称状態の族、twirl による分離可能性の証明、部分転置のブロック対角化は既知の方法であり、本稿の寄与に含めない。
+
+\subsection{第 II 部の結果の位置づけ}
+完全分離の七つの検査行列は既知である。本稿では次元ごとの面に変換し、
+全 PPT の全次元公式と比較する（\Cref{sec:four-regions}）。
+一分割の積の公式から、混合重みの分離型および同一既約成分の重複を調べる
+（\Cref{sec:mixed-types,sec:multiplicity}）。後者のうち既知の場合と、二つの測定の両立性との関係は\Cref{rem:multiplicity-prior}にまとめた。
+六体系の整数証明は、他の制約で消えない境界を特定する（\Cref{sec:six-boundary}）。
+これらの追加結果は Lean の対象外であり、文献上の優先性は断定しない。
+
+\subsection{関連する研究}
+Werner \cite{Werner89} は $U\otimes U$ 不変な二体の族を導入した。本稿の族は、その四体版に粒子の入れ替えの対称性を加えたものである。
+Vollbrecht--Werner \cite{VollbrechtWerner01} は、局所ユニタリ群で不変な状態族の一般論を与えた。不変な作用素の代数が可換なら状態空間は単体になり、分離可能な部分は純粋積状態の期待値の凸包として求められる。本稿の $\Delta$ と、積状態の twirl で分離可能性を示す手順は、この一般論の適用である。
+Eggeling--Werner \cite{EggelingWerner01} は $U^{\otimes3}$ 不変な三体の族について、分離可能性の各段階と PPT を特徴付けた。
+Chru\'sci\'nski--Kossakowski \cite{ChruscinskiKossakowski06} は、ペア $(1,3)$, $(2,4)$ に別々のユニタリを作用させる四体の族を調べ、$12|34$ に関する分離可能性が PPT 型の条件と同値であることを示した。この族と Young 対角族は互いに他方を含まない。
+Huber--Klep--Magron--Vol\v{c}i\v{c} \cite{HuberKlepMagronVolcic22} は、$U^{\otimes n}$ 不変な状態に対する次元によらない witness を、半正定値計画の階層で構成した。
+Doherty--Parrilo--Spedalieri \cite{DPS02,DPS04} は、対称拡張の階層で分離可能性を外側から近似する判定を与えた。
+Tóth--Gühne \cite{TothGuhne09} は、置換対称な状態のエンタングルメントを調べた。
+どの二分割でも分離可能でありながら完全分離可能でない状態は、三体系で知られている \cite{BennettUPB99,AcinBrussLewensteinSanpera01}。$w_{\mathrm{V2}}$ は、四つの qutrit の対称な族の中での例である。
+部分転置した置換作用素の代数の構造は、Mozrzymas ら \cite{MozrzymasStudzinskiStrelchukHorodecki18,MozrzymasStudzinskiKopszak21} が調べている。
+

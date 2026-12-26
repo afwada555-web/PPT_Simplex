@@ -1,0 +1,165 @@
+\section{(E2)：\texorpdfstring{$V$}{V} の中に状態を一つ作る}\label{sec:compact-e2}
+\begin{roadmap}
+$V$ の中の状態は、四つの小さなブロックで決まる。初めに六つの整数で $\mu_*$ を定め、ブロックの固有値を五つの有理数から読んで $\mu_*\succeq0$ を確かめる。次に、七つの部分転置を $4\times4$ 以下の行列に分けて正定値であることを確かめる。
+\end{roadmap}
+
+\subsection{\texorpdfstring{$V$}{V} の中の状態は何個の数で決まるか}
+像が $V$ に入る不変な状態では、各型で使える向きが $1,2,1,1$ 個しかない（\Cref{lem:compact-V}）。よって
+\begin{equation}\label{eq:ext-blocks}
+  \mu=\sigma_4\oplus\sigma_{31}\oplus\sigma_{22}\oplus\sigma_{211},\qquad
+  \sigma_4,\sigma_{22},\sigma_{211}\in\mathbb R,\quad \sigma_{31}\ \text{は }2\times2\text{ エルミート行列}
+\end{equation}
+の形になる。それぞれ $15,15,6,3$ 回くり返して現れる。実数の個数は $1+4+1+1=7$ で、トレースの条件を引いて $6$ である。したがって\textbf{六つの数を決めれば状態が決まる}。
+
+\subsection{\texorpdfstring{$\mu_*$}{mu*} の定義}
+$\mu_*$ を置換の作用素の一次結合で書く。置換を $0,1,2,3$ の像の並び $p=(p_0p_1p_2p_3)$ で表し（粒子 $k$ を番号 $k-1$ とする）、辞書順に並べる。$p$ とその逆 $p^{-1}$ の組ごとに、エルミート行列
+\begin{equation}
+ p=p^{-1}:\ U_p,\qquad
+ p\ne p^{-1}:\ \frac{U_p+U_{p^{-1}}}2,\quad \frac{i(U_p-U_{p^{-1}})}2
+\label{eq:compact-mu}
+\end{equation}
+を順にとり、$B_0,\dots,B_{23}$ とする。$\mu(c)=\sum_kc_kB_k$ のうち、像が $V$ に入りトレースが $1$ のものは、一次方程式
+\begin{equation}
+ (I-\Pi)\mu(c)=0,\qquad \Tr\mu(c)=1
+\label{eq:compact-slice}
+\end{equation}
+の解である。解の自由度は $7$ で、上で数えた $6$ より一つ多い。これは $d=3$ で $\sum_\pi\operatorname{sgn}(\pi)U_\pi=0$ という関係があり、同じ行列を表す係数が一方向に動けるためである。自由な係数として $c_{16},c_{17},c_{19},c_{20},c_{21},c_{22},c_{23}$ をとる。このうち $c_{21}$ だけが虚数単位を含む行列にかかる。実対称な状態を選ぶことにして $c_{21}=0$ とし、残りの六つを
+\begin{equation}
+ (c_{16},c_{17},c_{19},c_{20},c_{22},c_{23})=\frac1{1536}(8,-3,-5,10,9,-4)
+\label{eq:compact-short-coordinates}
+\end{equation}
+と選ぶ。ほかの係数は \eqref{eq:compact-slice} から一通りに決まる。この行列を $\mu_*$ とする。上の関係は実の $B_k$ の係数だけを動かすので、$\mu_*$ を表す六つの数の組はほかにもある。その中の一組を示した。係数の一覧は \eqref{eq:detail-full-coefficients} にある。$c_k$ のうち虚数単位を含む行列の係数はすべて $0$ なので、$\mu_*$ は実対称行列である。
+
+六つの整数は、半正定値計画という数値計算で余裕のある点を探し、近くの分母の小さい分数に丸めて得た。以下の証明は、探し方によらず、この数だけを使う。
+
+\subsection{状態であることと四つの重み}\label{subsec:ext-mu-blocks}
+\begin{lemma}\label{lem:ext-mu-psd}
+$\mu_*$ は像が $V$ に等しい状態で、Young 重みは
+\begin{align*}
+ (w_4,w_{31},w_{22},w_{211})&=\left(\frac{1489004487}{2285032960},\ \frac{717000577}{2285032960},\ \frac{196134549}{5712582400},\ \frac{1435191}{5712582400}\right)\\
+ &\approx(0.6516,\ 0.3138,\ 0.0343,\ 0.00025)
+\end{align*}
+である。
+\end{lemma}
+\begin{proof}
+重みは $w_\lambda=\Tr(P_\lambda\mu_*)$ である。$P_\lambda$ も $\mu_*$ も置換の一次結合で、$\Tr U_\pi=3^{(\pi\text{ の巡回の個数})}$ だから、有理数の足し算で求まる（計算の内訳は\Cref{subsec:detail-E2}）。
+
+固有値を調べる。$[4],[2,2],[2,1,1]$ のブロックは数なので、重みを次元で割れば固有値になる：
+\[
+ \sigma_4=\frac{w_4}{15}\approx0.0434,\qquad \sigma_{22}=\frac{w_{22}}6\approx0.00572,\qquad \sigma_{211}=\frac{w_{211}}3\approx0.0000837 .
+\]
+$2\times2$ のブロック $\sigma_{31}$ では、対角和と行列式を見ればよい。$\Tr(P_{[3,1]}\mu_*^2)=15\Tr\sigma_{31}^2$ から
+\[
+ \Tr\sigma_{31}=\frac{w_{31}}{15}=\frac{717000577}{34275494400},\qquad
+ \det\sigma_{31}=\frac{(\Tr\sigma_{31})^2-\Tr\sigma_{31}^2}2=\frac{346978404840667}{5874047581822156800}
+\]
+となる。どちらも正なので、二つの固有値は正である（約 $0.0176$ と $0.0034$）。
+
+以上で $V$ の上の固有値はすべて正、$V$ に直交する部分では $0$ なので、$\mu_*\succeq0$, $\operatorname{ran}\mu_*=V$ である。
+\end{proof}
+
+\subsection{部分転置を小さいブロックに分ける}\label{subsec:ext-pt-blocks}
+$\mu_*$ は同じ回転 $U^{\otimes4}$ で変わらない。部分転置すると、転置した粒子では $U$ が $\overline U$ に替わる。二粒子で Werner 状態が isotropic 状態の形に替わったのと同じ仕組みである。よって $\mu_*^{T_X}$ は、$X$ の粒子に $\overline U$、残りに $U$ をかける回転で変わらない。この回転で空間を分けると、再び「型と個数」が現れる。
+\begin{lemma}[部分転置のブロック]\label{lem:compact-pt-blocks}
+$\mu_*^{T_X}$ の正値性は、次の個数を大きさとするブロックの正値性と同値である。
+\begin{equation}
+\begin{array}{c|ccccc}
+ 2|2\ \text{の型}&(3,0)&(2,2)&(1,1)&(0,3)&(0,0)\\\hline
+ \text{次元}&10&27&8&10&1\\
+ \textbf{個数}&1&1&4&1&2
+\end{array}
+\qquad
+\begin{array}{c|cccc}
+ 1|3\ \text{の型}&(3,1)&(2,0)&(1,2)&(0,1)\\\hline
+ \text{次元}&24&6&15&3\\
+ \textbf{個数}&1&3&2&3
+\end{array}
+\label{eq:compact-pt-block-types}
+\end{equation}
+$\mu_*$ では、七つの二分割のすべてのブロックが正定値である。
+\end{lemma}
+検算：$10+27+8\cdot4+10+1\cdot2=81$、$24+6\cdot3+15\cdot2+3\cdot3=81$。
+\begin{proof}
+型は、$\ket0,\ket1,\ket2$ をそれぞれ重み $(1,0),(-1,1),(0,-1)$ をもつ文字とみなし、転置した粒子では符号を逆にして足したもので名づける。各型を代表するのは、番号を下げる（転置した粒子では上げる）二つの操作
+\[
+ E^{(X)}_{rs}=\sum_{j\notin X}E^{(j)}_{rs}-\sum_{j\in X}E^{(j)}_{sr}\qquad\bigl((r,s)=(0,1),(1,2)\bigr)
+\]
+で $0$ になるベクトル（最高ウェイトベクトル）である。ここで $E_{rs}=\ket r\!\bra s$ とする。係数が $0,\pm1$ の連立一次方程式を解けば、代表ベクトルの個数が表の「個数」になる。Schur の補題により、$\mu_*^{T_X}$ は型ごとに「単位行列 $\otimes$ 個数の大きさの行列」の形をとる。代表ベクトルを列に並べた整数行列を $Q$ とすると、$Q^{\mathsf T}\mu_*^{T_X}Q$ の正値性を調べればよい。
+
+正定値かどうかは、左上から取った小行列式がすべて正かどうかで決まる（Sylvester の判定）。七つの二分割のそれぞれで、ブロックの大きさの合計は $9$ なので、調べる符号は $9$ 個ずつ、全部で $63$ 個である。すべて正である。代表ベクトルと行列は\Cref{subsec:detail-pt-blocks}に、全部の数値は検証データにある。
+\end{proof}
+
+\begin{worked}[計算例：$12|34$ の $(0,0)$ 型]
+二粒子の $\ket s=\sum_a\ket{aa}$ に当たるベクトルが、四粒子では二本ある：
+\[
+  s_\parallel=\sum_{a,b}\ket{abab},\qquad s_\times=\sum_{a,b}\ket{abba} .
+\]
+基底 $s_\parallel-s_\times,\ s_\times$ でブロックを書くと、正の定数倍を除いて
+\[
+ \begin{pmatrix}60305436&-249371428\\-249371428&2706844905\end{pmatrix}
+\]
+となる。左上の成分は正で、行列式は $101051353077644396>0$ なので正定値である。
+\end{worked}
+
+\begin{proposition}[(E2)]\label{prop:compact-E2}
+$\mu_*$ は次の性質をもつ：
+\begin{equation}
+\begin{gathered}
+ \operatorname{ran}\mu_*=V,\qquad \Tr\mu_*=1,\qquad \mu_*\succeq0,\\
+ \mu_*^{T_X}\succ0\ \ (X=1,2,3,4,12,13,14),\qquad
+ w_{211}(\mu_*)=\frac{1435191}{5712582400}>0 .
+\end{gathered}
+\label{eq:compact-E2}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\Cref{lem:ext-mu-psd,lem:compact-pt-blocks} をまとめたものである。
+\end{proof}
+余裕の大きさの目安として、部分転置の最小の固有値は次の通りである（近似値。証明には使わない）。
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+二分割 & $12|34$ & $13|24$ & $14|23$ & $1|234$ & $2|134$ & $3|124$ & $4|123$\\
+\midrule
+最小固有値 $\times10^5$ & $20.2$ & $41.9$ & $227$ & $5.40$ & $3.44$ & $0.979$ & $0.529$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{主定理}\label{sec:ext-main}
+\begin{theorem}[全二分割で PPT だが biseparable でない状態]\label{thm:sigma-pppt-not-bisep}
+$\mu_*$ は七つの二分割のすべてで PPT だが、biseparable でない：
+\[
+ \mu_*\in\mathrm{PPPT}^{\mathrm{full}}_\sigma\setminus\mathrm{BISEP}_\sigma .
+\]
+\end{theorem}
+\begin{proof}
+PPT であることは\Cref{prop:compact-E2}による。同じ命題から $\operatorname{ran}\mu_*=V$, $w_{211}(\mu_*)>0$ である。$V$ は (E1) を満たす（\Cref{prop:compact-E1}）ので、\Cref{cor:compact-obstruction} により $\mu_*$ は biseparable でない。
+\end{proof}
+
+全二分割で PPT なので、どの二分割をまたぐエンタングルメントも蒸留できない \cite{HorodeckiDistill98}。それでも四粒子全体としては絡み合っている。
+
+\begin{proposition}[二粒子だけを見ると Werner 状態で、すべて分離可能]\label{prop:ext-pairs}
+$\mu_*$ からどの二粒子 $i,j$ を取り出しても、分離可能な Werner 状態 $\rho(p_{ij})$ になる。ここで $1-2p_{ij}=\Tr(U_{(i\,j)}\mu_*)$ である。
+\end{proposition}
+\begin{proof}
+同じ回転で変わらない状態から残りの二粒子を捨てると、$U\otimes U$ で変わらない二粒子の状態、すなわち Werner 状態が残る（\Cref{subsec:ext-werner}）。二粒子の入れ替えの期待値は、対称な部分で $1$、反対称な部分で $-1$ なので $1-2p$ である。これから $p_{ij}$ が決まる。$\mu_*$ は $i$ と残りの三粒子の二分割で PPT なので、二粒子に縮めた状態も PPT であり、Werner 状態では PPT と分離可能が一致する。
+\end{proof}
+値は次の通りである（近似値）。どれも境界 $p=\frac12$ から離れている。
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+粒子の組 & $12$ & $13$ & $14$ & $23$ & $24$ & $34$\\
+\midrule
+$p_{ij}$ & $0.039$ & $0.158$ & $0.108$ & $0.220$ & $0.176$ & $0.030$\\
+\bottomrule
+\end{tabular}
+\end{center}
+本文の Young 対角状態では、六つの $p_{ij}$ は等しい。ここでは組によって違い、入れ替えの対称性がないことが見える。二粒子の状態を全部調べても、$\mu_*$ の四粒子全体の絡み合いは見つからない。
+
+\begin{corollary}[本文の定理は広げられない]
+「同じ回転でも粒子の入れ替えでも変わらない状態はすべて biseparable」という本文の定理で、入れ替えの条件を「全二分割で PPT」に置き換えることはできない。
+\end{corollary}
+\begin{proof}
+$\mu_*$ が反例になる。
+\end{proof}

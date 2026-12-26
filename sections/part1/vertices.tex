@@ -1,0 +1,101 @@
+\section{答え (2)：PPT の領域は六つの頂点をもつ多面体である}\label{sec:ppt-vertices}
+\begin{roadmap}
+$13$ 本の不等式のうち、境界を作るのは五本だけである。残りの八本は、五本の正の係数の和に書ける。五本から三本を選んで等号とおき、連立方程式を $10$ 回解くと、六つの頂点が出る。
+\end{roadmap}
+
+\begin{definition}[六つの点]\label{def:ppt-vertices}
+$w=(w_4,w_{31},w_{22},w_{211})$ の順に
+\begin{align}
+  w_{\mathrm{V1}} &= \tfrac1{20}(1,9,4,6), \label{eq:vertex-V1}\\
+  w_{\mathrm{V2}} &= \tfrac1{115}(7,48,24,36), \label{eq:vertex-V2}\\
+  w_{\mathrm{V3}} &= \tfrac1{14}(1,9,4,0), \label{eq:vertex-V3}\\
+  w_{\mathrm{V4}} &= \tfrac1{23}(3,12,8,0), \label{eq:vertex-V4}\\
+  w_{\mathrm{V5}} &= \tfrac14(1,3,0,0), \label{eq:vertex-V5}\\
+  w_{\mathrm{V6}} &= (1,0,0,0) \label{eq:vertex-V6}
+\end{align}
+とおく。
+\end{definition}
+
+\begin{proposition}[五本の不等式と頂点]\label{prop:ppt-vertices}
+$w_4+w_{31}+w_{22}+w_{211}=1$ を満たす $w\in\mathbb R^4$ について、$w\in\mathrm{PPPT}$ は
+\begin{equation}\label{eq:five-facets}
+\begin{gathered}
+  f_1=24w_4+4w_{31}-15w_{22}\ge0,\qquad f_2=6w_4-2w_{31}+3w_{22}\ge0,\\
+  f_4=3w_{22}-2w_{211}\ge0,\qquad g_4=6w_{31}-9w_{22}-2w_{211}\ge0,\qquad g_5=w_{211}\ge0
+\end{gathered}
+\end{equation}
+と同値である。どの一本を除いても集合は大きくなる。さらに
+\[
+  \mathrm{PPPT}=\mathrm{conv}\{w_{\mathrm{V1}},\dots,w_{\mathrm{V6}}\}
+\]
+で、六つの点はすべて頂点である。
+\end{proposition}
+\begin{proof}
+\emph{手順 1：五本から残りが出る。} 右辺を展開すれば、次の等式が確かめられる。
+\begin{gather*}
+  w_{22}=\tfrac13f_4+\tfrac23g_5,\qquad
+  w_{31}=\tfrac12f_4+\tfrac16g_4+\tfrac43g_5,\qquad
+  w_4=\tfrac16f_2+\tfrac1{18}g_4+\tfrac19g_5,\\
+  f_5=\tfrac12f_4+\tfrac16g_4+\tfrac13g_5,\qquad
+  g_1=\tfrac16f_1+\tfrac56f_2,\qquad
+  g_3=\tfrac13f_4+\tfrac1{36}g_4+\tfrac29g_5 .
+\end{gather*}
+例えば $g_1$ では、$\frac16(24w_4+4w_{31}-15w_{22})+\frac56(6w_4-2w_{31}+3w_{22})=9w_4-w_{31}$ となり、$w_{22}$ が打ち消される。右辺の係数はすべて正なので、五本が成り立てば四つの重みが非負になり（$w\in\Delta$）、$f_5,g_1,g_3\ge0$ も成り立つ。残る $f_3,f_6,f_7,g_2,g_6$ は $\Delta$ の上でいつも非負である。
+
+\emph{手順 2：頂点の候補を並べる。} \eqref{eq:five-facets} が定める集合 $P$ は $\Delta$ に含まれるので有界で、和が $1$ という条件のもとで三次元である。頂点では、五本のうち独立な三本が等号になる。三本の選び方は $\binom53=10$ 通りある。それぞれを和 $=1$ と合わせて解く。
+\begin{center}\small
+\begin{tabular}{lll@{\qquad}lll}
+\toprule
+等号 & 解 & 判定 & 等号 & 解 & 判定\\
+\midrule
+$f_1,f_2,f_4$ & $w_{\mathrm{V1}}$ & 頂点 & $f_1,f_2,g_4$ & $(1,9,4,9)/23$ & $f_4=-\frac6{23}$\\
+$f_1,f_4,g_4$ & $w_{\mathrm{V2}}$ & 頂点 & $f_1,f_4,g_5$ & $(-1,6,0,0)/5$ & $f_2=-\frac{18}5$\\
+$f_1,f_2,g_5$ & $w_{\mathrm{V3}}$ & 頂点 & $f_2,f_4,g_4$ & $(1,12,6,9)/28$ & $f_1=-\frac9{14}$\\
+$f_1,g_4,g_5$ & $w_{\mathrm{V4}}$ & 頂点 & $f_2,g_4,g_5$ & $(0,3,2,0)/5$ & $f_1=-\frac{18}5$\\
+$f_2,f_4,g_5$ & $w_{\mathrm{V5}}$ & 頂点 & & & \\
+$f_4,g_4,g_5$ & $w_{\mathrm{V6}}$ & 頂点 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+右側の四つは、残りの不等式の一つが負になるので $P$ に属さない。左側の六つは五本をすべて満たす。
+
+\emph{手順 3：どの一本も除けない。} 各不等式で等号になる頂点は
+\[
+  f_1:\{1,2,3,4\},\quad f_2:\{1,3,5\},\quad f_4:\{1,2,5,6\},\quad g_4:\{2,4,6\},\quad g_5:\{3,4,5,6\}
+\]
+（番号は $w_{\mathrm V}$ の添字）である。どれも三点以上が一直線に並ばずに含まれるので、二次元の面を張る。
+\end{proof}
+
+\begin{worked}[計算例：$w_{\mathrm{V2}}$ を求める]
+$f_1=f_4=g_4=0$ とおく。
+\begin{enumerate}
+\item $f_4=0$ から $w_{211}=\frac32w_{22}$。
+\item $g_4=0$ に入れると $6w_{31}=9w_{22}+3w_{22}=12w_{22}$、すなわち $w_{31}=2w_{22}$。
+\item $f_1=0$ に入れると $24w_4=15w_{22}-8w_{22}=7w_{22}$、すなわち $w_4=\frac7{24}w_{22}$。
+\end{enumerate}
+比は $w_4:w_{31}:w_{22}:w_{211}=7:48:24:36$ で、和は $115$ である。残る二本は $f_2=\frac{42-96+72}{115}=\frac{18}{115}>0$, $g_5=\frac{36}{115}>0$ となり、成り立つ。
+\end{worked}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\coordinate (P4) at (0,0); \coordinate (P31) at (11,0); \coordinate (P22) at (6.6,6.4); \coordinate (P211) at (4.2,-4.6);
+\draw[gray!70] (P4)--(P31)--(P22)--cycle; \draw[gray!70] (P4)--(P211)--(P31); \draw[gray!70,dashed] (P211)--(P22);
+\node[left] at (P4){$\Omega_{[4]}=w_{\mathrm{V6}}$}; \node[right] at (P31){$\Omega_{[3,1]}$};
+\node[above] at (P22){$\Omega_{[2,2]}$}; \node[below] at (P211){$\Omega_{[2,1,1]}$};
+\coordinate (V1) at (barycentric cs:P4=1,P31=9,P22=4,P211=6);
+\coordinate (V2) at (barycentric cs:P4=7,P31=48,P22=24,P211=36);
+\coordinate (V3) at (barycentric cs:P4=1,P31=9,P22=4,P211=0);
+\coordinate (V4) at (barycentric cs:P4=3,P31=12,P22=8,P211=0);
+\coordinate (V5) at (barycentric cs:P4=1,P31=3,P22=0,P211=0);
+\coordinate (V6) at (P4);
+\fill[blue!12,opacity=.8] (V6)--(V4)--(V3)--(V5)--(V1)--(V2)--cycle;
+\draw[blue!70!black,thick] (V1)--(V3)--(V5)--cycle (V2)--(V4)--(V6)--cycle (V1)--(V2) (V3)--(V4) (V5)--(V6);
+\foreach \p in {V1,V2,V3,V4,V5,V6}{\fill[blue!70!black] (\p) circle(1.8pt);}
+\node[below right=-1pt] at (V1){\small V1}; \node[below left=-1pt] at (V2){\small V2}; \node[above right=-1pt] at (V3){\small V3};
+\node[above left=-1pt] at (V4){\small V4}; \node[below right=-1pt] at (V5){\small V5};
+\end{tikzpicture}
+\caption{重みの四面体 $\Delta$（灰色）と $\mathrm{PPPT}$（青）を平面に射影した図。四面体の全体が biseparable で、青い部分だけが全二分割で PPT である。}\label{fig:polytope}
+\end{figure}
+
+面は三角形が二つ（$f_2=0$, $g_4=0$）、四角形が三つ（$f_1=0$, $f_4=0$, $w_{211}=0$）である。頂点と辺のつながり方は三角柱と同じで、V1 と V2、V3 と V4、V5 と V6 が側面の辺で結ばれる。凸包による表示は Lean 4 でも確認した（\texttt{Bisep.lean} の \texttt{pppt\_convex\_vertices}）。各頂点の重みを積状態の重みの凸結合に書いた表は\Cref{app:certificates}にある。

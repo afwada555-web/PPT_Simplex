@@ -1,0 +1,64 @@
+\section{四つの重みを固定したまま動かす}\label{sec:ext-family}
+\begin{roadmap}
+$\mu_*$ は孤立した例ではない。$V$ の中で四つの Young 重みを固定すると、残る自由度は $[3,1]$ 型の $2\times2$ 行列だけで、三次元になる。$\mu_*$ のすべての固有値に余裕があるので、少し動かしても全二分割で PPT のままであり、(E1) により GME のままである。
+\end{roadmap}
+
+\begin{theorem}[重みを固定した三次元の族]\label{thm:sigma-fixed-young-family}
+$\mathcal W$ を、像が $V$ に入り、四つの $\Tr(P_\lambda D)$ がすべて $0$ となる不変なエルミート行列 $D$ の全体とする。$\mathcal W$ は $3$ 次元の実線形空間である。ある $\gamma>0$ があって、
+\begin{equation}
+\mathcal N=\{\mu_*+D:\ D\in\mathcal W,\ \|D\|_\sharp<\gamma\},\qquad
+\|D\|_\sharp=\max\Bigl\{\|D\|_{\mathrm{op}},\ \max_X\|D^{T_X}\|_{\mathrm{op}}\Bigr\}
+\label{eq:compact-family-norm}
+\end{equation}
+のすべての状態は、七つの二分割で PPT で、biseparable でなく、$\mu_*$ と同じ四つの Young 重みをもつ。ここで $\|\cdot\|_{\mathrm{op}}$ は固有値の絶対値の最大値、$X$ は七つの二分割を動く。
+\end{theorem}
+\begin{proof}
+\emph{手順 1：次元。} \eqref{eq:ext-blocks} のように、$D$ は数 $D_4,D_{22},D_{211}$ と $2\times2$ エルミート行列 $D_{31}$ で決まる。重みが変わらない条件は $D_4=D_{22}=D_{211}=0$ と $\Tr D_{31}=0$ である。トレースが $0$ の $2\times2$ エルミート行列
+\[
+  \begin{pmatrix}a&b-ic\\b+ic&-a\end{pmatrix}\qquad(a,b,c\in\mathbb R)
+\]
+が残り、次元は $3$ である。
+
+\emph{手順 2：余裕の幅。} \Cref{prop:compact-E2} により
+\[
+ \gamma=\min\bigl\{\mu_*\text{ の }V\text{ 上の最小固有値},\ \mu_*^{T_X}\text{ の最小固有値（七つの }X\text{）}\bigr\}>0
+\]
+である。長さ $1$ のベクトル $v$ に対し $|\langle v,Dv\rangle|\le\|D\|_{\mathrm{op}}$ だから、行列に $D$ を足しても最小固有値は $\|D\|_{\mathrm{op}}$ より多くは下がらない。$\|D\|_\sharp<\gamma$ なら、$\mu_*+D$ は $V$ の上で正定値、$V$ に直交する部分では $0$ で、七つの部分転置も正定値である。よって $\mu_*+D$ は像が $V$ の状態で、全二分割で PPT である。
+
+\emph{手順 3：GME。} 重みは変わらないので $w_{211}(\mu_*+D)=\frac{1435191}{5712582400}>0$ である。\Cref{cor:compact-obstruction} により biseparable でない。
+\end{proof}
+近似値では $\gamma\approx5.3\times10^{-6}$ で、$4|123$ の部分転置で決まる。
+
+\begin{analogy}
+$2\times2$ エルミート行列でトレースが決まったものは、量子ビットの状態を表すブロッホ球の点と同じ形をしている。$V$ の中で四つの重みを固定すると、残るのは $[3,1]$ 型のブロックがもつ「球」の中の位置だけである。$\mu_*$ はその内側の一点で、まわりの小さな球がすべて反例になる。四つの重みの測定は球の大きさだけを見て、球の中の位置を見ない。
+\end{analogy}
+
+\subsection{有理数で書いた箱}
+$\gamma$ の値を使わない確認のため、三つの方向を有理数で与え、一辺を決めた箱の全体が条件を満たすことを示す。自由な係数を
+$y=(c_{16},c_{17},c_{19},c_{20},c_{21},c_{22},c_{23})^{\mathsf T}$ と並べ、残りの係数を \eqref{eq:detail-slice-system} で決めた行列を $\mu(y)$ と書く。
+\begin{corollary}[箱]\label{cor:sigma-explicit-young-cube}
+$y_*$ を $\mu_*$ の係数とし、
+\begin{equation}
+\begin{aligned}
+d_1&=(-\tfrac{164119}{230702},-1,-\tfrac{11697}{230702},\tfrac{16851}{230702},0,0,0)^{\mathsf T},\\
+d_2&=(0,0,0,0,\tfrac{11}{50},0,0)^{\mathsf T},\\
+d_3&=(\tfrac{194600}{250507},1,\tfrac{6600}{250507},0,0,\tfrac{16851}{501014},0)^{\mathsf T}
+\end{aligned}
+\label{eq:compact-family-directions}
+\end{equation}
+とおく。$|t_1|,|t_2|,|t_3|\le1$ のとき
+\begin{equation}
+\mu(t)=\mu\Bigl(y_*+\frac1{8192}(t_1d_1+t_2d_2+t_3d_3)\Bigr)
+\label{eq:compact-family-cube}
+\end{equation}
+は、像が $V$ で、七つの部分転置が正定値で、biseparable でない状態であり、
+\begin{equation}
+(w_4,w_{31},w_{22},w_{211})=\left(\frac{1489004487}{2285032960},\ \frac{717000577}{2285032960},\ \frac{196134549}{5712582400},\ \frac{1435191}{5712582400}\right)
+\label{eq:compact-family-properties}
+\end{equation}
+を満たす。$\mu(t)$ は三次元の箱を埋める。
+\end{corollary}
+\begin{proof}
+$\mu(t)$ は $t$ の一次式なので、箱の点は八つの頂点 $t\in\{-1,1\}^3$ の凸結合である。正定値行列の凸結合は正定値だから、八頂点で調べれば足りる。八頂点のそれぞれで、$V$ の上の五つの符号と、七つの部分転置の $9$ 個ずつの符号がすべて正であることを、有理数の計算で確かめた（\Cref{subsec:detail-fixed-young-family}）。三方向が $\mathcal W$ に入り、一次独立であることも同じ節で確かめる。GME であることは定理の手順 3 と同じである。
+\end{proof}
+$d_2$ だけが虚数単位を含む行列の係数 $c_{21}$ を動かす。$\mathcal W$ の $c$ の方向に当たり、残る $d_1,d_3$ が実の方向 $a,b$ に当たる。
