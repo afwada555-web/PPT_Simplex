@@ -25,11 +25,11 @@
 \maketitle
 
 \section*{要約}
-Zenodo で公開した 15 版の主な主張、数値、引用を照合し、見つかった誤りを三段階に分けた。逐語の校正ではない。
+Zenodo で公開した 16 版の主な主張、数値、引用を照合し、見つかった誤りを三段階に分けた。逐語の校正ではない。
 \begin{itemize}
 \item \textbf{A（主張が変わる）}：A1--A5。A1 と A2 は「Survey of PPT」の主定理の前提に関わる。
-\item \textbf{B（記述・証明・引用の訂正）}：B1--B11。結論は変わらない。
-\item \textbf{C（位置づけと状況の更新）}：C1--C4。
+\item \textbf{B（記述・証明・引用の訂正）}：B1--B15。結論は変わらない。
+\item \textbf{C（位置づけと状況の更新）}：C1--C5。
 \end{itemize}
 次の結果はこの正誤表の影響を受けない：13 本の不等式 $f_1,\dots,f_7,g_1,\dots,g_6$、6 頂点 $V_1,\dots,V_6$、七つの二分割の PPT 条件が $12|34$ と $1|234$ の二つに帰着すること、$\rho(\PPPT)\subset\BISEP$、$V_2\in\BISEP\setminus\FSEP$。
 
@@ -62,6 +62,7 @@ PPT\_ver7.0 & \rec{18390492} & --- & B2, B9, B10, C1\\
 kettei\_en & \rec{20469559} & A4, A5 & B2, B4, B5, B9, C1\\
 Brauer polytope 予想 & \rec{20542277} & --- & B9, C2\\
 main\_21 & \rec{21000644} & --- & B6, B9, B11, C3\\
+v13（2026 年 12 月 25 日版） & \rec{25637983} & --- & B12, B13, B14, B15, C5\\
 Survey v01 & \rec{18257136} & A1, A2 & B6, B8, C2\\
 Survey v02, v03（同一ファイル） & \rec{18390389}, \rec{18390581} & A1, A2 & B6, C2, C4\\
 \bottomrule\end{tabular}\end{center}
@@ -218,6 +219,30 @@ biseparable でない（GME） & ない & 正しい\\
 \fixed{Step 1 を削除する。$(U_\pi\rho U_\pi^\dagger)^{T_{\pi(X)}}=U_\pi\rho^{T_X}U_\pi^\dagger$ は因子の並べ替えから従う。}
 \why{印刷された式は、$\pi$ が $X$ を $X$ に移すときには成り立ち、一般には成り立たない。反例は $n=2$, $X=\{1\}$, $\pi=(1\,2)$, $\rho=|{+i}\rangle\langle{+i}|\otimes|0\rangle\langle0|$ である。左辺は $|0\rangle\langle0|\otimes|{+i}\rangle\langle{+i}|$、右辺は $|0\rangle\langle0|\otimes|{-i}\rangle\langle{-i}|$ になる。補題 5 の結論は Step 2 と Step 3 だけで従う。}
 
+\subsection*{B12. v13：Lean が確認した範囲}
+\place{本文 12 頁（6 頂点の節の末尾）と 29 頁の表、補足資料 6 頁。}
+\printed{凸包表示 $\PPPT=\mathrm{conv}\{V_1,\dots,V_6\}$ は Lean 4 で確認している。$\Tr(S\rho(V_2))$ の値：Lean 4「あり」。}
+\fixed{Lean が確認したのは次の三つである。(i) 有理数の重みが 13 本の不等式をすべて満たせば、六点の凸包に入る（\texttt{pppt\_convex\_vertices}）。(ii) 六点は不等式を満たす。(iii) 一次式 $6w_4+2w_{31}-2w_{211}$ の $V_2$ での値は $\frac{66}{115}$ である。逆向きの包含と実数の重みの場合、この一次式が $\Tr(S\rho(w))$ に等しいことは、本文の証明による。}
+\why{\texttt{pppt\_convex\_vertices} は一方向の包含だけを述べる。\texttt{swapValue} は一次式として定義されていて、トレースとの等式を含まない。主張は本文の証明で成り立つ。「すべての Young 対角状態は biseparable」（\texttt{young\_simplex\_bisep}）は、v13 に書いた通り $81\times81$ 行列の主張として確認してある。}
+
+\subsection*{B13. v13：頂点の表の見出し}
+\place{本文 48 頁、付録 C の表の第 3 列。}
+\printed{biseparable certificate}
+\fixed{$\mathcal Y$ で平均すると $\rho(V_i)$ になる混合}
+\why{表の混合は、$\rho(V_i)$ と同じ重みをもつが、一般に $\rho(V_i)$ とは異なる。例えば $V_5$ の欄の $|0001\rangle\langle0001|$ は粒子の入れ替えで変わるので、$\rho(V_5)$ ではない。入れ替えと共通の回転による平均 $\mathcal Y$ をとると $\rho(V_i)$ になる。$\mathcal Y$ は biseparable な状態を biseparable な状態に移すので、結論は変わらない。}
+
+\subsection*{B14. v13：付録の群と代数の書き方}
+\place{本文 34 頁（Step C）、35 頁（$Z(\C[S_n])$ の基底）、48 頁（定義 29 の後）。}
+\printed{(a) $A=\C[S_n]$ は半単純である。(b) $Z(\C[S_n])$ の基底は中心射影子 $\{P_\lambda\}$ からなる。(c) $G\cong U(3)^{\times4}\rtimes S_4$。}
+\fixed{(a) $A$ は $\C[S_n]$ の像で、半単純な代数の像なので半単純である。(b) 基底は、$P_\lambda$ の定義式を群環の中で読んだ元である。作用素 $P_\lambda$ はその像である。(c) $G$ は半直積 $U(3)^{\times4}\rtimes S_4$ の像である。}
+\why{行の数が $d$ を超える図形の成分は、作用素にすると $0$ になる。$n=4$, $d=3$ では $P_{[1,1,1,1]}=0$ なので、群環と作用素の代数は同型でない。(c) では、積が $1$ のスカラーの組 $(z_1I,z_2I,z_3I,z_4I)$ が恒等作用素に移るので、対応は一対一でない。後の証明は像であることだけを使う。}
+
+\subsection*{B15. v13：拡張稿の係数の説明}
+\place{拡張稿 12 頁（式 (D4) の後）、15 頁（係数の表の前）。}
+\printed{(a) $C_{a,S},D_{a,S}$ は $\psi$ に依存しない整数行列である。(b) 生成元の一次関係があるので、$c_{21}=0$ でこの係数の自由度を固定する。}
+\fixed{(a) $\psi$ に依存しない有理行列である。分母を払えば整数行列になる。(b) $c_{21}=0$ は、実対称な状態を選ぶ条件である。係数の自由度は固定されずに残り、表の係数は $\mu_*$ を表す組の一つである。}
+\why{(a) $\Pi$ の係数の分母の最小公倍数は $30240$ である。正の定数を掛けても階数は変わらない。(b) 一次関係は $\sum_\pi\operatorname{sgn}(\pi)U_\pi=0$ である。$\pi$ と $\pi^{-1}$ の符号は等しいので、この式には $U_\pi+U_{\pi^{-1}}$ の形だけが現れ、$c_{21}$ が掛かる $i(U_\pi-U_{\pi^{-1}})/2$ は現れない。行列 $\mu_*$ と、それが全二分割で PPT かつ GME であることは変わらない。}
+
 \section{C：位置づけと状況の更新}
 \begin{description}
 \item[C1. 新規性の表現] ver3.0--ver7.0 の「線形不等式として書き下した点が新規性である」と、kettei\_en の表（3 頁）の no explicit inequality was known は、次に改める。「同じ状態族は Rico, Grinko, Krebs, Zaw（arXiv:2511.13822, Phys. Rev. Lett. \textbf{137}, 100203 (2026)）が扱い、$d=4$ の fully-PPT 多面体の頂点と不等式を数値で与えている。本稿は $d=3$ での証明付きの有理表示を含み、四体の全次元の公式を与える。完全分離領域の七つの検査行列は既知である。」
@@ -235,6 +260,7 @@ Survey の「Young 対角切断なら各ブロックがスカラーになり線�
 （v01 13 頁、v02 10 頁）も同じ例で反証される。ここは従来の状況説明から反例の確定への更新である。
 \item[C3. main\_21 の P7（54 頁）と Lean の記述] 「PPT が biseparability を保証する稀な現象」という説明は外す。Young 対角状態は PPT によらずすべて biseparable である。$\sigma$-拡張での PPT かつ GME な状態の存在は、当時は未解決と書いたが、その後、有理数の証明書付きの例を得た（同梱の \texttt{main\_ext}）。さらに同一の四重みを固定した $19$ 次元の空間で、完全分離状態の球と、全 PPT かつ GME の正定値状態の球を得た。Lean の「作用素レベルは未形式化」は B2 のとおり更新する。
 \item[C4. Survey の v02 と v03] 二つのレコードの PDF は同一である（SHA-256 が一致）。v03 で差し替える予定だったファイルがあれば、確認が必要である。
+\item[C5. v13] 本文 27 頁の注意で「数値的観察」とした、$n=6$, $d=3$ の境界が曲がることは、C2 の式により証明付きの主張になった。20 頁と 27 頁の「補足資料は未確認」は、Rico らの雑誌版の補足資料 \S III を通読し、残りを語の検索で調べた、に改める。v13 に付けた正誤表の B1 と C2 の説明は、この版の B1 と C2 に置き換える。
 \end{description}
 
 \section{English replacement text for kettei\_en}
@@ -267,8 +293,8 @@ For this class PPT across all bipartitions implies biseparability, so no state i
 \textbf{Reference [3].} M. Horodecki, P. Horodecki, and R. Horodecki, Mixed-state entanglement and distillation: is there a ``bound'' entanglement in nature?, Phys. Rev. Lett. \textbf{80}, 5239--5242 (1998).
 
 \section{検証}
-従来の数値と反例は同梱の \texttt{verify\_errata.py} で確認できる（numpy のみ、10 秒程度）。B1 の追加検査は
+数値と反例は、B14 (c) と B15 (b) の関係式も含めて、同梱の \texttt{verify\_errata.py} で確認できる（numpy のみ、10 秒程度）。B1 の追加検査は
 \path{verify_young_fs.py} と \path{verify_young_dimension.py}、C2 は
 \path{verify_six_ppt.py} と \path{verify_six_crosscheck.py} による。追加検査には SymPy を用い、Lean の対象には含めていない。
-この照合は誤りの網羅を保証しない。特に Survey v01 の 6.1 節の $2\times2$ 行列と、Brauer polytope 予想の版の係数表は再計算していない。
+この照合は誤りの網羅を保証しない。v13 については、改訂の過程で見つかった誤りを v13 の PDF と照らし合わせて挙げたもので、v13 の全文を改めて検証したものではない。特に Survey v01 の 6.1 節の $2\times2$ 行列と、Brauer polytope 予想の版の係数表は再計算していない。
 \end{document}
