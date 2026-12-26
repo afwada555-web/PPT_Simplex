@@ -271,4 +271,19 @@ lhs = pt(F2 @ r2 @ F2.T, 2, 2, (0,))
 ok("11  反例: X の転置では不成立, pi(X) の転置では成立",
    not np.allclose(lhs, F2 @ pt(r2, 2, 2, (0,)) @ F2.T)
    and np.allclose(pt(F2 @ r2 @ F2.T, 2, 2, (1,)), F2 @ pt(r2, 2, 2, (0,)) @ F2.T))
+
+# 12. B12-B15 (v13)
+v2 = [x / 115 for x in (7, 48, 24, 36)]
+S = sum(perm_op(tuple(j if k == i else i if k == j else k for k in range(4))) for i in range(4) for j in range(i))
+ok("12a B12: Tr(S rho(V2)) = 6w4+2w31-2w211 = 66/115",
+   np.isclose(np.trace(S @ rho(v2)), 66 / 115) and np.isclose(6 * v2[0] + 2 * v2[1] - 2 * v2[3], 66 / 115))
+e = np.zeros((81, 81)); e[1, 1] = 1        # |0001><0001|
+ok("12b B13: |0001><0001| は rho(V5) と異なる", not np.allclose(e, rho((.25, .75, 0, 0))))
+z = np.exp(1j * np.array([.3, .5, -.1, -.7]))
+ok("12c B14: 積が 1 のスカラーの組は恒等作用素に移る", np.isclose(z.prod(), 1) and not np.allclose(z, 1))
+P4 = list(permutations(range(4)))
+sg = {p: round(np.linalg.det(np.eye(4)[list(p)])) for p in P4}
+ok("12d B15: sum sgn(pi) U_pi = 0 で、pi と逆元の符号は等しい",
+   not sum(sg[p] * perm_op(p) for p in P4).any()
+   and all(sg[p] == sg[tuple(p.index(i) for i in range(4))] for p in P4))
 print("すべて一致")

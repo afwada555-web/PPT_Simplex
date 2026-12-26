@@ -15,10 +15,10 @@ An English summary is at the end of this file.
 | 本文 | [PDF](pdf/main.pdf) / [TeX](main.tex) |
 | 拡張稿 | [PDF](pdf/main_ext.pdf) / [TeX](main_ext.tex) |
 | 補足資料 | [PDF](pdf/supplementary.pdf) / [TeX](supplementary.tex) |
-| **正誤表**（過去の版の訂正 20 件） | [PDF](pdf/errata_zenodo.pdf) / [TeX](errata/errata_zenodo.tex) |
+| **正誤表**（過去の版の訂正 25 件） | [PDF](pdf/errata_zenodo.pdf) / [TeX](errata/errata_zenodo.tex) |
 | Lean 4 の形式化 | [lean_ppt/](lean_ppt/) |
 | 検証プログラム | [tools/numerics/](tools/numerics/)、[run_checks.sh](run_checks.sh) |
-| 一括ダウンロード（PDF、TeX、Lean、検証プログラム、正誤表） | [zip（3.0 MB）](https://github.com/afwada555-web/PPT_Simplex/raw/main/release/young-diagonal-four-qutrit-2026-12-26.zip) |
+| 一括ダウンロード（PDF、TeX、Lean、検証プログラム、正誤表） | [zip（3.0 MB）](https://github.com/afwada555-web/PPT_Simplex/raw/main/release/young-diagonal-four-qutrit-2026-12-26-r2.zip) |
 
 > **過去の版を読んだ方へ**：このリポジトリの `4-qutrit_PPT_Note_2025.pdf` にも訂正があります（正誤表の B9 と B10）。
 
